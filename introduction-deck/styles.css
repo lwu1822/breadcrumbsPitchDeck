@@ -2694,6 +2694,25 @@ body {
   text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 
+.why-point-2 {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.65s var(--ease-out-expo),
+    transform 0.65s var(--ease-out-expo);
+}
+
+.why-point-2.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-why.is-leaving-slide .why-point-2.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: none;
+}
+
 /* ==========================================================================
    AUTO-HIDING PRESENTER HUD & OVERVIEW MODAL
    ========================================================================== */

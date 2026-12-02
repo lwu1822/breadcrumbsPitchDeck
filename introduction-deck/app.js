@@ -131,6 +131,9 @@
   // Slide 23: 50% of the way click-to-reveal questions
   const fiftyBody = document.getElementById('fiftyBody');
 
+  // Slide 27: Why Breadcrumbs? click-to-reveal second point
+  const whyPoint2 = document.getElementById('whyPoint2');
+
   // HUD & Overview
   const slideFooter = document.getElementById('slideFooter');
   const presenterHud = document.getElementById('presenterHud');
@@ -158,6 +161,7 @@
   let gpsTimerId = null;
   let gpsPoint2Revealed = false;
   let fiftyQuestionsRevealed = false;
+  let whyPoint2Revealed = false;
   let hudIdleTimerId = null;
   let overviewOpen = false;
   let touchStartX = null;
@@ -507,6 +511,11 @@
   function setFiftyQuestions(revealed) {
     fiftyQuestionsRevealed = revealed;
     fiftyBody.classList.toggle('is-revealed', revealed);
+  }
+
+  function setWhyPoint2(revealed) {
+    whyPoint2Revealed = revealed;
+    whyPoint2.classList.toggle('is-revealed', revealed);
   }
 
   function setFollowTargetCrumb(targetIdx) {
@@ -924,6 +933,9 @@
         if (currentIndex !== 25) {
           stopFollowAnimation({ resetSteps: true });
         }
+        if (currentIndex !== 26) {
+          setWhyPoint2(false);
+        }
       }, duration);
     } else {
       // Same-purpose scene (or initial load / replay): NO full-slide movement
@@ -968,6 +980,8 @@
       setFiftyQuestions(Boolean(revealBuild));
     } else if (currentIndex === 25) {
       startFollowAnimation(entryDelay);
+    } else if (currentIndex === 26) {
+      setWhyPoint2(Boolean(revealBuild));
     } else if (currentIndex === 6 || currentIndex === 7) {
       // Force fresh color->grey run when arriving onto Slide 7 from another scene or via replay
       const replayGps = forceReplay || (currentIndex === 6 && prevIndex !== 7);
@@ -979,6 +993,7 @@
     } else if (!isSceneChange) {
       updateGpsScene(currentIndex);
       setFiftyQuestions(false);
+      setWhyPoint2(false);
     }
 
     // Update HUD, footer theme, progress bar, URL hash, and overview cards
@@ -1040,6 +1055,11 @@
       setFiftyQuestions(true);
       return;
     }
+    // Slide 27 build step: first click reveals Point 2 before advancing
+    if (currentIndex === 26 && !whyPoint2Revealed) {
+      setWhyPoint2(true);
+      return;
+    }
     const sequence = slides[currentIndex].dataset.backup === 'true' ? backupSlideIndices : mainSlideIndices;
     const nextIndex = sequence[sequence.indexOf(currentIndex) + 1];
     if (nextIndex !== undefined) {
@@ -1058,10 +1078,15 @@
       setFiftyQuestions(false);
       return;
     }
+    // Slide 27 build step: going back hides Point 2 first before returning to Slide 26
+    if (currentIndex === 26 && whyPoint2Revealed) {
+      setWhyPoint2(false);
+      return;
+    }
     if (currentIndex > 0) {
       const target = currentIndex - 1;
       // Stepping backward into a build slide shows its revealed state
-      goToSlide(target, { revealBuild: target === 7 || target === 22 });
+      goToSlide(target, { revealBuild: target === 7 || target === 22 || target === 26 });
     }
   }
 
