@@ -1,0 +1,910 @@
+(() => {
+  'use strict';
+
+  const STAGE_W = 906.6667;
+  const STAGE_H = 510;
+
+  const SLIDE_META = [
+    { title: 'Cover', note: 'Location marker & breadcrumbs trail' },
+    { title: 'Meet the Team', note: 'Team roster' },
+    { title: 'Coaches', note: 'Ish Lane & Scott Little' },
+    { title: '~17,000 Athletes', note: 'Counter + hand-drawn underline' },
+    { title: 'UCLA becomes a city', note: 'Drone footage + amenities' },
+    { title: "It’s All Temporary.", note: 'Drone footage + card morph' },
+    { title: 'Standard GPS tools fail', note: 'Auto color → greyscale' },
+    { title: 'Why GPS fails', note: 'Apps animate up + click-to-reveal' },
+    { title: 'Athletes still need a tool', note: 'Magic Move intro' },
+    { title: 'Tasha Danvers', note: 'British Olympic bronze medallist' },
+    { title: 'Prince Moses Mumba', note: '2x Zambian Olympian' },
+    { title: 'Heather Abrams-Shintaku', note: 'Olympic Technology PM' },
+  ];
+
+  // Purpose-grouped scene mapping (physical transitions happen ONLY across different scenes)
+  // 0: Cover | 1: People | 2: Scale (~17k) | 3: Village Video | 4: GPS Fail (2 slides) | 5: Athlete Quotes
+  const SLIDE_TO_SCENE = [0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 5];
+
+  const SCENE_ANIM_CLASSES = [
+    'is-entering',
+    'is-leaving',
+    'anim-enter-push-left',
+    'anim-leave-push-left',
+    'anim-enter-push-right',
+    'anim-leave-push-right',
+    'anim-enter-push-up',
+    'anim-leave-push-up',
+    'anim-enter-push-down',
+    'anim-leave-push-down',
+    'anim-enter-wipe-left',
+    'anim-leave-wipe-left',
+    'anim-enter-wipe-right',
+    'anim-leave-wipe-right',
+    'anim-enter-wash-left',
+    'anim-leave-wash-left',
+    'anim-enter-wash-right',
+    'anim-leave-wash-right',
+  ];
+
+  // DOM References
+  const viewport = document.getElementById('deckViewport');
+  const stageShell = document.getElementById('stageShell');
+  const progressBar = document.getElementById('progressBar');
+  const scenes = Array.from(document.querySelectorAll('.scene'));
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const slideWashCanvas = document.getElementById('slideWashCanvas');
+  const slideWashCtx = slideWashCanvas.getContext('2d');
+  const totalSlides = slides.length;
+
+  // Persistent layers inside scenes
+  const droneVideo = document.getElementById('droneVideo');
+  const cityMorphCard = document.getElementById('cityMorphCard');
+  const magicNeedLayer = document.getElementById('magicNeedLayer');
+
+  // Slide 1: Cover trail elements
+  const coverMarkerWrap = document.getElementById('coverMarkerWrap');
+  const coverCrumbs = [
+    document.getElementById('coverCrumb0'),
+    document.getElementById('coverCrumb1'),
+    document.getElementById('coverCrumb2'),
+  ];
+
+  // Slide 4: Counter + hand-drawn stroke
+  const athleteCounterEl = document.getElementById('athleteCounter');
+  const athletesUnderlineTarget = document.getElementById('athletesUnderlineTarget');
+
+  // Slides 7 & 8: GPS auto color -> grey & compact detail build
+  const gpsIconsRow = document.getElementById('gpsIconsRow');
+  const gpsPoint2 = document.getElementById('gpsPoint2');
+
+  // HUD & Overview
+  const presenterHud = document.getElementById('presenterHud');
+  const hudCounter = document.getElementById('hudCounter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const replayBtn = document.getElementById('replayBtn');
+  const gridBtn = document.getElementById('gridBtn');
+  const fsBtn = document.getElementById('fsBtn');
+  const overviewModal = document.getElementById('overviewModal');
+  const overviewGrid = document.getElementById('overviewGrid');
+  const overviewClose = document.getElementById('overviewClose');
+
+  // Runtime state
+  let currentIndex = 0;
+  let hasInitialized = false;
+  let sceneTransitionTimerId = null;
+  let washRafId = null;
+  let coverRafId = null;
+  let counterRafId = null;
+  let strokeTimerId = null;
+  let gpsTimerId = null;
+  let gpsPoint2Revealed = false;
+  let hudIdleTimerId = null;
+  let overviewOpen = false;
+  let touchStartX = null;
+  let touchStartY = null;
+
+  /* ========================================================================
+     1. Responsive 16:9 Stage Scaling
+     ======================================================================== */
+  function updateStageScale() {
+    const isFullscreen = Boolean(document.fullscreenElement);
+    viewport.classList.toggle('is-fullscreen', isFullscreen);
+
+    const padX = isFullscreen ? 0 : 40;
+    const padY = isFullscreen ? 0 : 40;
+    const availW = Math.max(320, window.innerWidth - padX);
+    const availH = Math.max(180, window.innerHeight - padY);
+    const scale = Math.min(availW / STAGE_W, availH / STAGE_H);
+
+    stageShell.style.transform = `scale(${scale.toFixed(5)})`;
+  }
+
+  /* ========================================================================
+     2. Slide 1 — Cover Location Marker & Breadcrumb Stroke Choreographer
+        - Marker glides smoothly to each breadcrumb (0 -> 1 -> 2 -> exit -> loop)
+        - The breadcrumb it is currently moving to has a BLACK stroke
+        - Once the marker moves off it, its stroke turns WHITE again
+     ======================================================================== */
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function setTargetCrumb(targetIdx) {
+    coverCrumbs.forEach((crumb, i) => {
+      crumb.classList.toggle('is-target', i === targetIdx);
+    });
+  }
+
+  function stopCoverAnimation() {
+    if (coverRafId !== null) {
+      cancelAnimationFrame(coverRafId);
+      coverRafId = null;
+    }
+    setTargetCrumb(-1);
+  }
+
+  function startCoverAnimation() {
+    stopCoverAnimation();
+
+    // Marker circle starts centered at x=14.62px (tx=0).
+    // Breadcrumb centers: 238.25, 455.25, 672.25 => tx: 223.63, 440.63, 657.63
+    const TX_START = 0;
+    const TX_C0 = 223.63;
+    const TX_C1 = 440.63;
+    const TX_C2 = 657.63;
+    const TX_EXIT = 945;
+    const TX_REENTER = -44;
+
+    // Timeline segments in milliseconds
+    const INITIAL_HOLD = 450;
+    const SEG_TO_C0 = 1550;
+    const HOLD_C0 = 520;
+    const SEG_TO_C1 = 1500;
+    const HOLD_C1 = 520;
+    const SEG_TO_C2 = 1500;
+    const HOLD_C2 = 520;
+    const SEG_EXIT = 1650;
+    const SEG_REENTER = 800;
+
+    const CYCLE_MS =
+      SEG_TO_C0 +
+      HOLD_C0 +
+      SEG_TO_C1 +
+      HOLD_C1 +
+      SEG_TO_C2 +
+      HOLD_C2 +
+      SEG_EXIT +
+      SEG_REENTER;
+
+    const startTime = performance.now();
+
+    function tick(now) {
+      if (currentIndex !== 0) return;
+
+      const elapsed = now - startTime;
+      let tx = TX_START;
+      let opacity = 1;
+      let targetCrumb = -1;
+
+      if (elapsed < INITIAL_HOLD) {
+        tx = TX_START;
+        opacity = 1;
+        targetCrumb = 0; // Locked onto first breadcrumb as it prepares to move
+      } else {
+        let t = (elapsed - INITIAL_HOLD) % CYCLE_MS;
+
+        if (t < SEG_TO_C0) {
+          const p = easeInOutCubic(t / SEG_TO_C0);
+          tx = TX_START + (TX_C0 - TX_START) * p;
+          targetCrumb = 0;
+        } else if ((t -= SEG_TO_C0) < HOLD_C0) {
+          tx = TX_C0;
+          targetCrumb = 0;
+        } else if ((t -= HOLD_C0) < SEG_TO_C1) {
+          const p = easeInOutCubic(t / SEG_TO_C1);
+          tx = TX_C0 + (TX_C1 - TX_C0) * p;
+          targetCrumb = 1; // Moved off Crumb 0 -> Crumb 0 turns white, Crumb 1 turns black
+        } else if ((t -= SEG_TO_C1) < HOLD_C1) {
+          tx = TX_C1;
+          targetCrumb = 1;
+        } else if ((t -= HOLD_C1) < SEG_TO_C2) {
+          const p = easeInOutCubic(t / SEG_TO_C2);
+          tx = TX_C1 + (TX_C2 - TX_C1) * p;
+          targetCrumb = 2; // Moved off Crumb 1 -> Crumb 1 turns white, Crumb 2 turns black
+        } else if ((t -= SEG_TO_C2) < HOLD_C2) {
+          tx = TX_C2;
+          targetCrumb = 2;
+        } else if ((t -= HOLD_C2) < SEG_EXIT) {
+          const raw = t / SEG_EXIT;
+          const p = easeInOutCubic(raw);
+          tx = TX_C2 + (TX_EXIT - TX_C2) * p;
+          // Moved off Crumb 2 -> Crumb 2 turns white again
+          targetCrumb = -1;
+          opacity = raw > 0.72 ? Math.max(0, 1 - (raw - 0.72) / 0.28) : 1;
+        } else {
+          t -= SEG_EXIT;
+          const raw = t / SEG_REENTER;
+          const p = easeInOutCubic(raw);
+          tx = TX_REENTER + (TX_START - TX_REENTER) * p;
+          opacity = Math.min(1, raw * 1.6);
+          targetCrumb = raw > 0.45 ? 0 : -1;
+        }
+      }
+
+      coverMarkerWrap.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
+      coverMarkerWrap.style.opacity = opacity.toFixed(3);
+      setTargetCrumb(targetCrumb);
+
+      coverRafId = requestAnimationFrame(tick);
+    }
+
+    coverRafId = requestAnimationFrame(tick);
+  }
+
+  /* ========================================================================
+     3. Slide 4 — Fast Ease-Out Counter (0 -> 17,000) + Hand-Drawn Underline
+     ======================================================================== */
+  function stopAthletesAnimation() {
+    if (counterRafId !== null) {
+      cancelAnimationFrame(counterRafId);
+      counterRafId = null;
+    }
+    if (strokeTimerId !== null) {
+      clearTimeout(strokeTimerId);
+      strokeTimerId = null;
+    }
+    athleteCounterEl.classList.remove('is-settled');
+    athletesUnderlineTarget.classList.remove('is-drawn');
+  }
+
+  function startAthletesAnimation(extraDelay = 0) {
+    stopAthletesAnimation();
+
+    const TARGET = 17000;
+    const DURATION_MS = 2150;
+    const DELAY_MS = 180 + extraDelay;
+    const startTime = performance.now() + DELAY_MS;
+
+    athleteCounterEl.textContent = '~0';
+
+    // Trigger organic hand-drawn marker stroke right as the number slows into 17,000
+    strokeTimerId = setTimeout(() => {
+      if (currentIndex === 3) {
+        athletesUnderlineTarget.classList.add('is-drawn');
+      }
+    }, DELAY_MS + 1350);
+
+    function tick(now) {
+      if (currentIndex !== 3) return;
+
+      if (now < startTime) {
+        counterRafId = requestAnimationFrame(tick);
+        return;
+      }
+
+      const progress = Math.min(1, (now - startTime) / DURATION_MS);
+      // Strong quintic ease-out: rockets up super fast, slows dramatically near 17,000
+      const eased = 1 - Math.pow(1 - progress, 5);
+      const val = progress >= 1 ? TARGET : Math.min(TARGET - 1, Math.floor(eased * TARGET));
+
+      athleteCounterEl.textContent = `~${val.toLocaleString('en-US')}`;
+
+      if (progress < 1) {
+        counterRafId = requestAnimationFrame(tick);
+      } else {
+        athleteCounterEl.textContent = `~${TARGET.toLocaleString('en-US')}`;
+        athleteCounterEl.classList.add('is-settled');
+        counterRafId = null;
+      }
+    }
+
+    counterRafId = requestAnimationFrame(tick);
+  }
+
+  /* ========================================================================
+     4. Slides 5 & 6 — Persistent Drone Video & Morphing Dark Card
+     ======================================================================== */
+  function updateDroneScene(index, { keepPlayingDuringExit = false } = {}) {
+    const isCity = index === 4;
+    const isTemp = index === 5;
+    const showDrone = isCity || isTemp;
+
+    if (isCity) {
+      cityMorphCard.classList.remove('mode-temp');
+      cityMorphCard.classList.add('mode-city');
+    } else if (isTemp) {
+      cityMorphCard.classList.remove('mode-city');
+      cityMorphCard.classList.add('mode-temp');
+    }
+
+    if (showDrone) {
+      if (droneVideo.paused) {
+        const playPromise = droneVideo.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      }
+    } else if (!keepPlayingDuringExit && !droneVideo.paused) {
+      droneVideo.pause();
+    }
+  }
+
+  /* ========================================================================
+     5. Slides 7 & 8 — GPS Auto Color -> Grey + Smooth Icon Reposition & Build
+     ======================================================================== */
+  function setGpsPoint2(revealed) {
+    gpsPoint2Revealed = revealed;
+    gpsPoint2.classList.toggle('is-revealed', revealed);
+  }
+
+  function stopGpsTimer() {
+    if (gpsTimerId !== null) {
+      clearTimeout(gpsTimerId);
+      gpsTimerId = null;
+    }
+  }
+
+  function updateGpsScene(index, { extraDelay = 0, revealBuild = false, forceReplay = false } = {}) {
+    stopGpsTimer();
+
+    if (index === 6) {
+      // Slide 7: Large icons, start vibrant color -> automatically transition to greyscale
+      gpsIconsRow.classList.remove('is-compact');
+      setGpsPoint2(false);
+
+      if (forceReplay || !gpsIconsRow.classList.contains('is-greyed')) {
+        gpsIconsRow.classList.remove('is-greyed');
+        gpsTimerId = setTimeout(() => {
+          if (currentIndex === 6) {
+            gpsIconsRow.classList.add('is-greyed');
+          }
+        }, 1200 + extraDelay);
+      }
+    } else if (index === 7) {
+      // Slide 8: Grayscale icons smoothly animate up to compact positions; Point 2 waits for click
+      gpsIconsRow.classList.add('is-greyed', 'is-compact');
+      setGpsPoint2(Boolean(revealBuild));
+    } else {
+      // Leaving GPS scene: reset color state only once outside the GPS scene
+      gpsIconsRow.classList.remove('is-compact');
+      if (SLIDE_TO_SCENE[index] !== 4) {
+        gpsIconsRow.classList.remove('is-greyed');
+        setGpsPoint2(false);
+      }
+    }
+  }
+
+  /* ========================================================================
+     6. Slides 9–12 — Persistent Magic Move Header Layer
+     ======================================================================== */
+  function updateMagicNeedHeader(index) {
+    if (index === 8) {
+      magicNeedLayer.classList.remove('mode-top');
+      magicNeedLayer.classList.add('mode-center');
+    } else if (index >= 9 && index <= 11) {
+      magicNeedLayer.classList.remove('mode-center');
+      magicNeedLayer.classList.add('mode-top');
+    }
+  }
+
+  /* ========================================================================
+     7. Breadcrumbs Pixelated Wash Sweep Renderer (Scattered Orange Pixels)
+     ======================================================================== */
+  const ORANGE_PIXELS = ['#ffc355', '#f5b03e', '#e89b2d', '#ffd27a', '#eb9f34'];
+  const DARK_PIXELS = ['#242424', '#2a2a2a', '#2d2d2d', '#333333'];
+
+  function stopPixelWash() {
+    if (washRafId !== null) {
+      cancelAnimationFrame(washRafId);
+      washRafId = null;
+    }
+    slideWashCtx.clearRect(0, 0, slideWashCanvas.width, slideWashCanvas.height);
+  }
+
+  function startPixelWash({ direction = 'left', mode = 'wash', duration = 840 } = {}) {
+    stopPixelWash();
+
+    const W = slideWashCanvas.width;
+    const H = slideWashCanvas.height;
+    const CELL = 18;
+    const cols = Math.ceil(W / CELL);
+    const rows = Math.ceil(H / CELL);
+
+    // Precompute scattered pixel grid for this sweep
+    const cells = [];
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const u = c / Math.max(1, cols - 1);
+        const pos = direction === 'left' ? 1 - u : u;
+        const rand = Math.random();
+        const isEdgeMode = mode === 'edge';
+
+        // In 'edge' mode (curtain wipe), only render scattered orange breadcrumb pixels along the edge.
+        // In 'wash' mode, render a dense pixel mosaic core with scattered orange breadcrumbs ahead & behind.
+        if (isEdgeMode && rand > 0.34) continue;
+
+        const isOrange = isEdgeMode ? true : rand < 0.42;
+        const color = isOrange
+          ? ORANGE_PIXELS[Math.floor(Math.random() * ORANGE_PIXELS.length)]
+          : DARK_PIXELS[Math.floor(Math.random() * DARK_PIXELS.length)];
+
+        // Orange crumbs scatter further ahead & trail longer behind than the dark core tiles
+        const jitterSpread = isOrange ? 0.28 : 0.14;
+        const jitter = (Math.random() - 0.5) * jitterSpread;
+        const halfWidth = isEdgeMode
+          ? 0.085 + Math.random() * 0.05
+          : isOrange
+            ? 0.135 + Math.random() * 0.07
+            : 0.125 + Math.random() * 0.035;
+
+        // Slight size variation for scattered orange breadcrumb pixels (pure crisp squares)
+        const pixelSize = isOrange
+          ? CELL - (Math.random() < 0.45 ? 4 : Math.random() < 0.7 ? 2 : 0)
+          : CELL + 1;
+
+        cells.push({
+          x: c * CELL,
+          y: r * CELL,
+          pos: pos + jitter,
+          halfWidth,
+          color,
+          pixelSize,
+          isOrange,
+          maxAlpha: isOrange ? (0.78 + Math.random() * 0.22) : 0.96,
+        });
+      }
+    }
+
+    const startTime = performance.now();
+
+    function frame(now) {
+      const raw = Math.min(1, (now - startTime) / duration);
+      // Smooth ease-in-out curve matching scene sweep
+      const p = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+      const waveCenter = -0.24 + p * 1.48;
+
+      slideWashCtx.clearRect(0, 0, W, H);
+
+      for (let i = 0; i < cells.length; i++) {
+        const cell = cells[i];
+        const dist = Math.abs(cell.pos - waveCenter);
+        if (dist >= cell.halfWidth) continue;
+
+        // Crisp stepped pixel pop (feels genuinely pixelated, not blurry)
+        const life = 1 - dist / cell.halfWidth;
+        const sizeScale = life > 0.45 ? 1 : life > 0.22 ? 0.68 : 0.42;
+        const drawSize = Math.max(4, Math.round(cell.pixelSize * sizeScale));
+        const offset = Math.round((CELL - drawSize) * 0.5);
+
+        slideWashCtx.globalAlpha = life > 0.25 ? cell.maxAlpha : cell.maxAlpha * (life / 0.25);
+        slideWashCtx.fillStyle = cell.color;
+        slideWashCtx.fillRect(cell.x + offset, cell.y + offset, drawSize, drawSize);
+      }
+
+      slideWashCtx.globalAlpha = 1;
+
+      if (raw < 1) {
+        washRafId = requestAnimationFrame(frame);
+      } else {
+        stopPixelWash();
+      }
+    }
+
+    washRafId = requestAnimationFrame(frame);
+  }
+
+  /* ========================================================================
+     8. Physical Scene Transition Picker & Core Navigation Engine
+     ======================================================================== */
+  function getSceneTransition(prevScene, nextScene) {
+    const forward = nextScene > prevScene;
+    const lo = Math.min(prevScene, nextScene);
+    const hi = Math.max(prevScene, nextScene);
+    const dir = forward ? 'left' : 'right';
+
+    // Adjacent purpose boundaries get tailored physical transitions:
+    if (lo === 0 && hi === 1) {
+      // Cover <-> People: Horizontal Push
+      return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
+    }
+    if (lo === 1 && hi === 2) {
+      // People <-> ~17k Scale: Vertical Push
+      return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
+    }
+    if (lo === 2 && hi === 3) {
+      // ~17k Scale <-> Village Drone Video: Curtain Wipe + Scattered Orange Breadcrumb Pixels
+      return {
+        kind: forward ? 'wipe-left' : 'wipe-right',
+        duration: 800,
+        wash: { direction: dir, mode: 'edge', duration: 780 },
+      };
+    }
+    if (lo === 3 && hi === 4) {
+      // Village Drone Video <-> GPS Failure: Vertical Push
+      return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
+    }
+    if (lo === 4 && hi === 5) {
+      // GPS Failure <-> Athlete Need & Quotes: Full Pixelated Breadcrumbs Wash Sweep
+      return {
+        kind: forward ? 'wash-left' : 'wash-right',
+        duration: 880,
+        wash: { direction: dir, mode: 'wash', duration: 860 },
+      };
+    }
+
+    // Non-adjacent jumps across different purpose groups (e.g. Overview / number keys)
+    return {
+      kind: forward ? 'wash-left' : 'wash-right',
+      duration: 860,
+      wash: { direction: dir, mode: 'wash', duration: 840 },
+    };
+  }
+
+  function clearSceneTransitionClasses() {
+    if (sceneTransitionTimerId !== null) {
+      clearTimeout(sceneTransitionTimerId);
+      sceneTransitionTimerId = null;
+    }
+    scenes.forEach((s) => s.classList.remove(...SCENE_ANIM_CLASSES));
+    slides.forEach((sl) => sl.classList.remove('is-leaving-slide'));
+    stopPixelWash();
+  }
+
+  function goToSlide(nextIndex, { forceReplay = false, revealBuild = false } = {}) {
+    const clamped = Math.max(0, Math.min(totalSlides - 1, nextIndex));
+    if (
+      hasInitialized &&
+      clamped === currentIndex &&
+      !forceReplay &&
+      slides[clamped].classList.contains('is-active')
+    ) {
+      return;
+    }
+
+    const prevIndex = currentIndex;
+    const prevSceneIdx = SLIDE_TO_SCENE[prevIndex];
+    const nextSceneIdx = SLIDE_TO_SCENE[clamped];
+    const isSceneChange = hasInitialized && !forceReplay && prevSceneIdx !== nextSceneIdx;
+
+    // Stop previous slide-specific JS animations
+    stopCoverAnimation();
+    stopAthletesAnimation();
+    stopGpsTimer();
+    clearSceneTransitionClasses();
+
+    currentIndex = clamped;
+    hasInitialized = true;
+
+    if (isSceneChange) {
+      const { kind, duration, wash } = getSceneTransition(prevSceneIdx, nextSceneIdx);
+      const prevSceneEl = scenes[prevSceneIdx];
+      const nextSceneEl = scenes[nextSceneIdx];
+
+      // Keep the departing slide visible inside its leaving scene while the whole scene exits
+      slides.forEach((slide, i) => {
+        if (i === currentIndex) {
+          slide.classList.add('is-active');
+        } else {
+          slide.classList.remove('is-active');
+          if (i === prevIndex) {
+            slide.classList.add('is-leaving-slide');
+          }
+        }
+      });
+
+      // Set active scene states for the physical transition
+      scenes.forEach((scene, sIdx) => {
+        scene.classList.toggle('is-active', sIdx === nextSceneIdx);
+      });
+
+      prevSceneEl.classList.add('is-leaving', `anim-leave-${kind}`);
+      nextSceneEl.classList.add('is-entering', `anim-enter-${kind}`);
+
+      if (wash) {
+        startPixelWash(wash);
+      }
+
+      // Keep drone footage playing smoothly while Village scene exits, then pause after exit
+      updateDroneScene(currentIndex, { keepPlayingDuringExit: prevSceneIdx === 3 });
+      updateMagicNeedHeader(currentIndex);
+
+      sceneTransitionTimerId = setTimeout(() => {
+        clearSceneTransitionClasses();
+        if (SLIDE_TO_SCENE[currentIndex] !== 3 && !droneVideo.paused) {
+          droneVideo.pause();
+        }
+        if (SLIDE_TO_SCENE[currentIndex] !== 4) {
+          gpsIconsRow.classList.remove('is-greyed', 'is-compact');
+          setGpsPoint2(false);
+        }
+      }, duration);
+    } else {
+      // Same-purpose scene (or initial load / replay): NO full-slide movement
+      scenes.forEach((scene, sIdx) => {
+        scene.classList.toggle('is-active', sIdx === nextSceneIdx);
+      });
+
+      slides.forEach((slide, i) => {
+        if (i === currentIndex) {
+          if (forceReplay) {
+            slide.classList.remove('is-active');
+            void slide.offsetWidth; // Force reflow to replay CSS transitions
+          }
+          slide.classList.add('is-active');
+        } else {
+          slide.classList.remove('is-active');
+        }
+      });
+
+      updateDroneScene(currentIndex);
+      updateMagicNeedHeader(currentIndex);
+    }
+
+    // Kick off slide-specific animations (slight delay when arriving via a physical scene transition)
+    const entryDelay = isSceneChange ? 260 : 0;
+    if (currentIndex === 0) {
+      startCoverAnimation();
+    } else if (currentIndex === 3) {
+      startAthletesAnimation(entryDelay);
+    } else if (currentIndex === 6 || currentIndex === 7) {
+      // Force fresh color->grey run when arriving onto Slide 7 from another scene or via replay
+      const replayGps = forceReplay || (currentIndex === 6 && prevIndex !== 7);
+      updateGpsScene(currentIndex, {
+        extraDelay: entryDelay,
+        revealBuild,
+        forceReplay: replayGps,
+      });
+    } else if (!isSceneChange) {
+      updateGpsScene(currentIndex);
+    }
+
+    // Update HUD, progress bar, URL hash, and overview cards
+    hudCounter.textContent = `${currentIndex + 1} / ${totalSlides}`;
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.disabled = currentIndex === totalSlides - 1;
+    progressBar.style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+
+    const targetHash = `#slide-${currentIndex + 1}`;
+    if (window.location.hash !== targetHash) {
+      history.replaceState(null, '', targetHash);
+    }
+
+    updateOverviewHighlight();
+  }
+
+  function nextSlide() {
+    // Slide 8 build step: first click reveals Point 2 before advancing to Slide 9
+    if (currentIndex === 7 && !gpsPoint2Revealed) {
+      setGpsPoint2(true);
+      return;
+    }
+    if (currentIndex < totalSlides - 1) {
+      goToSlide(currentIndex + 1);
+    }
+  }
+
+  function prevSlide() {
+    // Slide 8 build step: going back hides Point 2 first before returning to Slide 7
+    if (currentIndex === 7 && gpsPoint2Revealed) {
+      setGpsPoint2(false);
+      return;
+    }
+    if (currentIndex > 0) {
+      const target = currentIndex - 1;
+      // Stepping backward from Slide 9 into Slide 8 shows both points already revealed
+      goToSlide(target, { revealBuild: target === 7 });
+    }
+  }
+
+  function replayCurrentSlide() {
+    goToSlide(currentIndex, { forceReplay: true });
+  }
+
+  /* ========================================================================
+     8. Slide Overview Drawer & HUD Auto-Hide
+     ======================================================================== */
+  function buildOverviewGrid() {
+    overviewGrid.innerHTML = '';
+    SLIDE_META.forEach((meta, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'overview-card';
+      btn.dataset.slideIdx = String(idx);
+      btn.innerHTML = `
+        <span class="overview-card-num">${String(idx + 1).padStart(2, '0')}</span>
+        <span class="overview-card-title">${meta.title}</span>
+        <span class="overview-card-note">${meta.note}</span>
+      `;
+      btn.addEventListener('click', () => {
+        setOverviewOpen(false);
+        goToSlide(idx);
+      });
+      overviewGrid.appendChild(btn);
+    });
+  }
+
+  function updateOverviewHighlight() {
+    const cards = overviewGrid.querySelectorAll('.overview-card');
+    cards.forEach((card, i) => {
+      card.classList.toggle('is-current', i === currentIndex);
+    });
+  }
+
+  function setOverviewOpen(open) {
+    overviewOpen = open;
+    overviewModal.classList.toggle('is-open', open);
+    overviewModal.setAttribute('aria-hidden', String(!open));
+    if (open) {
+      updateOverviewHighlight();
+    }
+  }
+
+  function wakeHud() {
+    presenterHud.classList.remove('is-idle');
+    clearTimeout(hudIdleTimerId);
+    hudIdleTimerId = setTimeout(() => {
+      if (!overviewOpen && !presenterHud.matches(':hover')) {
+        presenterHud.classList.add('is-idle');
+      }
+    }, 2600);
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }
+
+  /* ========================================================================
+     9. Input Listeners (Keyboard, Pointer, Touch, Hash)
+     ======================================================================== */
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+    if (overviewOpen) {
+      if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') {
+        e.preventDefault();
+        setOverviewOpen(false);
+      }
+      return;
+    }
+
+    switch (e.key) {
+      case 'ArrowRight':
+      case ' ':
+      case 'Enter':
+      case 'PageDown':
+        e.preventDefault();
+        nextSlide();
+        break;
+      case 'ArrowLeft':
+      case 'Backspace':
+      case 'PageUp':
+        e.preventDefault();
+        prevSlide();
+        break;
+      case 'Home':
+        e.preventDefault();
+        goToSlide(0);
+        break;
+      case 'End':
+        e.preventDefault();
+        goToSlide(totalSlides - 1);
+        break;
+      case 'r':
+      case 'R':
+        e.preventDefault();
+        replayCurrentSlide();
+        wakeHud();
+        break;
+      case 'g':
+      case 'G':
+        e.preventDefault();
+        setOverviewOpen(true);
+        break;
+      case 'f':
+      case 'F':
+        e.preventDefault();
+        toggleFullscreen();
+        break;
+      default:
+        if (/^[1-9]$/.test(e.key)) {
+          const idx = parseInt(e.key, 10) - 1;
+          if (idx < totalSlides) {
+            e.preventDefault();
+            goToSlide(idx);
+          }
+        }
+        break;
+    }
+  });
+
+  // Click on stage left/right zones to navigate cleanly
+  viewport.addEventListener('click', (e) => {
+    if (overviewOpen) return;
+    if (e.target.closest('.presenter-hud, .overview-modal, a, button')) return;
+
+    const xRatio = e.clientX / window.innerWidth;
+    if (xRatio < 0.28) {
+      prevSlide();
+    } else {
+      nextSlide();
+    }
+  });
+
+  // Touch swipe support
+  viewport.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+
+  viewport.addEventListener(
+    'touchend',
+    (e) => {
+      if (touchStartX === null || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      touchStartX = null;
+      touchStartY = null;
+
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    },
+    { passive: true }
+  );
+
+  // HUD button bindings
+  prevBtn.addEventListener('click', () => {
+    prevSlide();
+    wakeHud();
+  });
+  nextBtn.addEventListener('click', () => {
+    nextSlide();
+    wakeHud();
+  });
+  replayBtn.addEventListener('click', () => {
+    replayCurrentSlide();
+    wakeHud();
+  });
+  gridBtn.addEventListener('click', () => setOverviewOpen(true));
+  fsBtn.addEventListener('click', () => toggleFullscreen());
+  overviewClose.addEventListener('click', () => setOverviewOpen(false));
+  overviewModal.addEventListener('click', (e) => {
+    if (e.target === overviewModal) setOverviewOpen(false);
+  });
+
+  window.addEventListener('mousemove', wakeHud, { passive: true });
+  window.addEventListener('resize', updateStageScale);
+  window.addEventListener('hashchange', () => {
+    const idx = parseInitialSlide();
+    if (idx !== currentIndex) {
+      goToSlide(idx);
+    }
+  });
+  document.addEventListener('fullscreenchange', updateStageScale);
+
+  /* ========================================================================
+     10. Initialization
+     ======================================================================== */
+  function parseInitialSlide() {
+    const match = window.location.hash.match(/^#slide-(\d+)$/);
+    if (!match) return 0;
+    const n = parseInt(match[1], 10) - 1;
+    return Number.isNaN(n) ? 0 : Math.max(0, Math.min(totalSlides - 1, n));
+  }
+
+  buildOverviewGrid();
+  updateStageScale();
+  wakeHud();
+
+  const initialSlide = parseInitialSlide();
+  goToSlide(initialSlide, { forceReplay: true });
+})();

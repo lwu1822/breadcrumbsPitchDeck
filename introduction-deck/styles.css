@@ -1,0 +1,1714 @@
+/* ==========================================================================
+   Breadcrumbs — Navigating the Olympic Village (Introduction Section)
+   Base Figma Coordinate System: 906.6667 x 510 (16:9)
+   ========================================================================== */
+
+:root {
+  --bg-outer: #161616;
+  --bg-slide: #2d2d2d;
+  --gold: #ffc355;
+  --white: #ffffff;
+  --muted: #969696;
+  --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-outer);
+  color: var(--white);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Viewport & Responsive 16:9 Stage
+   ========================================================================== */
+
+.deck-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #222222 0%, #121212 100%);
+  overflow: hidden;
+}
+
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: rgba(255, 255, 255, 0.06);
+  z-index: 60;
+  pointer-events: none;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 9.09%;
+  background: var(--gold);
+  transition: width 0.55s var(--ease-out-expo);
+}
+
+.stage-shell {
+  position: relative;
+  width: 906.6667px;
+  height: 510px;
+  transform-origin: center center;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg-slide);
+}
+
+.deck-viewport.is-fullscreen .stage-shell {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.slide-stage {
+  position: relative;
+  width: 906.6667px;
+  height: 510px;
+  background-color: #1a1a1a;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Purpose-Grouped Scene Containers & Physical Slide Transitions
+   Only triggered when switching between slides of DIFFERENT purposes!
+   ========================================================================== */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg-slide);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+  will-change: transform, clip-path, opacity;
+}
+
+.scene-village {
+  background-color: #14181f;
+}
+
+.scene.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 20;
+}
+
+.scene.is-leaving {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: none;
+  z-index: 18;
+}
+
+.scene.is-entering {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 24;
+}
+
+/* 1. Horizontal Push (Left / Right) */
+.scene.anim-enter-push-left {
+  animation: sceneEnterPushLeft 0.68s var(--ease-out-expo) both;
+  box-shadow: -1px 0 0 rgba(255, 255, 255, 0.08), -18px 0 36px rgba(0, 0, 0, 0.35);
+}
+
+.scene.anim-leave-push-left {
+  animation: sceneLeavePushLeft 0.68s var(--ease-out-expo) both;
+}
+
+.scene.anim-enter-push-right {
+  animation: sceneEnterPushRight 0.68s var(--ease-out-expo) both;
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.08), 18px 0 36px rgba(0, 0, 0, 0.35);
+}
+
+.scene.anim-leave-push-right {
+  animation: sceneLeavePushRight 0.68s var(--ease-out-expo) both;
+}
+
+@keyframes sceneEnterPushLeft {
+  from { transform: translate3d(100%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes sceneLeavePushLeft {
+  from { transform: translate3d(0, 0, 0); filter: brightness(1); }
+  to { transform: translate3d(-100%, 0, 0); filter: brightness(0.75); }
+}
+
+@keyframes sceneEnterPushRight {
+  from { transform: translate3d(-100%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes sceneLeavePushRight {
+  from { transform: translate3d(0, 0, 0); filter: brightness(1); }
+  to { transform: translate3d(100%, 0, 0); filter: brightness(0.75); }
+}
+
+/* 2. Vertical Push (Up / Down) */
+.scene.anim-enter-push-up {
+  animation: sceneEnterPushUp 0.72s var(--ease-out-expo) both;
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.08), 0 -18px 36px rgba(0, 0, 0, 0.35);
+}
+
+.scene.anim-leave-push-up {
+  animation: sceneLeavePushUp 0.72s var(--ease-out-expo) both;
+}
+
+.scene.anim-enter-push-down {
+  animation: sceneEnterPushDown 0.72s var(--ease-out-expo) both;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 36px rgba(0, 0, 0, 0.35);
+}
+
+.scene.anim-leave-push-down {
+  animation: sceneLeavePushDown 0.72s var(--ease-out-expo) both;
+}
+
+@keyframes sceneEnterPushUp {
+  from { transform: translate3d(0, 100%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes sceneLeavePushUp {
+  from { transform: translate3d(0, 0, 0); filter: brightness(1); }
+  to { transform: translate3d(0, -100%, 0); filter: brightness(0.75); }
+}
+
+@keyframes sceneEnterPushDown {
+  from { transform: translate3d(0, -100%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes sceneLeavePushDown {
+  from { transform: translate3d(0, 0, 0); filter: brightness(1); }
+  to { transform: translate3d(0, 100%, 0); filter: brightness(0.75); }
+}
+
+/* 3. Curtain Wipe (Scale <-> Village Drone Video) */
+.scene.anim-enter-wipe-left {
+  animation: sceneEnterWipeLeft 0.78s var(--ease-out-expo) both;
+}
+
+.scene.anim-leave-wipe-left {
+  animation: sceneLeaveUnderWipe 0.78s var(--ease-out-expo) both;
+}
+
+.scene.anim-enter-wipe-right {
+  animation: sceneEnterWipeRight 0.78s var(--ease-out-expo) both;
+}
+
+.scene.anim-leave-wipe-right {
+  animation: sceneLeaveUnderWipe 0.78s var(--ease-out-expo) both;
+}
+
+@keyframes sceneEnterWipeLeft {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes sceneEnterWipeRight {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes sceneLeaveUnderWipe {
+  from { transform: scale(1); filter: brightness(1); }
+  to { transform: scale(0.965); filter: brightness(0.62); }
+}
+
+/* 4. Breadcrumbs Pixelated Wash Sweep (GPS Failure <-> Athlete Need & Quotes) */
+.scene.anim-enter-wash-left {
+  animation: sceneEnterWashLeft 0.86s var(--ease-out-expo) both;
+}
+
+.scene.anim-leave-wash-left {
+  animation: sceneLeaveWashLeft 0.86s var(--ease-out-expo) both;
+}
+
+.scene.anim-enter-wash-right {
+  animation: sceneEnterWashRight 0.86s var(--ease-out-expo) both;
+}
+
+.scene.anim-leave-wash-right {
+  animation: sceneLeaveWashRight 0.86s var(--ease-out-expo) both;
+}
+
+@keyframes sceneEnterWashLeft {
+  0%, 36% { opacity: 0; transform: translate3d(18px, 0, 0); }
+  58%, 100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes sceneLeaveWashLeft {
+  0%, 34% { opacity: 1; transform: translate3d(0, 0, 0); }
+  56%, 100% { opacity: 0; transform: translate3d(-18px, 0, 0); }
+}
+
+@keyframes sceneEnterWashRight {
+  0%, 36% { opacity: 0; transform: translate3d(-18px, 0, 0); }
+  58%, 100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes sceneLeaveWashRight {
+  0%, 34% { opacity: 1; transform: translate3d(0, 0, 0); }
+  56%, 100% { opacity: 0; transform: translate3d(18px, 0, 0); }
+}
+
+/* Crisp Pixelated Breadcrumbs Wash Canvas */
+.slide-wash-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 38;
+  image-rendering: pixelated;
+}
+
+/* ==========================================================================
+   Internal Slide Container Transitions (Used within same-purpose scenes)
+   ========================================================================== */
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 10;
+  transition:
+    opacity 0.5s var(--ease-out-expo),
+    visibility 0s linear 0.5s;
+}
+
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 20;
+  transition:
+    opacity 0.5s var(--ease-out-expo),
+    visibility 0s linear 0s;
+}
+
+/* Instant visibility inside entering/leaving scenes so the whole slide moves as a solid unit */
+.scene.is-entering .slide.is-active,
+.scene.is-leaving .slide.is-leaving-slide {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.slide.is-leaving-slide .anim-rise,
+.slide.is-leaving-slide .anim-rise-soft,
+.slide.is-leaving-slide .anim-pop,
+.slide.is-leaving-slide .anim-stagger,
+.slide.is-leaving-slide .cover-brand,
+.slide.is-leaving-slide .cover-title,
+.slide.is-leaving-slide .cover-trail-line,
+.slide.is-leaving-slide .city-item,
+.slide.is-leaving-slide .temp-word-all,
+.slide.is-leaving-slide .temp-word-gold,
+.slide.is-leaving-slide .gps-icon-slot,
+.slide.is-leaving-slide .anim-quote-photo,
+.slide.is-leaving-slide .anim-quote-line {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.accent-gold {
+  color: var(--gold);
+}
+
+.rot-12 {
+  width: 100%;
+  height: 100%;
+  transform: rotate(12.03deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rot-12 img,
+.rot-12 svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   Reusable Subtle Entrance Helpers
+   ========================================================================== */
+
+.anim-rise {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.65s var(--ease-out-expo),
+    transform 0.65s var(--ease-out-expo);
+}
+
+.slide.is-active .anim-rise {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.anim-rise-soft {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.75s var(--ease-out-expo) 0.14s,
+    transform 0.75s var(--ease-out-expo) 0.14s;
+}
+
+.slide.is-active .anim-rise-soft {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.anim-pop {
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  transition:
+    opacity 0.7s var(--ease-out-expo) 0.06s,
+    transform 0.7s var(--ease-out-expo) 0.06s;
+}
+
+.slide.is-active .anim-pop {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.anim-stagger {
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition:
+    opacity 0.65s var(--ease-out-expo),
+    transform 0.65s var(--ease-out-expo);
+  transition-delay: calc(0.14s + var(--stagger, 0) * 0.095s);
+}
+
+.slide.is-active .anim-stagger {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ==========================================================================
+   PERSISTENT FOOTER (Exact Figma specs across all slides)
+   ========================================================================== */
+
+.slide-footer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+}
+
+.footer-brand {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.footer-bread {
+  position: absolute;
+  left: 18.04px;
+  top: 472px;
+  width: 23.9px;
+  height: 22.27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-bread .rot-12 {
+  width: 20.52px;
+  height: 18.39px;
+}
+
+.footer-crumb {
+  position: absolute;
+  top: 473.01px;
+  width: 7.02px;
+  height: 7.03px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-crumb .rot-12 {
+  width: 5.92px;
+  height: 5.93px;
+}
+
+.footer-crumb-1 {
+  left: 33.00px;
+}
+
+.footer-crumb-2 {
+  left: 40.07px;
+}
+
+.footer-brand-name {
+  position: absolute;
+  left: 40.16px;
+  top: 479.39px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13.347px;
+  line-height: 1;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.footer-course {
+  position: absolute;
+  left: 162px;
+  top: 481px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.footer-date {
+  position: absolute;
+  left: 832px;
+  top: 481px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   SLIDE 1: COVER (Figma 1:2)
+   ========================================================================== */
+
+.cover-brand {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.7s var(--ease-out-expo) 0.08s,
+    transform 0.7s var(--ease-out-expo) 0.08s;
+}
+
+.slide-cover.is-active .cover-brand {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cover-brand-bread {
+  position: absolute;
+  left: 159.03px;
+  top: 156.98px;
+  width: 105.63px;
+  height: 98.43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-brand-bread .rot-12 {
+  width: 90.80px;
+  height: 81.40px;
+}
+
+.cover-brand-crumb {
+  position: absolute;
+  top: 161.47px;
+  width: 31.01px;
+  height: 31.06px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-brand-crumb .rot-12 {
+  width: 26.12px;
+  height: 26.18px;
+}
+
+.cover-brand-crumb-1 {
+  left: 225.49px;
+}
+
+.cover-brand-crumb-2 {
+  left: 256.41px;
+}
+
+.cover-brand-text {
+  position: absolute;
+  left: 256.91px;
+  top: 189.64px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 58.982px;
+  line-height: 1.08;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.cover-title {
+  position: absolute;
+  left: 241px;
+  top: 267px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.25;
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.75s var(--ease-out-expo) 0.2s,
+    transform 0.75s var(--ease-out-expo) 0.2s;
+}
+
+.slide-cover.is-active .cover-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Cover Trail Layer: Location Marker + 3 Breadcrumbs */
+.cover-trail-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cover-trail-line {
+  position: absolute;
+  left: 26px;
+  top: 384.5px;
+  width: 652px;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(255, 255, 255, 0.08) 4px,
+    transparent 4px,
+    transparent 12px
+  );
+  opacity: 0;
+  transition: opacity 0.9s ease 0.35s;
+}
+
+.slide-cover.is-active .cover-trail-line {
+  opacity: 1;
+}
+
+.cover-marker-wrap {
+  position: absolute;
+  left: -52px;
+  top: 314px;
+  width: 141.319px;
+  height: 141.489px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  will-change: transform, opacity;
+}
+
+.cover-marker-rot {
+  width: 115.336px;
+  height: 115.576px;
+  transform: rotate(-15deg);
+}
+
+.cover-marker-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.marker-cone {
+  animation: radarBreathe 2.8s ease-in-out infinite;
+}
+
+@keyframes radarBreathe {
+  0%, 100% { fill-opacity: 0.48; }
+  50% { fill-opacity: 0.68; }
+}
+
+.cover-crumb {
+  position: absolute;
+  width: 13.684px;
+  height: 13.704px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  transition: transform 0.38s var(--ease-out-expo);
+}
+
+.cover-crumb .rot-12 {
+  width: 11.5284px;
+  height: 11.5542px;
+}
+
+.crumb-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Default & post-visit crumb state: crisp white stroke */
+.crumb-path {
+  fill: var(--gold);
+  stroke: #ffffff;
+  stroke-width: 1.55px;
+  stroke-linejoin: round;
+  paint-order: fill stroke;
+  transition:
+    stroke 0.32s var(--ease-smooth),
+    stroke-width 0.32s var(--ease-smooth),
+    fill 0.32s var(--ease-smooth);
+}
+
+/* Targeted crumb state (marker currently moving to this crumb): black stroke */
+.cover-crumb.is-target {
+  transform: scale(1.14);
+}
+
+.cover-crumb.is-target .crumb-path {
+  stroke: #000000;
+  stroke-width: 2.1px;
+}
+
+/* ==========================================================================
+   SLIDE 2: MEET THE TEAM (Figma 3:419)
+   ========================================================================== */
+
+.slide-heading {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.team-heading {
+  left: 314px;
+  top: 65px;
+}
+
+.team-member {
+  position: absolute;
+  top: 188px;
+  width: 176px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.team-avatar-ring {
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+}
+
+.team-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.team-name {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.1;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.team-role {
+  margin-top: 6.5px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   SLIDE 3: COACHES (Figma 4:568)
+   ========================================================================== */
+
+.coaches-heading {
+  left: 368px;
+  top: 61px;
+}
+
+.coach-card {
+  position: absolute;
+  top: 195px;
+  width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.coach-orb {
+  width: 89px;
+  height: 89px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.coach-orb img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.coach-name {
+  margin-top: 19px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.08;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.coach-role {
+  margin-top: 7px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   SLIDE 4: ~17,000 ATHLETES (Figma 4:543)
+   Fast ease-out number counter + hand-drawn stroke under "UCLA campus"
+   ========================================================================== */
+
+.la28-logo-wrap {
+  position: absolute;
+  left: 286px;
+  top: 80px;
+  width: 333px;
+  height: 175px;
+}
+
+.la28-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.athletes-headline {
+  position: absolute;
+  left: 50%;
+  top: 269px;
+  width: 680px;
+  margin-left: -340px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.12;
+  text-align: center;
+  color: var(--white);
+}
+
+.athletes-line-1,
+.athletes-line-2 {
+  display: block;
+}
+
+.athletes-line-2 {
+  margin-top: 8px;
+}
+
+.counter-box {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-ghost {
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+.counter-value {
+  position: absolute;
+  right: 0;
+  top: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.35s ease;
+}
+
+.counter-value.is-settled {
+  color: var(--white);
+}
+
+.athletes-underline-target {
+  position: relative;
+  display: inline-block;
+}
+
+.handdrawn-stroke-svg {
+  position: absolute;
+  left: 20px;
+  bottom: -9px;
+  width: calc(100% - 16px);
+  height: 15px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.handdrawn-path-main {
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+}
+
+.athletes-underline-target.is-drawn .handdrawn-path-main {
+  animation: drawHandStrokeMain 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes drawHandStrokeMain {
+  from { stroke-dashoffset: 340; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ==========================================================================
+   PERSISTENT DRONE VIDEO & MORPHING CARD (Slides 5 & 6)
+   ========================================================================== */
+
+.drone-bg-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+  background: #14181f;
+}
+
+.drone-video {
+  position: absolute;
+  left: -111px;
+  top: -26px;
+  width: 1127px;
+  height: 562px;
+  object-fit: cover;
+  transform: scale(1.015);
+  transition: transform 8s ease-out;
+}
+
+.scene-village.is-active .drone-video,
+.scene-village.is-entering .drone-video {
+  transform: scale(1);
+}
+
+.drone-bottom-scrim {
+  position: absolute;
+  left: 0;
+  top: 367px;
+  width: 907px;
+  height: 193px;
+  background: linear-gradient(to top, #000000 0%, rgba(6, 6, 6, 0) 100%);
+  pointer-events: none;
+}
+
+/* Morphing dark rounded card shared cleanly between Slide 5 and Slide 6 */
+.city-morph-card {
+  position: absolute;
+  left: 247px;
+  top: 81px;
+  width: 410px;
+  height: 347px;
+  border-radius: 16px;
+  background: rgba(45, 45, 45, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  opacity: 1;
+  pointer-events: none;
+  z-index: 12;
+  transition:
+    top 0.65s var(--ease-out-expo),
+    height 0.65s var(--ease-out-expo),
+    background-color 0.65s var(--ease-out-expo);
+}
+
+.city-morph-card.mode-city {
+  top: 81px;
+  height: 347px;
+  background: rgba(45, 45, 45, 0.85);
+}
+
+.city-morph-card.mode-temp {
+  top: 167px;
+  height: 169px;
+  background: rgba(45, 45, 45, 0.98);
+}
+
+/* ==========================================================================
+   SLIDE 5: UCLA BECOMES A CITY (Figma 6:597)
+   ========================================================================== */
+
+.city-content-box {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+}
+
+.city-heading {
+  position: absolute;
+  left: 50%;
+  top: 116px;
+  width: 537px;
+  margin-left: -268.5px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34.701px;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--white);
+  text-shadow: 0 3.47px 20.56px rgba(0, 0, 0, 0.25);
+}
+
+.city-list {
+  list-style: none;
+  position: absolute;
+  left: 0;
+  top: 185px;
+  width: 100%;
+  text-align: center;
+}
+
+.city-item {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 26px;
+  color: var(--white);
+  text-shadow: 0 2.654px 15.724px rgba(0, 0, 0, 0.25);
+  margin-bottom: 10.4px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.52s var(--ease-out-expo),
+    transform 0.52s var(--ease-out-expo);
+  transition-delay: calc(0.2s + var(--item-idx, 0) * 0.11s);
+}
+
+.slide-city.is-active .city-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   SLIDE 6: ALL TEMPORARY. (Figma 6:644)
+   ========================================================================== */
+
+.temp-content-box {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+}
+
+.temp-heading {
+  position: absolute;
+  left: 50%;
+  top: 233px;
+  width: 537px;
+  margin-left: -268.5px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34.701px;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--white);
+  text-shadow: 0 3.47px 20.56px rgba(0, 0, 0, 0.25);
+}
+
+.temp-word-all {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.55s var(--ease-out-expo) 0.18s,
+    transform 0.55s var(--ease-out-expo) 0.18s;
+}
+
+.temp-word-gold {
+  display: inline-block;
+  color: var(--gold);
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  transition:
+    opacity 0.65s var(--ease-out-expo) 0.36s,
+    transform 0.65s var(--ease-out-expo) 0.36s;
+}
+
+.slide-temporary.is-active .temp-word-all {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-temporary.is-active .temp-word-gold {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ==========================================================================
+   SLIDES 7 & 8: STANDARD GPS NAVIGATION TOOLS FAIL.
+   Slide 7 (Figma 20:56 -> 20:116): Auto-transitions icons color -> grey
+   Slide 8 (Figma 35:656): Icons smoothly animate up & smaller; Point 1 enters;
+                           Point 2 reveals on click/Next!
+   ========================================================================== */
+
+.gps-shared-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.gps-heading {
+  position: absolute;
+  left: 123px;
+  top: 52px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.gps-fail-word {
+  color: var(--gold);
+}
+
+.gps-icons-row {
+  position: absolute;
+  inset: 0;
+}
+
+.gps-icon-slot {
+  position: absolute;
+  top: 200px;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    left 0.72s var(--ease-out-expo),
+    top 0.72s var(--ease-out-expo),
+    width 0.72s var(--ease-out-expo),
+    height 0.72s var(--ease-out-expo),
+    transform 0.9s var(--ease-out-expo),
+    opacity 0.65s var(--ease-out-expo);
+}
+
+.gps-icon-google {
+  left: 272px;
+  width: 100px;
+  height: 143px;
+}
+
+.gps-icon-apple {
+  left: 492px;
+  width: 142px;
+  height: 142px;
+}
+
+/* Slide 8 compact target positions (exact Figma 35:656) */
+.gps-icons-row.is-compact .gps-icon-google {
+  left: 380px;
+  top: 160px;
+  width: 57px;
+  height: 82px;
+}
+
+.gps-icons-row.is-compact .gps-icon-apple {
+  left: 475px;
+  top: 160px;
+  width: 79px;
+  height: 79px;
+}
+
+.gps-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.gps-img-color {
+  opacity: 1;
+  filter: saturate(1) brightness(1);
+  transition:
+    opacity 1.5s var(--ease-smooth),
+    filter 1.5s var(--ease-smooth);
+}
+
+.gps-img-gray {
+  opacity: 0;
+  transition: opacity 1.5s var(--ease-smooth);
+}
+
+/* Auto-triggered grey state (no click required) */
+.gps-icons-row.is-greyed .gps-icon-slot {
+  transform: translateY(3px) scale(0.965);
+}
+
+/* Keep exact Figma size when icons animate into compact Slide 8 position */
+.gps-icons-row.is-compact .gps-icon-slot {
+  transform: translateY(0) scale(1);
+}
+
+.gps-icons-row.is-greyed .gps-img-color {
+  opacity: 0;
+  filter: saturate(0) brightness(0.92);
+}
+
+.gps-icons-row.is-greyed .gps-img-gray {
+  opacity: 1;
+}
+
+/* Slide 8 Detail Points (Figma 35:656) */
+.gps-point {
+  position: absolute;
+  transform: translate(-50%, 14px);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.32;
+  text-align: center;
+  color: var(--white);
+  opacity: 0;
+  transition:
+    opacity 0.62s var(--ease-out-expo),
+    transform 0.62s var(--ease-out-expo);
+}
+
+.gps-point strong {
+  font-weight: 700;
+}
+
+.gps-point-1 {
+  left: 475px;
+  top: 293px;
+  width: 432px;
+  transition-delay: 0.22s;
+}
+
+.slide-gps-details.is-active .gps-point-1 {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.gps-point-2 {
+  left: 469.5px;
+  top: 374px;
+  width: 421px;
+  transition-delay: 0s;
+}
+
+.slide-gps-details.is-active .gps-point-2.is-revealed {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.slide-gps-details.is-leaving-slide .gps-point-1,
+.slide-gps-details.is-leaving-slide .gps-point-2.is-revealed {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition: none;
+}
+
+/* ==========================================================================
+   PERSISTENT MAGIC-MOVE HEADER (Slides 8, 9, 10, 11)
+   ========================================================================== */
+
+.magic-need-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 1;
+}
+
+.magic-need-title {
+  position: absolute;
+  left: 66px;
+  top: 233px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+  color: var(--white);
+  white-space: nowrap;
+  opacity: 1;
+  transition: top 0.72s var(--ease-out-expo);
+}
+
+.magic-need-layer.mode-center .magic-need-title {
+  top: 233px;
+}
+
+.magic-need-layer.mode-top .magic-need-title {
+  top: 49px;
+}
+
+.magic-need-subtitle {
+  position: absolute;
+  left: 66px;
+  top: 99px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.55s var(--ease-out-expo) 0.16s,
+    transform 0.55s var(--ease-out-expo) 0.16s;
+}
+
+.magic-need-layer.mode-top .magic-need-subtitle {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   SLIDES 9, 10, 11: ATHLETE & PM QUOTES (Figma 20:97, 20:142, 25:166)
+   ========================================================================== */
+
+.quote-photo-frame {
+  position: absolute;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+  background: #232323;
+}
+
+.quote-photo-tasha {
+  left: 186px;
+  top: 190px;
+  width: 175px;
+  height: 167px;
+}
+
+.quote-photo-prince {
+  left: 148px;
+  top: 217px;
+  width: 185px;
+  height: 172px;
+}
+
+.quote-photo-heather {
+  left: 148px;
+  top: 203px;
+  width: 185px;
+  height: 172px;
+}
+
+.quote-photo-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Exact Figma crop for Prince Moses Mumba */
+.quote-photo-prince-img {
+  position: absolute;
+  height: 168.87%;
+  left: -4.54%;
+  top: -8.14%;
+  width: 104.54%;
+  max-width: none;
+  display: block;
+}
+
+.anim-quote-photo {
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition:
+    opacity 0.65s var(--ease-out-expo) 0.1s,
+    transform 0.65s var(--ease-out-expo) 0.1s;
+}
+
+.slide.is-active .anim-quote-photo {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.quote-text-col {
+  position: absolute;
+}
+
+.quote-text-tasha {
+  left: 391px;
+  top: 205px;
+  width: 413px;
+}
+
+.quote-text-prince {
+  left: 379px;
+  top: 182px;
+  width: 428px;
+}
+
+.quote-text-heather {
+  left: 379px;
+  top: 182px;
+  width: 396px;
+}
+
+.quote-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.08;
+  color: var(--white);
+}
+
+.quote-role {
+  margin-top: 3px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 15.396px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.quote-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.32;
+  color: var(--white);
+}
+
+.quote-body-tasha {
+  margin-top: 25px;
+}
+
+.quote-body-prince {
+  margin-top: 25px;
+}
+
+.quote-body-heather {
+  margin-top: 24px;
+}
+
+.quote-bullets {
+  list-style: disc;
+  padding-left: 24px;
+  margin-bottom: 18px;
+}
+
+.quote-bullets li + li {
+  margin-top: 16px;
+}
+
+.quote-pullquote {
+  margin-top: 0;
+}
+
+.anim-quote-line {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.6s var(--ease-out-expo),
+    transform 0.6s var(--ease-out-expo);
+  transition-delay: var(--q-delay, 0.15s);
+}
+
+.slide.is-active .anim-quote-line {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   AUTO-HIDING PRESENTER HUD & OVERVIEW MODAL
+   ========================================================================== */
+
+.presenter-hud {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(24, 24, 24, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  z-index: 80;
+  opacity: 1;
+  transition: opacity 0.35s ease, transform 0.35s var(--ease-out-expo);
+}
+
+.presenter-hud.is-idle {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  pointer-events: none;
+}
+
+.hud-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.hud-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.hud-btn:active:not(:disabled) {
+  transform: scale(0.93);
+}
+
+.hud-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.hud-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+}
+
+.hud-section {
+  color: var(--gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+
+.hud-sep {
+  opacity: 0.4;
+}
+
+.hud-counter {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.hud-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  margin: 0 2px;
+}
+
+/* Overview Modal */
+.overview-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+  padding: 28px;
+}
+
+.overview-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.28s ease, visibility 0s linear 0s;
+}
+
+.overview-panel {
+  width: min(860px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #232323;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 22px 24px 24px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+}
+
+.overview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.overview-kicker {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+
+.overview-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--white);
+}
+
+.overview-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.overview-card {
+  text-align: left;
+  padding: 14px 14px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #2d2d2d;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.overview-card.is-current {
+  border-color: var(--gold);
+}
+
+.overview-card-num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.overview-card-title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.25;
+  color: var(--white);
+}
+
+.overview-card-note {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
