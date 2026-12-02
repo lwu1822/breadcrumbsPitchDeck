@@ -162,6 +162,8 @@
   let gpsPoint2Revealed = false;
   let fiftyQuestionsRevealed = false;
   let whyPoint2Revealed = false;
+  let followStepIndex = 0;
+  let followCurrentTx = 0;
   let hudIdleTimerId = null;
   let overviewOpen = false;
   let touchStartX = null;
@@ -518,6 +520,10 @@
     whyPoint2.classList.toggle('is-revealed', revealed);
   }
 
+  // Marker circle starts centered at x=-3.38px (left: -70px, tx: 0).
+  // Breadcrumb centers: 172.01, 285.01, 398.01 => tx: 175.4, 288.4, 401.4
+  const FOLLOW_TX = [0, 175.4, 288.4, 401.4];
+
   function setFollowTargetCrumb(targetIdx) {
     followCrumbs.forEach((crumb, i) => {
       crumb.classList.toggle('is-target', i === targetIdx);
@@ -529,119 +535,77 @@
       cancelAnimationFrame(followRafId);
       followRafId = null;
     }
-    setFollowTargetCrumb(-1);
     if (resetSteps) {
+      followStepIndex = 0;
+      followCurrentTx = 0;
+      setFollowTargetCrumb(-1);
       followSteps.forEach((step) => step.classList.remove('is-revealed'));
       followMarkerWrap.style.transform = 'translate3d(0px, 0, 0)';
       followMarkerWrap.style.opacity = '1';
     }
   }
 
-  function startFollowAnimation(extraDelay = 0) {
-    stopFollowAnimation({ resetSteps: true });
+  function setFollowStep(targetStep, { instant = false } = {}) {
+    const clampedStep = Math.max(0, Math.min(3, targetStep));
+    const prevStep = followStepIndex;
+    followStepIndex = clampedStep;
 
-    // Marker circle starts centered at x=-3.38px (left: -70px, tx: 0).
-    // Breadcrumb centers: 172.01, 285.01, 398.01 => tx: 175.4, 288.4, 401.4
-    const TX_START = 0;
-    const TX_C0 = 175.4;
-    const TX_C1 = 288.4;
-    const TX_C2 = 401.4;
+    if (followRafId !== null) {
+      cancelAnimationFrame(followRafId);
+      followRafId = null;
+    }
 
-    const INITIAL_HOLD = 380 + extraDelay;
-    const SEG_TO_C0 = 1150;
-    const HOLD_C0 = 620;
-    const SEG_TO_C1 = 1050;
-    const HOLD_C1 = 620;
-    const SEG_TO_C2 = 1050;
-    const HOLD_C2 = 1350;
-    const SEG_RETURN = 1250;
-    const REST_START = 750;
+    const endTx = FOLLOW_TX[clampedStep];
+    const targetCrumb = clampedStep === 0 ? 0 : clampedStep - 1;
+    setFollowTargetCrumb(targetCrumb);
 
-    const CYCLE_MS =
-      SEG_TO_C0 +
-      HOLD_C0 +
-      SEG_TO_C1 +
-      HOLD_C1 +
-      SEG_TO_C2 +
-      HOLD_C2 +
-      SEG_RETURN +
-      REST_START;
+    if (instant) {
+      followCurrentTx = endTx;
+      followMarkerWrap.style.transform = `translate3d(${endTx.toFixed(2)}px, 0, 0)`;
+      followMarkerWrap.style.opacity = '1';
+      followSteps.forEach((step, i) => {
+        step.classList.toggle('is-revealed', i < clampedStep);
+      });
+      return;
+    }
 
-    const revealed = [false, false, false];
+    // Immediately sync any earlier steps or hide steps beyond targetStep when stepping back
+    followSteps.forEach((step, i) => {
+      if (clampedStep < prevStep) {
+        step.classList.toggle('is-revealed', i < clampedStep);
+      } else if (i < clampedStep - 1) {
+        step.classList.add('is-revealed');
+      }
+    });
+
+    const startTx = followCurrentTx;
+    const duration = clampedStep === 1 || (clampedStep === 0 && prevStep === 1) ? 740 : 660;
     const startTime = performance.now();
-
-    function revealStep(idx) {
-      if (!revealed[idx]) {
-        revealed[idx] = true;
-        followSteps[idx].classList.add('is-revealed');
-      }
-    }
-
-    function clearSteps() {
-      for (let i = 0; i < 3; i++) {
-        if (revealed[i]) {
-          revealed[i] = false;
-          followSteps[i].classList.remove('is-revealed');
-        }
-      }
-    }
+    let stepRevealed = clampedStep <= prevStep;
 
     function tick(now) {
       if (currentIndex !== 25) return;
 
-      const elapsed = now - startTime;
-      let tx = TX_START;
-      let targetCrumb = -1;
+      const raw = Math.min(1, (now - startTime) / duration);
+      const p = easeInOutCubic(raw);
+      followCurrentTx = startTx + (endTx - startTx) * p;
+      followMarkerWrap.style.transform = `translate3d(${followCurrentTx.toFixed(2)}px, 0, 0)`;
 
-      if (elapsed < INITIAL_HOLD) {
-        tx = TX_START;
-        targetCrumb = 0;
-      } else {
-        let t = (elapsed - INITIAL_HOLD) % CYCLE_MS;
-
-        if (t < SEG_TO_C0) {
-          const p = easeInOutCubic(t / SEG_TO_C0);
-          tx = TX_START + (TX_C0 - TX_START) * p;
-          targetCrumb = 0;
-          if (p > 0.72) revealStep(0);
-        } else if ((t -= SEG_TO_C0) < HOLD_C0) {
-          tx = TX_C0;
-          targetCrumb = 0;
-          revealStep(0);
-        } else if ((t -= HOLD_C0) < SEG_TO_C1) {
-          const p = easeInOutCubic(t / SEG_TO_C1);
-          tx = TX_C0 + (TX_C1 - TX_C0) * p;
-          targetCrumb = 1;
-          if (p > 0.72) revealStep(1);
-        } else if ((t -= SEG_TO_C1) < HOLD_C1) {
-          tx = TX_C1;
-          targetCrumb = 1;
-          revealStep(1);
-        } else if ((t -= HOLD_C1) < SEG_TO_C2) {
-          const p = easeInOutCubic(t / SEG_TO_C2);
-          tx = TX_C1 + (TX_C2 - TX_C1) * p;
-          targetCrumb = 2;
-          if (p > 0.72) revealStep(2);
-        } else if ((t -= SEG_TO_C2) < HOLD_C2) {
-          tx = TX_C2;
-          targetCrumb = 2;
-          revealStep(2);
-        } else if ((t -= HOLD_C2) < SEG_RETURN) {
-          // Fade photos & captions out cleanly as the animation restarts
-          clearSteps();
-          const p = easeInOutCubic(t / SEG_RETURN);
-          tx = TX_C2 + (TX_START - TX_C2) * p;
-          targetCrumb = -1;
-        } else {
-          clearSteps();
-          tx = TX_START;
-          targetCrumb = 0;
-        }
+      if (!stepRevealed && raw >= 0.62 && clampedStep > 0) {
+        stepRevealed = true;
+        followSteps[clampedStep - 1].classList.add('is-revealed');
       }
 
-      followMarkerWrap.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
-      setFollowTargetCrumb(targetCrumb);
-      followRafId = requestAnimationFrame(tick);
+      if (raw < 1) {
+        followRafId = requestAnimationFrame(tick);
+      } else {
+        followCurrentTx = endTx;
+        followMarkerWrap.style.transform = `translate3d(${endTx.toFixed(2)}px, 0, 0)`;
+        if (clampedStep > 0) {
+          followSteps[clampedStep - 1].classList.add('is-revealed');
+        }
+        followRafId = null;
+      }
     }
 
     followRafId = requestAnimationFrame(tick);
@@ -979,7 +943,7 @@
     } else if (currentIndex === 22) {
       setFiftyQuestions(Boolean(revealBuild));
     } else if (currentIndex === 25) {
-      startFollowAnimation(entryDelay);
+      setFollowStep(revealBuild ? 3 : 0, { instant: true });
     } else if (currentIndex === 26) {
       setWhyPoint2(Boolean(revealBuild));
     } else if (currentIndex === 6 || currentIndex === 7) {
@@ -1055,6 +1019,11 @@
       setFiftyQuestions(true);
       return;
     }
+    // Slide 26 build steps: each click glides the marker to the next breadcrumb (1 -> 2 -> 3)
+    if (currentIndex === 25 && followStepIndex < 3) {
+      setFollowStep(followStepIndex + 1);
+      return;
+    }
     // Slide 27 build step: first click reveals Point 2 before advancing
     if (currentIndex === 26 && !whyPoint2Revealed) {
       setWhyPoint2(true);
@@ -1078,6 +1047,11 @@
       setFiftyQuestions(false);
       return;
     }
+    // Slide 26 build steps: going back glides marker to previous dot before returning to Slide 25
+    if (currentIndex === 25 && followStepIndex > 0) {
+      setFollowStep(followStepIndex - 1);
+      return;
+    }
     // Slide 27 build step: going back hides Point 2 first before returning to Slide 26
     if (currentIndex === 26 && whyPoint2Revealed) {
       setWhyPoint2(false);
@@ -1086,7 +1060,7 @@
     if (currentIndex > 0) {
       const target = currentIndex - 1;
       // Stepping backward into a build slide shows its revealed state
-      goToSlide(target, { revealBuild: target === 7 || target === 22 || target === 26 });
+      goToSlide(target, { revealBuild: target === 7 || target === 22 || target === 25 || target === 26 });
     }
   }
 
