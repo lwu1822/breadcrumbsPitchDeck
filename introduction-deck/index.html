@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css?v=15" />
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=17" />
   <link rel="stylesheet" href="research-slides.css?v=1" />
 </head>
+
 <body>
   <main class="deck-viewport" id="deckViewport" aria-label="Breadcrumbs Introduction Slide Deck">
     <!-- Subtle section progress hairline -->
@@ -28,109 +29,91 @@
              SCENE 0: COVER (Slide 1)
         ========================================================== -->
         <div class="scene scene-cover" data-scene="0">
-        <!-- =========================================================
+          <!-- =========================================================
              SLIDE 1: COVER (Figma 1:2 + 6:591)
         ========================================================== -->
-        <section class="slide slide-cover" data-slide="0" data-title="Cover">
-          <div class="cover-brand">
-            <div class="cover-brand-bread">
-              <div class="rot-12">
-                <img src="assets/logo-bread-gold.svg" alt="" />
+          <section class="slide slide-cover" data-slide="0" data-title="Cover">
+            <div class="cover-brand">
+              <div class="cover-brand-bread">
+                <div class="rot-12">
+                  <img src="assets/logo-bread-gold.svg" alt="" />
+                </div>
               </div>
-            </div>
-            <div class="cover-brand-crumb cover-brand-crumb-1">
-              <div class="rot-12">
-                <img src="assets/crumb-gold.svg" alt="" />
+              <div class="cover-brand-crumb cover-brand-crumb-1">
+                <div class="rot-12">
+                  <img src="assets/crumb-gold.svg" alt="" />
+                </div>
               </div>
-            </div>
-            <div class="cover-brand-crumb cover-brand-crumb-2">
-              <div class="rot-12">
-                <img src="assets/crumb-gold.svg" alt="" />
+              <div class="cover-brand-crumb cover-brand-crumb-2">
+                <div class="rot-12">
+                  <img src="assets/crumb-gold.svg" alt="" />
+                </div>
               </div>
-            </div>
-            <span class="cover-brand-text">BREADCRUMBS</span>
-          </div>
-
-          <h1 class="cover-title">Navigating&nbsp;&nbsp;the Olympic Village</h1>
-
-          <!-- Animated Trail: Location Marker gliding across 3 Breadcrumbs -->
-          <div class="cover-trail-layer" aria-hidden="true">
-            <!-- Faint guiding path -->
-            <div class="cover-trail-line"></div>
-
-            <!-- Location Marker (Group 43) -->
-            <div class="cover-marker-wrap" id="coverMarkerWrap">
-              <div class="cover-marker-rot">
-                <svg
-                  class="cover-marker-svg"
-                  preserveAspectRatio="none"
-                  overflow="visible"
-                  width="115.336"
-                  height="115.576"
-                  viewBox="0 0 115.336 115.576"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <g id="coverMarkerGroup">
-                    <path
-                      class="marker-cone"
-                      d="M78.6161 94.7844C87.5372 89.7331 94.3003 81.5823 97.6421 71.8547C100.984 62.1271 100.676 51.488 96.7755 41.9249L57.6678 57.7879L78.6161 94.7844Z"
-                      fill="url(#markerConeGrad)"
-                      fill-opacity="0.55"
-                    />
-                    <circle
-                      class="marker-dot"
-                      cx="53.8353"
-                      cy="56.4925"
-                      r="10.3771"
-                      fill="#2D2D2D"
-                      stroke="white"
-                      stroke-width="2.00847"
-                    />
-                  </g>
-                  <defs>
-                    <linearGradient
-                      id="markerConeGrad"
-                      x1="64.3364"
-                      y1="60.9927"
-                      x2="98.3364"
-                      y2="76.9927"
-                      gradientUnits="userSpaceOnUse"
-                    >
-                      <stop stop-color="#2E2E2E" />
-                      <stop offset="1" stop-color="#949494" stop-opacity="0.78" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
+              <span class="cover-brand-text">BREADCRUMBS</span>
             </div>
 
-            <!-- 3 Interactive Breadcrumbs (inline SVG for smooth black/white stroke transitions) -->
-            <div class="cover-crumb" id="coverCrumb0" data-crumb-index="0" style="left: 231.41px; top: 378px;">
-              <div class="rot-12">
-                <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path class="crumb-path" d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
-                </svg>
-              </div>
-            </div>
+            <h1 class="cover-title">Navigating&nbsp;&nbsp;the Olympic Village</h1>
 
-            <div class="cover-crumb" id="coverCrumb1" data-crumb-index="1" style="left: 448.41px; top: 378px;">
-              <div class="rot-12">
-                <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path class="crumb-path" d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
-                </svg>
-              </div>
-            </div>
+            <!-- Animated Trail: Location Marker gliding across 3 Breadcrumbs -->
+            <div class="cover-trail-layer" aria-hidden="true">
+              <!-- Faint guiding path -->
+              <div class="cover-trail-line"></div>
 
-            <div class="cover-crumb" id="coverCrumb2" data-crumb-index="2" style="left: 665.41px; top: 378px;">
-              <div class="rot-12">
-                <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path class="crumb-path" d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
-                </svg>
+              <!-- Location Marker (Group 43) -->
+              <div class="cover-marker-wrap" id="coverMarkerWrap">
+                <div class="cover-marker-rot">
+                  <svg class="cover-marker-svg" preserveAspectRatio="none" overflow="visible" width="115.336"
+                    height="115.576" viewBox="0 0 115.336 115.576" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g id="coverMarkerGroup">
+                      <path class="marker-cone"
+                        d="M78.6161 94.7844C87.5372 89.7331 94.3003 81.5823 97.6421 71.8547C100.984 62.1271 100.676 51.488 96.7755 41.9249L57.6678 57.7879L78.6161 94.7844Z"
+                        fill="url(#markerConeGrad)" fill-opacity="0.55" />
+                      <circle class="marker-dot" cx="53.8353" cy="56.4925" r="10.3771" fill="#2D2D2D" stroke="white"
+                        stroke-width="2.00847" />
+                    </g>
+                    <defs>
+                      <linearGradient id="markerConeGrad" x1="64.3364" y1="60.9927" x2="98.3364" y2="76.9927"
+                        gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#2E2E2E" />
+                        <stop offset="1" stop-color="#949494" stop-opacity="0.78" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- 3 Interactive Breadcrumbs (inline SVG for smooth black/white stroke transitions) -->
+              <div class="cover-crumb" id="coverCrumb0" data-crumb-index="0" style="left: 231.41px; top: 378px;">
+                <div class="rot-12">
+                  <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path class="crumb-path"
+                      d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="cover-crumb" id="coverCrumb1" data-crumb-index="1" style="left: 448.41px; top: 378px;">
+                <div class="rot-12">
+                  <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path class="crumb-path"
+                      d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="cover-crumb" id="coverCrumb2" data-crumb-index="2" style="left: 665.41px; top: 378px;">
+                <div class="rot-12">
+                  <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path class="crumb-path"
+                      d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
+                  </svg>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
         </div>
 
         <!-- =========================================================
@@ -138,107 +121,98 @@
              Same purpose: smooth internal transition, no slide push
         ========================================================== -->
         <div class="scene scene-people" data-scene="1">
-        <!-- =========================================================
+          <!-- =========================================================
              SLIDE 2: MEET THE TEAM (Figma 3:419)
         ========================================================== -->
-        <section class="slide slide-team" data-slide="1" data-title="Meet the Team">
-          <h2 class="slide-heading team-heading anim-rise">Meet the Team</h2>
+          <section class="slide slide-team" data-slide="1" data-title="Meet the Team">
+            <h2 class="slide-heading team-heading anim-rise">Meet the Team</h2>
 
-          <div class="team-member anim-stagger" style="--stagger: 0; left: 74px;">
-            <div class="team-avatar-ring">
-              <img class="team-avatar" src="assets/team-may.png?v=2" alt="May Nicole Cagulada" />
+            <div class="team-member anim-stagger" style="--stagger: 0; left: 74px;">
+              <div class="team-avatar-ring">
+                <img class="team-avatar" src="assets/team-may.png?v=2" alt="May Nicole Cagulada" />
+              </div>
+              <p class="team-name">May Nicole Cagulada</p>
+              <p class="team-role">Project Manager</p>
             </div>
-            <p class="team-name">May Nicole Cagulada</p>
-            <p class="team-role">Project Manager</p>
-          </div>
 
-          <div class="team-member anim-stagger" style="--stagger: 1; left: 269px;">
-            <div class="team-avatar-ring">
-              <img class="team-avatar" src="assets/team-lexi.png" alt="Lexi Chua" />
+            <div class="team-member anim-stagger" style="--stagger: 1; left: 269px;">
+              <div class="team-avatar-ring">
+                <img class="team-avatar" src="assets/team-lexi.png" alt="Lexi Chua" />
+              </div>
+              <p class="team-name">Lexi Chua</p>
+              <p class="team-role">Product Manager</p>
             </div>
-            <p class="team-name">Lexi Chua</p>
-            <p class="team-role">Product Manager</p>
-          </div>
 
-          <div class="team-member anim-stagger" style="--stagger: 2; left: 463px;">
-            <div class="team-avatar-ring">
-              <img class="team-avatar" src="assets/team-jas.png" alt="Jas Aiemarreerat" />
+            <div class="team-member anim-stagger" style="--stagger: 2; left: 463px;">
+              <div class="team-avatar-ring">
+                <img class="team-avatar" src="assets/team-jas.png" alt="Jas Aiemarreerat" />
+              </div>
+              <p class="team-name">Jas Aiemarreerat</p>
+              <p class="team-role">Data Lead</p>
             </div>
-            <p class="team-name">Jas Aiemarreerat</p>
-            <p class="team-role">Data Lead</p>
-          </div>
 
-          <div class="team-member anim-stagger" style="--stagger: 3; left: 657px;">
-            <div class="team-avatar-ring">
-              <img class="team-avatar" src="assets/team-lily.png" alt="Lily Wu" />
+            <div class="team-member anim-stagger" style="--stagger: 3; left: 657px;">
+              <div class="team-avatar-ring">
+                <img class="team-avatar" src="assets/team-lily.png" alt="Lily Wu" />
+              </div>
+              <p class="team-name">Lily Wu</p>
+              <p class="team-role">Tech Lead</p>
             </div>
-            <p class="team-name">Lily Wu</p>
-            <p class="team-role">Tech Lead</p>
-          </div>
-        </section>
+          </section>
 
-        <!-- =========================================================
+          <!-- =========================================================
              SLIDE 3: COACHES (Figma 4:568)
         ========================================================== -->
-        <section class="slide slide-coaches" data-slide="2" data-title="Coaches">
-          <h2 class="slide-heading coaches-heading anim-rise">Coaches</h2>
+          <section class="slide slide-coaches" data-slide="2" data-title="Coaches">
+            <h2 class="slide-heading coaches-heading anim-rise">Coaches</h2>
 
-          <div class="coach-card anim-stagger" style="--stagger: 0; left: 260px;">
-            <div class="coach-orb coach-orb-ish">
-              <img src="assets/coach-ish.svg" alt="" />
+            <div class="coach-card anim-stagger" style="--stagger: 0; left: 260px;">
+              <div class="coach-orb coach-orb-ish">
+                <img src="assets/coach-ish.svg" alt="" />
+              </div>
+              <p class="coach-name">Ish Lane</p>
+              <p class="coach-role">Coach</p>
             </div>
-            <p class="coach-name">Ish Lane</p>
-            <p class="coach-role">Coach</p>
-          </div>
 
-          <div class="coach-card anim-stagger" style="--stagger: 1; left: 472px;">
-            <div class="coach-orb coach-orb-scott">
-              <img src="assets/coach-scott.svg" alt="" />
+            <div class="coach-card anim-stagger" style="--stagger: 1; left: 472px;">
+              <div class="coach-orb coach-orb-scott">
+                <img src="assets/coach-scott.svg" alt="" />
+              </div>
+              <p class="coach-name">Scott Little</p>
+              <p class="coach-role">Coach</p>
             </div>
-            <p class="coach-name">Scott Little</p>
-            <p class="coach-role">Coach</p>
-          </div>
-        </section>
+          </section>
         </div>
 
         <!-- =========================================================
              SCENE 2: THE SCALE — ~17,000 ATHLETES (Slide 4)
         ========================================================== -->
         <div class="scene scene-scale" data-scene="2">
-        <!-- =========================================================
+          <!-- =========================================================
              SLIDE 4: ~17,000 ATHLETES (Figma 4:543)
              Fast ease-out counter 0 -> 17,000 + hand-drawn stroke under "17,000 Athletes"
         ========================================================== -->
-        <section class="slide slide-athletes" data-slide="3" data-title="~17,000 Athletes">
-          <div class="la28-logo-wrap anim-pop">
-            <img src="assets/la28-logo.png" alt="LA28 Olympics" class="la28-logo" />
-          </div>
+          <section class="slide slide-athletes" data-slide="3" data-title="~17,000 Athletes">
+            <div class="la28-logo-wrap anim-pop">
+              <img src="assets/la28-logo.png" alt="LA28 Olympics" class="la28-logo" />
+            </div>
 
-          <h2 class="athletes-headline anim-rise-soft">
-            <span class="athletes-line-1">
-              <span class="athletes-underline-target" id="athletesUnderlineTarget"><span class="counter-box"><span class="counter-ghost" aria-hidden="true">~17,000</span><span class="counter-value" id="athleteCounter">~0</span></span> Athletes<svg
-                  class="handdrawn-stroke-svg"
-                  id="athletesStrokeSvg"
-                  viewBox="0 0 320 18"
-                  fill="none"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    class="handdrawn-path-main"
-                    d="M4 12.2C64 6.8 148 4.6 232 5.8C268 6.3 298 8.0 316 9.6"
-                    stroke="#FFC355"
-                    stroke-width="4.4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg></span> will be living on
-            </span>
-            <span class="athletes-line-2">
-              the UCLA campus
-            </span>
-          </h2>
-        </section>
+            <h2 class="athletes-headline anim-rise-soft">
+              <span class="athletes-line-1">
+                <span class="athletes-underline-target" id="athletesUnderlineTarget"><span class="counter-box"><span
+                      class="counter-ghost" aria-hidden="true">~17,000</span><span class="counter-value"
+                      id="athleteCounter">~0</span></span> Athletes<svg class="handdrawn-stroke-svg"
+                    id="athletesStrokeSvg" viewBox="0 0 320 18" fill="none" preserveAspectRatio="none"
+                    aria-hidden="true">
+                    <path class="handdrawn-path-main" d="M4 12.2C64 6.8 148 4.6 232 5.8C268 6.3 298 8.0 316 9.6"
+                      stroke="#FFC355" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg></span> will be living on
+              </span>
+              <span class="athletes-line-2">
+                the UCLA campus
+              </span>
+            </h2>
+          </section>
         </div>
 
         <!-- =========================================================
@@ -247,14 +221,7 @@
         ========================================================== -->
         <div class="scene scene-village" data-scene="3">
           <div class="drone-bg-layer" id="droneBgLayer" aria-hidden="true">
-            <video
-              id="droneVideo"
-              class="drone-video"
-              muted
-              loop
-              playsinline
-              preload="auto"
-            >
+            <video id="droneVideo" class="drone-video" muted loop playsinline preload="auto">
               <source src="assets/ucla-drone-footage.mp4" type="video/mp4" />
             </video>
             <div class="drone-bottom-scrim"></div>
@@ -262,35 +229,35 @@
 
           <div class="city-morph-card" id="cityMorphCard" aria-hidden="true"></div>
 
-        <!-- =========================================================
+          <!-- =========================================================
              SLIDE 5: UCLA BECOMES A CITY (Figma 6:597)
              Overlays persistent drone footage + morphing dark card
         ========================================================== -->
-        <section class="slide slide-city" data-slide="4" data-title="UCLA becomes a city">
-          <div class="city-content-box">
-            <h2 class="city-heading anim-rise">UCLA becomes a city</h2>
-            <ul class="city-list">
-              <li class="city-item" style="--item-idx: 0;">Restaurants</li>
-              <li class="city-item" style="--item-idx: 1;">Health Centers</li>
-              <li class="city-item" style="--item-idx: 2;">Sports Facilities</li>
-              <li class="city-item" style="--item-idx: 3;">Shops</li>
-              <li class="city-item" style="--item-idx: 4;">Lounges</li>
-              <li class="city-item" style="--item-idx: 5;">Hair Salons</li>
-            </ul>
-          </div>
-        </section>
+          <section class="slide slide-city" data-slide="4" data-title="UCLA becomes a city">
+            <div class="city-content-box">
+              <h2 class="city-heading anim-rise">UCLA becomes a city</h2>
+              <ul class="city-list">
+                <li class="city-item" style="--item-idx: 0;">Restaurants</li>
+                <li class="city-item" style="--item-idx: 1;">Health Centers</li>
+                <li class="city-item" style="--item-idx: 2;">Sports Facilities</li>
+                <li class="city-item" style="--item-idx: 3;">Shops</li>
+                <li class="city-item" style="--item-idx: 4;">Lounges</li>
+                <li class="city-item" style="--item-idx: 5;">Hair Salons</li>
+              </ul>
+            </div>
+          </section>
 
-        <!-- =========================================================
+          <!-- =========================================================
              SLIDE 6: ALL TEMPORARY. (Figma 6:644)
              Seamless drone video continues, card compresses to center
         ========================================================== -->
-        <section class="slide slide-temporary" data-slide="5" data-title="It's All Temporary.">
-          <div class="temp-content-box">
-            <h2 class="temp-heading">
-              <span class="temp-word-all">It’s All</span> <span class="temp-word-gold">Temporary.</span>
-            </h2>
-          </div>
-        </section>
+          <section class="slide slide-temporary" data-slide="5" data-title="It's All Temporary.">
+            <div class="temp-content-box">
+              <h2 class="temp-heading">
+                <span class="temp-word-all">It’s All</span> <span class="temp-word-gold">Temporary.</span>
+              </h2>
+            </div>
+          </section>
         </div>
 
         <!-- =========================================================
@@ -316,25 +283,26 @@
             </div>
           </div>
 
-        <!-- =========================================================
+          <!-- =========================================================
              SLIDE 7: STANDARD GPS NAVIGATION TOOLS FAIL.
              Combines Figma 20:56 & 20:116 — auto-transitions color -> grey!
         ========================================================== -->
-        <section class="slide slide-gps" data-slide="6" data-title="Standard GPS tools fail" aria-label="Standard GPS navigation tools fail.">
-        </section>
+          <section class="slide slide-gps" data-slide="6" data-title="Standard GPS tools fail"
+            aria-label="Standard GPS navigation tools fail.">
+          </section>
 
-        <!-- =========================================================
+          <!-- =========================================================
              SLIDE 8: WHY GPS FAILS (Figma 35:656)
              Icons animate up/smaller; Point 1 appears immediately; Point 2 on click!
         ========================================================== -->
-        <section class="slide slide-gps-details" data-slide="7" data-title="Why GPS fails">
-          <p class="gps-point gps-point-1">
-            <strong>Permanent</strong> apps don’t know where the <strong>temporary</strong> Olympic Hair Salon is
-          </p>
-          <p class="gps-point gps-point-2" id="gpsPoint2">
-            GPS based navigation breaks down in multi-level <strong>indoor spaces</strong>
-          </p>
-        </section>
+          <section class="slide slide-gps-details" data-slide="7" data-title="Why GPS fails">
+            <p class="gps-point gps-point-1">
+              <strong>Permanent</strong> apps don’t know where the <strong>temporary</strong> Olympic Hair Salon is
+            </p>
+            <p class="gps-point gps-point-2" id="gpsPoint2">
+              GPS based navigation breaks down in multi-level <strong>indoor spaces</strong>
+            </p>
+          </section>
         </div>
 
         <!-- =========================================================
@@ -351,73 +319,80 @@
             </p>
           </div>
 
-        <!-- =========================================================
+          <!-- =========================================================
              SLIDE 9: BUT, ATHLETES STILL NEED A NAVIGATIONAL TOOL (Figma 20:82)
              Visual headline rendered by persistent Magic Move layer
         ========================================================== -->
-        <section class="slide slide-need-intro" data-slide="8" data-title="Athletes still need a tool" aria-label="But, athletes still need a navigational tool">
-        </section>
+          <section class="slide slide-need-intro" data-slide="8" data-title="Athletes still need a tool"
+            aria-label="But, athletes still need a navigational tool">
+          </section>
 
-        <!-- =========================================================
+          <!-- =========================================================
              SLIDE 10: QUOTE — TASHA DANVERS (Figma 20:97)
         ========================================================== -->
-        <section class="slide slide-quote slide-quote-tasha" data-slide="9" data-title="Tasha Danvers">
-          <div class="quote-photo-frame quote-photo-tasha anim-quote-photo">
-            <img src="assets/quote-tasha.png" alt="Tasha Danvers" class="quote-photo-cover" />
-          </div>
+          <section class="slide slide-quote slide-quote-tasha" data-slide="9" data-title="Tasha Danvers">
+            <div class="quote-photo-frame quote-photo-tasha anim-quote-photo">
+              <img src="assets/quote-tasha.png" alt="Tasha Danvers" class="quote-photo-cover" />
+            </div>
 
-          <div class="quote-text-col quote-text-tasha">
-            <h3 class="quote-name anim-quote-line" style="--q-delay: 0.14s;">Tasha Danvers</h3>
-            <p class="quote-role anim-quote-line" style="--q-delay: 0.22s;">British Olympic bronze medallist</p>
-            <p class="quote-body quote-body-tasha anim-quote-line" style="--q-delay: 0.32s;">
-              “What I would have liked is like a Google Maps,&nbsp;&nbsp;of the village. I could search. Is there a lounge? And it would, you know, navigate me to the lounge.”
-            </p>
-          </div>
-        </section>
-
-        <!-- =========================================================
-             SLIDE 11: QUOTE — PRINCE MOSES MUMBA (Figma 20:142)
-        ========================================================== -->
-        <section class="slide slide-quote slide-quote-prince" data-slide="10" data-title="Prince Moses Mumba">
-          <div class="quote-photo-frame quote-photo-prince anim-quote-photo">
-            <img src="assets/quote-prince.png" alt="Prince Moses Mumba" class="quote-photo-prince-img" />
-          </div>
-
-          <div class="quote-text-col quote-text-prince">
-            <h3 class="quote-name anim-quote-line" style="--q-delay: 0.10s;">Prince Moses Mumba</h3>
-            <p class="quote-role anim-quote-line" style="--q-delay: 0.18s;">2x Zambian Olympian, Flag Bearer</p>
-            <div class="quote-body quote-body-prince">
-              <ul class="quote-bullets">
-                <li class="anim-quote-line" style="--q-delay: 0.26s;">
-                  Athletes want <strong class="accent-gold">effortless, self-sufficient navigation</strong> without waiting on anyone
-                </li>
-                <li class="anim-quote-line" style="--q-delay: 0.36s;">
-                  Noted that even in a compact Village, athletes still get lost and <strong class="accent-gold">rely heavily on asking volunteers</strong> or leaders for directions.
-                </li>
-              </ul>
-              <p class="quote-pullquote anim-quote-line" style="--q-delay: 0.46s;">
-                “Just look at the map, see where the thing is and just go.”
+            <div class="quote-text-col quote-text-tasha">
+              <h3 class="quote-name anim-quote-line" style="--q-delay: 0.14s;">Tasha Danvers</h3>
+              <p class="quote-role anim-quote-line" style="--q-delay: 0.22s;">British Olympic bronze medallist</p>
+              <p class="quote-body quote-body-tasha anim-quote-line" style="--q-delay: 0.32s;">
+                “What I would have liked is like a Google Maps,&nbsp;&nbsp;of the village. I could search. Is there a
+                lounge? And it would, you know, navigate me to the lounge.”
               </p>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- =========================================================
+          <!-- =========================================================
+             SLIDE 11: QUOTE — PRINCE MOSES MUMBA (Figma 20:142)
+        ========================================================== -->
+          <section class="slide slide-quote slide-quote-prince" data-slide="10" data-title="Prince Moses Mumba">
+            <div class="quote-photo-frame quote-photo-prince anim-quote-photo">
+              <img src="assets/quote-prince.png" alt="Prince Moses Mumba" class="quote-photo-prince-img" />
+            </div>
+
+            <div class="quote-text-col quote-text-prince">
+              <h3 class="quote-name anim-quote-line" style="--q-delay: 0.10s;">Prince Moses Mumba</h3>
+              <p class="quote-role anim-quote-line" style="--q-delay: 0.18s;">2x Zambian Olympian, Flag Bearer</p>
+              <div class="quote-body quote-body-prince">
+                <ul class="quote-bullets">
+                  <li class="anim-quote-line" style="--q-delay: 0.26s;">
+                    Athletes want <strong class="accent-gold">effortless, self-sufficient navigation</strong> without
+                    waiting on anyone
+                  </li>
+                  <li class="anim-quote-line" style="--q-delay: 0.36s;">
+                    Noted that even in a compact Village, athletes still get lost and <strong class="accent-gold">rely
+                      heavily on asking volunteers</strong> or leaders for directions.
+                  </li>
+                </ul>
+                <p class="quote-pullquote anim-quote-line" style="--q-delay: 0.46s;">
+                  “Just look at the map, see where the thing is and just go.”
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- =========================================================
              SLIDE 12: QUOTE — HEATHER ABRAMS-SHINTAKU (Figma 25:166)
         ========================================================== -->
-        <section class="slide slide-quote slide-quote-heather" data-slide="11" data-title="Heather Abrams-Shintaku">
-          <div class="quote-photo-frame quote-photo-heather anim-quote-photo">
-            <img src="assets/quote-heather.png" alt="Heather Abrams-Shintaku" class="quote-photo-cover" />
-          </div>
+          <section class="slide slide-quote slide-quote-heather" data-slide="11" data-title="Heather Abrams-Shintaku">
+            <div class="quote-photo-frame quote-photo-heather anim-quote-photo">
+              <img src="assets/quote-heather.png" alt="Heather Abrams-Shintaku" class="quote-photo-cover" />
+            </div>
 
-          <div class="quote-text-col quote-text-heather">
-            <h3 class="quote-name anim-quote-line" style="--q-delay: 0.10s;">Heather Abrams-Shintaku</h3>
-            <p class="quote-role anim-quote-line" style="--q-delay: 0.18s;">Olympic Technology PM</p>
-            <p class="quote-body quote-body-heather anim-quote-line" style="--q-delay: 0.28s;">
-              “We had a Paralympic athlete who was speaking about his village experience, and he said one of the <strong class="accent-gold">most important things</strong> to him that he wished he had more of, and he's been to several Paralympic Games. At all of them, he wants to <strong class="accent-gold">be more independent</strong>”
-            </p>
-          </div>
-        </section>
+            <div class="quote-text-col quote-text-heather">
+              <h3 class="quote-name anim-quote-line" style="--q-delay: 0.10s;">Heather Abrams-Shintaku</h3>
+              <p class="quote-role anim-quote-line" style="--q-delay: 0.18s;">Olympic Technology PM</p>
+              <p class="quote-body quote-body-heather anim-quote-line" style="--q-delay: 0.28s;">
+                “We had a Paralympic athlete who was speaking about his village experience, and he said one of the
+                <strong class="accent-gold">most important things</strong> to him that he wished he had more of, and
+                he's been to several Paralympic Games. At all of them, he wants to <strong class="accent-gold">be more
+                  independent</strong>”
+              </p>
+            </div>
+          </section>
         </div>
 
         <!-- =========================================================
@@ -447,39 +422,38 @@
             </div>
           </div>
 
-        <!-- =========================================================
+          <!-- =========================================================
              SLIDE 13: OUR SOLUTION (Figma 26:230)
         ========================================================== -->
-        <section class="slide slide-solution" data-slide="12" data-title="Our Solution">
-          <p class="solution-subtitle">Visual Navigation and Discovery</p>
-        </section>
+          <section class="slide slide-solution" data-slide="12" data-title="Our Solution">
+            <p class="solution-subtitle">Visual Navigation and Discovery</p>
+          </section>
 
-        <!-- =========================================================
+          <!-- =========================================================
              SLIDE 14: OUR SOLUTION — APP PREVIEW (Figma 47:74)
              Logo Magic Moves left/smaller while 2 phone placeholders glide in
         ========================================================== -->
-        <section class="slide slide-solution-phones" data-slide="13" data-title="Breadcrumbs App Preview">
-          <div class="phone-mockup solution-phone-back" data-video-slot="slide-14-back">
-            <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Breadcrumbs app preview" />
-            <!-- Drop <video class="phone-screen-video" autoplay muted loop playsinline src="assets/..."></video> inside .phone-screen-slot -->
-            <div class="phone-screen-slot" aria-hidden="true"></div>
-          </div>
+          <section class="slide slide-solution-phones" data-slide="13" data-title="Breadcrumbs App Preview">
+            <div class="phone-mockup solution-phone-back" data-video-slot="slide-14-back">
+              <img class="phone-mockup-frame" src="assets/phone-map-screen.png" alt="Breadcrumbs interactive map preview" />
+              <div class="phone-screen-slot" aria-hidden="true"></div>
+            </div>
 
-          <div class="phone-mockup solution-phone-front" data-video-slot="slide-14-front">
-            <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Breadcrumbs app preview" />
-            <div class="phone-screen-slot" aria-hidden="true"></div>
-          </div>
-        </section>
+            <div class="phone-mockup solution-phone-front" data-video-slot="slide-14-front">
+              <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Breadcrumbs app preview" />
+              <div class="phone-screen-slot" aria-hidden="true"></div>
+            </div>
+          </section>
 
-        <!-- =========================================================
+          <!-- =========================================================
              SLIDE 15: WHAT'S SO SPECIAL? (Figma 30:63)
         ========================================================== -->
-        <section class="slide slide-special" data-slide="14" data-title="What’s so special?">
-          <h2 class="special-heading anim-rise">What’s so special?</h2>
-          <p class="special-subtitle anim-rise-soft">
-            There are <strong>two</strong> key features →
-          </p>
-        </section>
+          <section class="slide slide-special" data-slide="14" data-title="What’s so special?">
+            <h2 class="special-heading anim-rise">What’s so special?</h2>
+            <p class="special-subtitle anim-rise-soft">
+              There are <strong>two</strong> key features →
+            </p>
+          </section>
         </div>
 
         <!-- =========================================================
@@ -490,33 +464,42 @@
         <div class="scene scene-features" data-scene="7">
           <div class="features-phone-stage mode-01" id="featuresPhoneStage" aria-hidden="true">
             <div class="phone-mockup feature-phone-01" data-video-slot="slide-16-interactive-map">
-              <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Interactive Map app preview" />
-              <div class="phone-screen-slot" aria-hidden="true"></div>
+              <div class="phone-screen-slot">
+                <video class="phone-screen-video" id="videoMapOverview" muted loop playsinline preload="auto">
+                  <source src="assets/video-map-overview.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
             </div>
 
             <div class="phone-mockup feature-phone-02" data-video-slot="slide-17-landmark-nav">
-              <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Landmark based Navigation app preview" />
-              <div class="phone-screen-slot" aria-hidden="true"></div>
+              <div class="phone-screen-slot">
+                <video class="phone-screen-video" id="videoLandmarkNav" muted loop playsinline preload="auto">
+                  <source src="assets/video-landmark-nav.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
             </div>
           </div>
 
-        <!-- =========================================================
+          <!-- =========================================================
              SLIDE 16: 01 INTERACTIVE MAP (Figma 42:56)
         ========================================================== -->
-        <section class="slide slide-feature slide-feature-01" data-slide="15" data-title="01 Interactive Map">
-          <h2 class="feature-heading feature-heading-01 anim-rise">
-            <span class="accent-gold">01</span> Interactive Map
-          </h2>
-        </section>
+          <section class="slide slide-feature slide-feature-01" data-slide="15" data-title="01 Interactive Map">
+            <h2 class="feature-heading feature-heading-01 anim-rise">
+              <span class="accent-gold">01</span> Interactive Map
+            </h2>
+          </section>
 
-        <!-- =========================================================
+          <!-- =========================================================
              SLIDE 17: 02 LANDMARK BASED NAVIGATION (Figma 47:95)
         ========================================================== -->
-        <section class="slide slide-feature slide-feature-02" data-slide="16" data-title="02 Landmark based Navigation">
-          <h2 class="feature-heading feature-heading-02 anim-rise">
-            <span class="accent-gold">02</span> Landmark based Navigation
-          </h2>
-        </section>
+          <section class="slide slide-feature slide-feature-02" data-slide="16"
+            data-title="02 Landmark based Navigation">
+            <h2 class="feature-heading feature-heading-02 anim-rise">
+              <span class="accent-gold">02</span> Landmark based Navigation
+            </h2>
+          </section>
         </div>
 
         <!-- =========================================================
@@ -524,14 +507,14 @@
              Orange canvas (#ffc355) with dark footer
         ========================================================== -->
         <div class="scene scene-how-intro" data-scene="8">
-        <section class="slide slide-how-intro" data-slide="17" data-title="How it works">
-          <h2 class="how-intro-heading anim-rise">How it works</h2>
+          <section class="slide slide-how-intro" data-slide="17" data-title="How it works">
+            <h2 class="how-intro-heading anim-rise">How it works</h2>
 
-          <div class="phone-mockup how-intro-phone anim-phone-in" data-video-slot="slide-18-how-it-works">
-            <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="How Breadcrumbs works preview" />
-            <div class="phone-screen-slot" aria-hidden="true"></div>
-          </div>
-        </section>
+            <div class="phone-mockup how-intro-phone anim-phone-in" data-video-slot="slide-18-how-it-works">
+              <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="How Breadcrumbs works preview" />
+              <div class="phone-screen-slot" aria-hidden="true"></div>
+            </div>
+          </section>
         </div>
 
         <!-- =========================================================
@@ -540,12 +523,17 @@
         ========================================================== -->
         <div class="scene scene-pinning" data-scene="9">
           <div class="pinning-shared-layer mode-row" id="pinningSharedLayer" aria-hidden="true">
-            <div class="phone-mockup pinning-phone" data-video-slot="slide-19-21-pinning">
+            <div class="phone-mockup pinning-phone" data-video-slot="slide-19-20-pinning">
               <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Village pinning preview" />
-              <div class="phone-screen-slot" aria-hidden="true"></div>
+              <div class="phone-screen-slot pinning-video-slot">
+                <video class="phone-screen-video" id="videoPinningNav" muted loop playsinline preload="auto">
+                  <source src="assets/video-how-navigation.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <img class="phone-bezel-overlay pinning-bezel-overlay" src="assets/phone-bezel.png" alt="" />
             </div>
 
-            <h2 class="pinning-heading">Organizers pin key village locations</h2>
+            <h2 class="pinning-heading">Verified staff pin key village locations</h2>
 
             <div class="pinning-pins-stage">
               <div class="village-pin pin-services">
@@ -566,13 +554,14 @@
             </div>
           </div>
 
-        <!-- SLIDE 19: ORGANIZERS PIN KEY VILLAGE LOCATIONS (Figma 47:110) -->
-        <section class="slide slide-pin-row" data-slide="18" data-title="Organizers pin locations" aria-label="Organizers pin key village locations"></section>
+          <!-- SLIDE 19: ORGANIZERS PIN KEY VILLAGE LOCATIONS (Figma 47:110) -->
+          <section class="slide slide-pin-row" data-slide="18" data-title="Organizers pin locations"
+            aria-label="Organizers pin key village locations"></section>
 
-        <!-- SLIDE 20: USERS CAN NAVIGATE TO VILLAGE LOCATIONS (Figma 49:295) -->
-        <section class="slide slide-pin-navigate" data-slide="19" data-title="Navigate village locations">
-          <h2 class="pin-navigate-heading anim-rise">Users can navigate to village locations</h2>
-        </section>
+          <!-- SLIDE 20: USERS CAN NAVIGATE TO VILLAGE LOCATIONS (Figma 49:295) -->
+          <section class="slide slide-pin-navigate" data-slide="19" data-title="Navigate village locations">
+            <h2 class="pin-navigate-heading anim-rise">Users can navigate to village locations</h2>
+          </section>
         </div>
 
         <!-- =========================================================
@@ -583,8 +572,12 @@
         <div class="scene scene-gmaps-compare" data-scene="10">
           <div class="gmaps-shared-layer mode-single" id="gmapsSharedLayer" aria-hidden="true">
             <div class="phone-mockup gmaps-phone" data-video-slot="slide-21-22-navigation">
-              <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Village map navigation preview" />
-              <div class="phone-screen-slot" aria-hidden="true"></div>
+              <div class="phone-screen-slot">
+                <video class="phone-screen-video" id="videoGmapsNav" muted loop playsinline preload="auto">
+                  <source src="assets/video-how-navigation.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
             </div>
 
             <h2 class="gmaps-heading gmaps-heading-scale">Like Google Map pins</h2>
@@ -606,59 +599,62 @@
             </div>
           </div>
 
-        <!-- SLIDE 21: LIKE GOOGLE MAP PINS (Figma 49:327) -->
-        <section class="slide slide-gmaps-scale" data-slide="20" data-title="Like Google Map pins" aria-label="Like Google Map pins"></section>
+          <!-- SLIDE 21: LIKE GOOGLE MAP PINS (Figma 49:327) -->
+          <section class="slide slide-gmaps-scale" data-slide="20" data-title="Like Google Map pins"
+            aria-label="Like Google Map pins"></section>
 
-        <!-- SLIDE 22: BUT TO A LARGER AND ORGANIZED SCALE (Figma 57:1248) -->
-        <section class="slide slide-gmaps-multi" data-slide="21" data-title="Larger and organized scale">
-          <h2 class="gmaps-heading gmaps-heading-multi anim-rise">
-            but to a larger and organized scale
-          </h2>
+          <!-- SLIDE 22: BUT TO A LARGER AND ORGANIZED SCALE (Figma 57:1248) -->
+          <section class="slide slide-gmaps-multi" data-slide="21" data-title="Larger and organized scale">
+            <h2 class="gmaps-heading gmaps-heading-multi anim-rise">
+              but to a larger and organized scale
+            </h2>
 
-          <div class="gmaps-bc-row">
-            <div class="mini-bc-brand">
-              <div class="mini-bc-bread">
-                <div class="rot-12">
-                  <img src="assets/logo-bread-gold.svg" alt="" />
+            <div class="gmaps-bc-row">
+              <div class="mini-bc-brand">
+                <div class="mini-bc-bread">
+                  <div class="rot-12">
+                    <img src="assets/logo-bread-gold.svg" alt="" />
+                  </div>
+                </div>
+                <div class="mini-bc-crumb mini-bc-crumb-1">
+                  <div class="rot-12">
+                    <img src="assets/crumb-gold.svg" alt="" />
+                  </div>
+                </div>
+                <div class="mini-bc-crumb mini-bc-crumb-2">
+                  <div class="rot-12">
+                    <img src="assets/crumb-gold.svg" alt="" />
+                  </div>
+                </div>
+                <span class="mini-bc-text">BREADCRUMBS</span>
+              </div>
+
+              <div class="blue-cone-wrap gmaps-cone-bc">
+                <div class="blue-cone-rot">
+                  <div class="blue-cone-box">
+                    <img class="blue-cone-img" src="assets/blue-dot-cone.svg" alt="" />
+                  </div>
                 </div>
               </div>
-              <div class="mini-bc-crumb mini-bc-crumb-1">
-                <div class="rot-12">
-                  <img src="assets/crumb-gold.svg" alt="" />
-                </div>
-              </div>
-              <div class="mini-bc-crumb mini-bc-crumb-2">
-                <div class="rot-12">
-                  <img src="assets/crumb-gold.svg" alt="" />
-                </div>
-              </div>
-              <span class="mini-bc-text">BREADCRUMBS</span>
-            </div>
+              <img class="blue-dot-img gmaps-dot-bc" src="assets/blue-dot.svg" alt="" />
 
-            <div class="blue-cone-wrap gmaps-cone-bc">
-              <div class="blue-cone-rot">
-                <div class="blue-cone-box">
-                  <img class="blue-cone-img" src="assets/blue-dot-cone.svg" alt="" />
-                </div>
+              <div class="gmaps-curve-wrap">
+                <img class="gmaps-curve-img" src="assets/route-breadcrumbs-curve.svg" alt="" />
+              </div>
+
+              <div class="village-pin village-pin--sm village-pin--padded gmaps-pin-weight" style="--pin-delay: 0.34s;">
+                <img src="assets/pin-weight.svg" alt="Fitness" />
+              </div>
+              <div class="village-pin village-pin--sm village-pin--padded gmaps-pin-medical"
+                style="--pin-delay: 0.44s;">
+                <img src="assets/pin-medical.svg" alt="Medical" />
+              </div>
+              <div class="village-pin village-pin--sm village-pin--padded village-pin--food gmaps-pin-food"
+                style="--pin-delay: 0.54s;">
+                <img src="assets/pin-food.svg" alt="Dining" />
               </div>
             </div>
-            <img class="blue-dot-img gmaps-dot-bc" src="assets/blue-dot.svg" alt="" />
-
-            <div class="gmaps-curve-wrap">
-              <img class="gmaps-curve-img" src="assets/route-breadcrumbs-curve.svg" alt="" />
-            </div>
-
-            <div class="village-pin village-pin--sm village-pin--padded gmaps-pin-weight" style="--pin-delay: 0.34s;">
-              <img src="assets/pin-weight.svg" alt="Fitness" />
-            </div>
-            <div class="village-pin village-pin--sm village-pin--padded gmaps-pin-medical" style="--pin-delay: 0.44s;">
-              <img src="assets/pin-medical.svg" alt="Medical" />
-            </div>
-            <div class="village-pin village-pin--sm village-pin--padded village-pin--food gmaps-pin-food" style="--pin-delay: 0.54s;">
-              <img src="assets/pin-food.svg" alt="Dining" />
-            </div>
-          </div>
-        </section>
+          </section>
         </div>
 
         <!-- =========================================================
@@ -666,30 +662,39 @@
              Top 2 lines appear first; click reveals questions + subtle floating orange ?s
         ========================================================== -->
         <div class="scene scene-50pct" data-scene="11">
-        <section class="slide slide-50pct" data-slide="22" data-title="50% of the way">
-          <div class="fifty-qmarks" id="fiftyQmarks" aria-hidden="true">
-            <span class="fifty-qmark" style="left: 82px; top: 96px; font-size: 34px; --rot: -14deg; --dur: 6.2s; --del: 0s; --q-op: 0.2;">?</span>
-            <span class="fifty-qmark" style="left: 118px; top: 236px; font-size: 26px; --rot: 10deg; --dur: 5.6s; --del: -1.8s; --q-op: 0.16;">?</span>
-            <span class="fifty-qmark" style="left: 64px; top: 356px; font-size: 42px; --rot: -9deg; --dur: 7.0s; --del: -3.1s; --q-op: 0.22;">?</span>
-            <span class="fifty-qmark" style="left: 168px; top: 412px; font-size: 24px; --rot: 13deg; --dur: 5.9s; --del: -0.9s; --q-op: 0.15;">?</span>
-            <span class="fifty-qmark" style="left: 792px; top: 88px; font-size: 38px; --rot: 12deg; --dur: 6.6s; --del: -2.2s; --q-op: 0.21;">?</span>
-            <span class="fifty-qmark" style="left: 752px; top: 212px; font-size: 24px; --rot: -11deg; --dur: 5.4s; --del: -0.6s; --q-op: 0.16;">?</span>
-            <span class="fifty-qmark" style="left: 812px; top: 326px; font-size: 40px; --rot: 15deg; --dur: 6.8s; --del: -3.7s; --q-op: 0.22;">?</span>
-            <span class="fifty-qmark" style="left: 724px; top: 410px; font-size: 28px; --rot: -12deg; --dur: 6.0s; --del: -1.5s; --q-op: 0.17;">?</span>
-            <span class="fifty-qmark" style="left: 444px; top: 42px; font-size: 22px; --rot: 8deg; --dur: 6.4s; --del: -2.6s; --q-op: 0.14;">?</span>
-          </div>
+          <section class="slide slide-50pct" data-slide="22" data-title="50% of the way">
+            <div class="fifty-qmarks" id="fiftyQmarks" aria-hidden="true">
+              <span class="fifty-qmark"
+                style="left: 82px; top: 96px; font-size: 34px; --rot: -14deg; --dur: 6.2s; --del: 0s; --q-op: 0.2;">?</span>
+              <span class="fifty-qmark"
+                style="left: 118px; top: 236px; font-size: 26px; --rot: 10deg; --dur: 5.6s; --del: -1.8s; --q-op: 0.16;">?</span>
+              <span class="fifty-qmark"
+                style="left: 64px; top: 356px; font-size: 42px; --rot: -9deg; --dur: 7.0s; --del: -3.1s; --q-op: 0.22;">?</span>
+              <span class="fifty-qmark"
+                style="left: 168px; top: 412px; font-size: 24px; --rot: 13deg; --dur: 5.9s; --del: -0.9s; --q-op: 0.15;">?</span>
+              <span class="fifty-qmark"
+                style="left: 792px; top: 88px; font-size: 38px; --rot: 12deg; --dur: 6.6s; --del: -2.2s; --q-op: 0.21;">?</span>
+              <span class="fifty-qmark"
+                style="left: 752px; top: 212px; font-size: 24px; --rot: -11deg; --dur: 5.4s; --del: -0.6s; --q-op: 0.16;">?</span>
+              <span class="fifty-qmark"
+                style="left: 812px; top: 326px; font-size: 40px; --rot: 15deg; --dur: 6.8s; --del: -3.7s; --q-op: 0.22;">?</span>
+              <span class="fifty-qmark"
+                style="left: 724px; top: 410px; font-size: 28px; --rot: -12deg; --dur: 6.0s; --del: -1.5s; --q-op: 0.17;">?</span>
+              <span class="fifty-qmark"
+                style="left: 444px; top: 42px; font-size: 22px; --rot: 8deg; --dur: 6.4s; --del: -2.6s; --q-op: 0.14;">?</span>
+            </div>
 
-          <p class="fifty-kicker anim-rise">Google has provided us with the navigational technology but,</p>
-          <h2 class="fifty-heading anim-rise-soft">This only takes you 50% of the way...</h2>
+            <p class="fifty-kicker anim-rise">Google has provided us with the navigational technology but,</p>
+            <h2 class="fifty-heading anim-rise-soft">This only takes you 50% of the way...</h2>
 
-          <div class="fifty-body" id="fiftyBody">
-            <p class="fifty-line" style="--l-idx: 0;">You arrive at the location, but how do you know...</p>
-            <p class="fifty-line" style="--l-idx: 1;">Where the temporary ramp is?</p>
-            <p class="fifty-line" style="--l-idx: 2;">What door to open?</p>
-            <p class="fifty-line" style="--l-idx: 3;">What floor to go to?</p>
-            <p class="fifty-line" style="--l-idx: 4;">What turn to take?</p>
-          </div>
-        </section>
+            <div class="fifty-body" id="fiftyBody">
+              <p class="fifty-line" style="--l-idx: 0;">You arrive at the location, but how do you know...</p>
+              <p class="fifty-line" style="--l-idx: 1;">Where the temporary ramp is?</p>
+              <p class="fifty-line" style="--l-idx: 2;">What door to open?</p>
+              <p class="fifty-line" style="--l-idx: 3;">What floor to go to?</p>
+              <p class="fifty-line" style="--l-idx: 4;">What turn to take?</p>
+            </div>
+          </section>
         </div>
 
         <!-- =========================================================
@@ -697,225 +702,221 @@
              Same purpose: The Breadcrumbs -> Verified Staff -> Athletes Follow
         ========================================================== -->
         <div class="scene scene-crumbs-solution" data-scene="12">
-        <!-- SLIDE 25: OUR SOLUTION — THE BREADCRUMBS (Figma 49:198) -->
-        <section class="slide slide-crumbs-overview" data-slide="23" data-title="The Breadcrumbs">
-          <h2 class="crumbs-ov-title anim-rise">Our Solution</h2>
-          <p class="crumbs-ov-sub anim-rise-soft">The Breadcrumbs</p>
+          <!-- SLIDE 25: OUR SOLUTION — THE BREADCRUMBS (Figma 49:198) -->
+          <section class="slide slide-crumbs-overview" data-slide="23" data-title="The Breadcrumbs">
+            <h2 class="crumbs-ov-title anim-rise">Our Solution</h2>
+            <p class="crumbs-ov-sub anim-rise-soft">The Breadcrumbs</p>
 
-          <div class="crumbs-ov-map">
-            <div class="village-pin crumbs-ov-pin" style="left: 322px; top: 320px; --stagger: 0;">
-              <img src="assets/pin-services.svg" alt="Services" />
-            </div>
-            <div class="village-pin village-pin--padded crumbs-ov-pin" style="left: 324px; top: 242px; --stagger: 1;">
-              <img src="assets/pin-weight.svg" alt="Fitness" />
-            </div>
-            <div class="village-pin village-pin--padded crumbs-ov-pin" style="left: 431px; top: 280px; --stagger: 2;">
-              <img src="assets/pin-medical.svg" alt="Medical" />
-            </div>
-            <div class="village-pin village-pin--padded crumbs-ov-pin" style="left: 576px; top: 372px; --stagger: 3;">
-              <img src="assets/pin-lounge.svg" alt="Transit" />
-            </div>
-            <div class="village-pin village-pin--padded village-pin--food crumbs-ov-pin" style="left: 541px; top: 279px; --stagger: 4;">
-              <img src="assets/pin-food.svg" alt="Dining" />
-            </div>
+            <div class="crumbs-ov-map">
+              <div class="village-pin crumbs-ov-pin" style="left: 322px; top: 320px; --stagger: 0;">
+                <img src="assets/pin-services.svg" alt="Services" />
+              </div>
+              <div class="village-pin village-pin--padded crumbs-ov-pin" style="left: 324px; top: 242px; --stagger: 1;">
+                <img src="assets/pin-weight.svg" alt="Fitness" />
+              </div>
+              <div class="village-pin village-pin--padded crumbs-ov-pin" style="left: 431px; top: 280px; --stagger: 2;">
+                <img src="assets/pin-medical.svg" alt="Medical" />
+              </div>
+              <div class="village-pin village-pin--padded crumbs-ov-pin" style="left: 576px; top: 372px; --stagger: 3;">
+                <img src="assets/pin-lounge.svg" alt="Transit" />
+              </div>
+              <div class="village-pin village-pin--padded village-pin--food crumbs-ov-pin"
+                style="left: 541px; top: 279px; --stagger: 4;">
+                <img src="assets/pin-food.svg" alt="Dining" />
+              </div>
 
-            <div class="big-gold-crumb crumbs-ov-crumb" style="left: 279.21px; top: 376px; --c-idx: 0;">
-              <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
-            </div>
-            <div class="big-gold-crumb crumbs-ov-crumb" style="left: 303.21px; top: 283px; --c-idx: 1;">
-              <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
-            </div>
-            <div class="big-gold-crumb crumbs-ov-crumb" style="left: 473.21px; top: 331px; --c-idx: 2;">
-              <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
-            </div>
-            <div class="big-gold-crumb crumbs-ov-crumb" style="left: 522.21px; top: 246px; --c-idx: 3;">
-              <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
-            </div>
-            <div class="big-gold-crumb crumbs-ov-crumb" style="left: 608.21px; top: 336px; --c-idx: 4;">
-              <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- SLIDE 26: VERIFIED STAFF LEAVE BREADCRUMBS (Figma 49:232) -->
-        <section class="slide slide-staff-crumbs" data-slide="24" data-title="Verified Staff Leave Breadcrumbs">
-          <div class="phone-mockup staff-phone anim-phone-in" data-video-slot="slide-26-staff-crumbs">
-            <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Staff leaving breadcrumbs preview" />
-            <div class="phone-screen-slot" aria-hidden="true"></div>
-          </div>
-
-          <h2 class="staff-heading anim-rise">
-            Verified Staff Leave <span class="accent-gold">Breadcrumbs</span>
-          </h2>
-
-          <div class="big-gold-crumb staff-crumb" style="left: 484.21px; top: 297px; --c-idx: 0;">
-            <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
-          </div>
-          <div class="big-gold-crumb staff-crumb" style="left: 597.21px; top: 297px; --c-idx: 1;">
-            <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
-          </div>
-          <div class="big-gold-crumb staff-crumb" style="left: 710.21px; top: 297px; --c-idx: 2;">
-            <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
-          </div>
-        </section>
-
-        <!-- SLIDE 27: ATHLETES CAN FOLLOW THEM (Figma 56:538) -->
-        <section class="slide slide-athletes-follow" data-slide="25" data-title="Athletes can follow them">
-          <h2 class="follow-heading anim-rise">
-            Athletes can <span class="accent-gold">follow them</span>
-          </h2>
-
-          <!-- Animated location marker gliding along the 3 landmark breadcrumbs -->
-          <div class="follow-marker-wrap" id="followMarkerWrap" aria-hidden="true">
-            <div class="cover-marker-rot">
-              <svg
-                class="cover-marker-svg"
-                preserveAspectRatio="none"
-                overflow="visible"
-                width="115.336"
-                height="115.576"
-                viewBox="0 0 115.336 115.576"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <g>
-                  <path
-                    class="marker-cone"
-                    d="M78.6161 94.7844C87.5372 89.7331 94.3003 81.5823 97.6421 71.8547C100.984 62.1271 100.676 51.488 96.7755 41.9249L57.6678 57.7879L78.6161 94.7844Z"
-                    fill="url(#followConeGrad)"
-                    fill-opacity="0.55"
-                  />
-                  <circle
-                    class="marker-dot"
-                    cx="53.8353"
-                    cy="56.4925"
-                    r="10.3771"
-                    fill="#2D2D2D"
-                    stroke="white"
-                    stroke-width="2.00847"
-                  />
-                </g>
-                <defs>
-                  <linearGradient
-                    id="followConeGrad"
-                    x1="64.3364"
-                    y1="60.9927"
-                    x2="98.3364"
-                    y2="76.9927"
-                    gradientUnits="userSpaceOnUse"
-                  >
-                    <stop stop-color="#2E2E2E" />
-                    <stop offset="1" stop-color="#949494" stop-opacity="0.78" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-          </div>
-
-          <!-- 3 Golden Breadcrumbs -->
-          <div class="big-gold-crumb follow-crumb" id="followCrumb0" style="left: 157.21px; top: 297px;">
-            <div class="rot-12">
-              <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path class="follow-crumb-path" d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
-              </svg>
-            </div>
-          </div>
-
-          <div class="big-gold-crumb follow-crumb" id="followCrumb1" style="left: 270.21px; top: 297px;">
-            <div class="rot-12">
-              <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path class="follow-crumb-path" d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
-              </svg>
-            </div>
-          </div>
-
-          <div class="big-gold-crumb follow-crumb" id="followCrumb2" style="left: 383.21px; top: 297px;">
-            <div class="rot-12">
-              <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path class="follow-crumb-path" d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
-              </svg>
-            </div>
-          </div>
-
-          <!-- 3 Landmark Polaroids + Handwritten Captions -->
-          <div class="follow-step" id="followStep0">
-            <div class="landmark-polaroid-slot landmark-slot-1">
-              <div class="landmark-polaroid landmark-tilt-left">
-                <img src="assets/landmark-vending.png" alt="Vending machine landmark" />
+              <div class="big-gold-crumb crumbs-ov-crumb" style="left: 279.21px; top: 376px; --c-idx: 0;">
+                <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
+              </div>
+              <div class="big-gold-crumb crumbs-ov-crumb" style="left: 303.21px; top: 283px; --c-idx: 1;">
+                <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
+              </div>
+              <div class="big-gold-crumb crumbs-ov-crumb" style="left: 473.21px; top: 331px; --c-idx: 2;">
+                <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
+              </div>
+              <div class="big-gold-crumb crumbs-ov-crumb" style="left: 522.21px; top: 246px; --c-idx: 3;">
+                <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
+              </div>
+              <div class="big-gold-crumb crumbs-ov-crumb" style="left: 608.21px; top: 336px; --c-idx: 4;">
+                <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
               </div>
             </div>
-            <p class="landmark-caption landmark-caption-1">turn left at the vending machine!</p>
-          </div>
+          </section>
 
-          <div class="follow-step" id="followStep1">
-            <div class="landmark-polaroid-slot landmark-slot-2">
-              <div class="landmark-polaroid landmark-tilt-right">
-                <img src="assets/landmark-elevator.png" alt="Elevator landmark" />
+          <!-- SLIDE 26: VERIFIED STAFF LEAVE BREADCRUMBS (Figma 49:232) -->
+          <section class="slide slide-staff-crumbs" data-slide="24" data-title="Verified Staff Leave Breadcrumbs">
+            <div class="phone-mockup staff-phone anim-phone-in" data-video-slot="slide-26-staff-crumbs">
+              <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Staff leaving breadcrumbs preview" />
+              <div class="phone-screen-slot" aria-hidden="true"></div>
+            </div>
+
+            <h2 class="staff-heading anim-rise">
+              Verified Staff Leave <span class="accent-gold">Breadcrumbs</span>
+            </h2>
+
+            <div class="big-gold-crumb staff-crumb" style="left: 484.21px; top: 297px; --c-idx: 0;">
+              <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
+            </div>
+            <div class="big-gold-crumb staff-crumb" style="left: 597.21px; top: 297px; --c-idx: 1;">
+              <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
+            </div>
+            <div class="big-gold-crumb staff-crumb" style="left: 710.21px; top: 297px; --c-idx: 2;">
+              <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
+            </div>
+          </section>
+
+          <!-- SLIDE 27: ATHLETES CAN FOLLOW THEM (Figma 56:538) -->
+          <section class="slide slide-athletes-follow" data-slide="25" data-title="Athletes can follow them">
+            <h2 class="follow-heading anim-rise">
+              Athletes can <span class="accent-gold">follow them</span>
+            </h2>
+
+            <!-- Animated location marker gliding along the 3 landmark breadcrumbs -->
+            <div class="follow-marker-wrap" id="followMarkerWrap" aria-hidden="true">
+              <div class="cover-marker-rot">
+                <svg class="cover-marker-svg" preserveAspectRatio="none" overflow="visible" width="115.336"
+                  height="115.576" viewBox="0 0 115.336 115.576" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g>
+                    <path class="marker-cone"
+                      d="M78.6161 94.7844C87.5372 89.7331 94.3003 81.5823 97.6421 71.8547C100.984 62.1271 100.676 51.488 96.7755 41.9249L57.6678 57.7879L78.6161 94.7844Z"
+                      fill="url(#followConeGrad)" fill-opacity="0.55" />
+                    <circle class="marker-dot" cx="53.8353" cy="56.4925" r="10.3771" fill="#2D2D2D" stroke="white"
+                      stroke-width="2.00847" />
+                  </g>
+                  <defs>
+                    <linearGradient id="followConeGrad" x1="64.3364" y1="60.9927" x2="98.3364" y2="76.9927"
+                      gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#2E2E2E" />
+                      <stop offset="1" stop-color="#949494" stop-opacity="0.78" />
+                    </linearGradient>
+                  </defs>
+                </svg>
               </div>
             </div>
-            <p class="landmark-caption landmark-caption-2">Take the elevator up to level 3</p>
-          </div>
 
-          <div class="follow-step" id="followStep2">
-            <div class="landmark-polaroid-slot landmark-slot-3">
-              <div class="landmark-polaroid landmark-tilt-left">
-                <img src="assets/landmark-room.png" alt="Hallway room landmark" />
+            <!-- 3 Golden Breadcrumbs -->
+            <div class="big-gold-crumb follow-crumb" id="followCrumb0" style="left: 157.21px; top: 297px;">
+              <div class="rot-12">
+                <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path class="follow-crumb-path"
+                    d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
+                </svg>
               </div>
             </div>
-            <p class="landmark-caption landmark-caption-3">Go to Room 213</p>
-          </div>
 
-          <div class="phone-mockup follow-phone anim-phone-in" data-video-slot="slide-27-athletes-follow">
-            <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Athletes following breadcrumbs preview" />
-            <div class="phone-screen-slot" aria-hidden="true"></div>
-          </div>
-        </section>
+            <div class="big-gold-crumb follow-crumb" id="followCrumb1" style="left: 270.21px; top: 297px;">
+              <div class="rot-12">
+                <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path class="follow-crumb-path"
+                    d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="big-gold-crumb follow-crumb" id="followCrumb2" style="left: 383.21px; top: 297px;">
+              <div class="rot-12">
+                <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path class="follow-crumb-path"
+                    d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- 3 Landmark Polaroids + Handwritten Captions -->
+            <div class="follow-step" id="followStep0">
+              <div class="landmark-polaroid-slot landmark-slot-1">
+                <div class="landmark-polaroid landmark-tilt-left">
+                  <img src="assets/landmark-vending.png" alt="Vending machine landmark" />
+                </div>
+              </div>
+              <p class="landmark-caption landmark-caption-1">turn left at the vending machine!</p>
+            </div>
+
+            <div class="follow-step" id="followStep1">
+              <div class="landmark-polaroid-slot landmark-slot-2">
+                <div class="landmark-polaroid landmark-tilt-right">
+                  <img src="assets/landmark-elevator.png" alt="Elevator landmark" />
+                </div>
+              </div>
+              <p class="landmark-caption landmark-caption-2">Take the elevator up to level 3</p>
+            </div>
+
+            <div class="follow-step" id="followStep2">
+              <div class="landmark-polaroid-slot landmark-slot-3">
+                <div class="landmark-polaroid landmark-tilt-left">
+                  <img src="assets/landmark-room.png" alt="Hallway room landmark" />
+                </div>
+              </div>
+              <p class="landmark-caption landmark-caption-3">Go to Room 213</p>
+            </div>
+
+            <div class="phone-mockup follow-phone anim-phone-in" data-video-slot="slide-27-athletes-follow">
+              <div class="phone-screen-slot">
+                <video class="phone-screen-video" id="videoAthletesFollow" muted loop playsinline preload="auto">
+                  <source src="assets/video-athletes-follow.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
+            </div>
+          </section>
         </div>
 
         <!-- =========================================================
              SCENE 13: WHY BREADCRUMBS? (Slide 28, Figma 56:573)
         ========================================================== -->
         <div class="scene scene-why" data-scene="13">
-        <section class="slide slide-why" data-slide="26" data-title="Why Breadcrumbs?">
-          <h2 class="why-heading anim-rise">Why Breadcrumbs?</h2>
+          <section class="slide slide-why" data-slide="26" data-title="Why Breadcrumbs?">
+            <h2 class="why-heading anim-rise">Why Breadcrumbs?</h2>
 
-          <div class="why-points">
-            <p class="why-point anim-stagger" style="--stagger: 0;">
-              Athletes are brand new to the Village and don’t know what the buildings look like. Real photos give visitors instant <span class="accent-gold">visual confidence</span>
-            </p>
-            <p class="why-point why-point-2" id="whyPoint2">
-              <span class="accent-gold">Easy setup</span> for temporary events, skip expensive, time-consuming 3D space and floor plans.
-            </p>
-          </div>
-        </section>
+            <div class="why-points">
+              <p class="why-point anim-stagger" style="--stagger: 0;">
+                Athletes are brand new to the Village and don’t know what the buildings look like. Real photos give
+                visitors instant <span class="accent-gold">visual confidence</span>
+              </p>
+              <p class="why-point why-point-2" id="whyPoint2">
+                <span class="accent-gold">Easy setup</span> for temporary events, skip expensive, time-consuming 3D
+                space and floor plans.
+              </p>
+            </div>
+          </section>
         </div>
 
         <!-- =========================================================
              SCENE 14: EVIDENCE — COMPETITION, ARCHITECTURE & IMPACT (Slides 29–31)
         ========================================================== -->
         <div class="scene scene-research" data-scene="14">
-          <section class="slide research-slide" data-slide="27" data-title="Competitive Analysis &amp; Differentiation" aria-labelledby="research-competition-title">
-            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span> WHY BREADCRUMBS <span class="research-status">MAIN / EVIDENCE</span></div>
+          <section class="slide research-slide" data-slide="27" data-title="Competitive Analysis &amp; Differentiation"
+            aria-labelledby="research-competition-title">
+            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
+              WHY BREADCRUMBS <span class="research-status">MAIN / EVIDENCE</span></div>
             <h2 id="research-competition-title">Indoor navigation <span>already exists.</span></h2>
             <p class="research-deck">Our opportunity is the Village workflow.</p>
-            <div class="research-comparison" aria-label="Documented competitor strengths and Breadcrumbs' proposed focus">
+            <div class="research-comparison"
+              aria-label="Documented competitor strengths and Breadcrumbs' proposed focus">
               <article class="research-competitor">
                 <span class="research-card-index">01 / DOCUMENTED</span>
                 <h3>Google Maps</h3>
                 <p>Indoor maps at<br>supported venues</p>
-                <a class="research-card-source" href="https://support.google.com/maps/answer/2803784?hl=en" target="_blank" rel="noopener noreferrer">Google documentation <span aria-hidden="true">&#8599;</span></a>
+                <a class="research-card-source" href="https://support.google.com/maps/answer/2803784?hl=en"
+                  target="_blank" rel="noopener noreferrer">Google documentation <span
+                    aria-hidden="true">&#8599;</span></a>
               </article>
               <article class="research-competitor">
                 <span class="research-card-index">02 / DOCUMENTED</span>
                 <h3>Eyedog</h3>
                 <p>Photo-landmark<br>directions</p>
-                <a class="research-card-source" href="https://eyedog.us/" target="_blank" rel="noopener noreferrer">Eyedog product overview <span aria-hidden="true">&#8599;</span></a>
+                <a class="research-card-source" href="https://eyedog.us/" target="_blank"
+                  rel="noopener noreferrer">Eyedog product overview <span aria-hidden="true">&#8599;</span></a>
               </article>
               <article class="research-competitor">
                 <span class="research-card-index">03 / DOCUMENTED</span>
                 <h3>Mappedin</h3>
                 <p>Step-free +<br>access-aware routes</p>
-                <a class="research-card-source" href="https://www.mappedin.com/wayfinding/" target="_blank" rel="noopener noreferrer">Mappedin wayfinding <span aria-hidden="true">&#8599;</span></a>
+                <a class="research-card-source" href="https://www.mappedin.com/wayfinding/" target="_blank"
+                  rel="noopener noreferrer">Mappedin wayfinding <span aria-hidden="true">&#8599;</span></a>
               </article>
               <article class="research-competitor research-competitor-focus">
                 <span class="research-card-index">04 / PROPOSED FOCUS</span>
@@ -923,47 +924,114 @@
                 <p>Organizer-verified<br>updates for temporary<br>Village amenities</p>
               </article>
             </div>
-            <p class="research-takeaway"><span aria-hidden="true">&#8594;</span> A focused operating model. <strong>Not a feature-uniqueness claim.</strong></p>
-            <div class="research-footnote"><span>Public product documentation, not comparative product testing.</span><span>Research / 01</span></div>
+            <p class="research-takeaway"><span aria-hidden="true">&#8594;</span> A focused operating model. <strong>Not
+                a feature-uniqueness claim.</strong></p>
+            <div class="research-footnote"><span>Public product documentation, not comparative product
+                testing.</span><span>Research / 01</span></div>
           </section>
 
-          <section class="slide research-slide" data-slide="28" data-title="Underlying Data, Technology &amp; Privacy" aria-labelledby="research-data-title">
-            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span> UNDERLYING DATA &amp; TECHNOLOGY <span class="research-status">PROPOSED ARCHITECTURE</span></div>
+          <section class="slide research-slide" data-slide="28" data-title="Underlying Data, Technology &amp; Privacy"
+            aria-labelledby="research-data-title">
+            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
+              UNDERLYING DATA &amp; TECHNOLOGY <span class="research-status">PROPOSED ARCHITECTURE</span></div>
             <h2 id="research-data-title">Trusted data. <span>Clear boundaries.</span></h2>
             <p class="research-deck">From organizer knowledge to athlete guidance.</p>
-            <div class="research-flow" role="group" aria-label="Organizer changes and community reports go to review, then published venue data, access checks, athlete navigation, and limited on-device storage.">
+            <div class="research-flow" role="group"
+              aria-label="Organizer changes and community reports go to review, then published venue data, access checks, athlete navigation, and limited on-device storage.">
               <svg class="research-flow-lines" viewBox="0 0 794 230" fill="none" aria-hidden="true">
-                <defs><marker id="research-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" stroke="#ffc355" stroke-width="1.5" fill="none"/></marker></defs>
+                <defs>
+                  <marker id="research-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
+                    markerHeight="6" orient="auto-start-reverse">
+                    <path d="M1 1L8 5L1 9" stroke="#ffc355" stroke-width="1.5" fill="none" />
+                  </marker>
+                </defs>
                 <g stroke="#ffc355" stroke-width="1.5" marker-end="url(#research-flow-arrow)">
-                  <path d="M198 30H232V75H270"/><path d="M198 109H232V75"/>
-                  <path d="M486 75H566"/><path d="M680 111V157"/>
-                  <path d="M566 193H486"/><path d="M270 193H198"/>
+                  <path d="M198 30H232V75H270" />
+                  <path d="M198 109H232V75" />
+                  <path d="M486 75H566" />
+                  <path d="M680 111V157" />
+                  <path d="M566 193H486" />
+                  <path d="M270 193H198" />
                 </g>
               </svg>
-              <div class="research-flow-node research-flow-organizer"><h3>Organizer</h3><p>Dashboard updates</p></div>
-              <div class="research-flow-node research-flow-community"><h3>Community reports</h3><p>Suggestions, not live edits</p></div>
-              <div class="research-flow-node research-flow-review"><span class="research-node-label">CONTENT BOUNDARY</span><h3>Review + verify</h3><p>Venue reviewers approve</p></div>
-              <div class="research-flow-node research-flow-published"><h3>Published venue data</h3><p>Maps, photos, route steps<br>Version + review date</p></div>
-              <div class="research-flow-node research-flow-access"><span class="research-node-label">PERMISSION BOUNDARY</span><h3>Access check</h3><p>Role, zone + expiry</p></div>
-              <div class="research-flow-node research-flow-athlete"><h3>Athlete navigation</h3><p>Only permitted information</p></div>
-              <div class="research-flow-node research-flow-local"><h3>On device</h3><p>Settings + optional<br>public cache only</p></div>
+              <div class="research-flow-node research-flow-organizer">
+                <h3>Organizer</h3>
+                <p>Dashboard updates</p>
+              </div>
+              <div class="research-flow-node research-flow-community">
+                <h3>Community reports</h3>
+                <p>Suggestions, not live edits</p>
+              </div>
+              <div class="research-flow-node research-flow-review"><span class="research-node-label">CONTENT
+                  BOUNDARY</span>
+                <h3>Review + verify</h3>
+                <p>Venue reviewers approve</p>
+              </div>
+              <div class="research-flow-node research-flow-published">
+                <h3>Published venue data</h3>
+                <p>Maps, photos, route steps<br>Version + review date</p>
+              </div>
+              <div class="research-flow-node research-flow-access"><span class="research-node-label">PERMISSION
+                  BOUNDARY</span>
+                <h3>Access check</h3>
+                <p>Role, zone + expiry</p>
+              </div>
+              <div class="research-flow-node research-flow-athlete">
+                <h3>Athlete navigation</h3>
+                <p>Only permitted information</p>
+              </div>
+              <div class="research-flow-node research-flow-local">
+                <h3>On device</h3>
+                <p>Settings + optional<br>public cache only</p>
+              </div>
             </div>
-            <div class="research-principles"><span>Reports never publish directly.</span><span>No credentials in browser storage.</span></div>
-            <div class="research-footnote"><span>Production model proposed; product demo presented separately.</span><span>Sources: <a href="https://info.mappedin.com/indoor-map-editor" target="_blank" rel="noopener noreferrer">S6</a> / <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">S11</a> / <a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">S12</a></span></div>
+            <div class="research-principles"><span>Reports never publish directly.</span><span>No credentials in browser
+                storage.</span></div>
+            <div class="research-footnote"><span>Production model proposed; product demo presented
+                separately.</span><span>Sources: <a href="https://info.mappedin.com/indoor-map-editor" target="_blank"
+                  rel="noopener noreferrer">S6</a> / <a
+                  href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank"
+                  rel="noopener noreferrer">S11</a> / <a
+                  href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank"
+                  rel="noopener noreferrer">S12</a></span></div>
           </section>
 
-          <section class="slide research-slide" data-slide="29" data-title="Measuring Social Impact" aria-labelledby="research-impact-title">
-            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span> MEASURING SOCIAL IMPACT <span class="research-status">PROPOSED PILOT METRICS</span></div>
+          <section class="slide research-slide" data-slide="29" data-title="Measuring Social Impact"
+            aria-labelledby="research-impact-title">
+            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
+              MEASURING SOCIAL IMPACT <span class="research-status">PROPOSED PILOT METRICS</span></div>
             <h2 id="research-impact-title">Measure <span>independence.</span></h2>
             <p class="research-deck">Not just downloads. No outcome results claimed.</p>
             <div class="research-impact-grid">
-              <article class="research-impact-card"><span class="research-card-index">01 / EFFICIENCY</span><h3>Find it faster</h3><p>Time to destination</p></article>
-              <article class="research-impact-card"><span class="research-card-index">02 / INDEPENDENCE</span><h3>Go independently</h3><p>Completion without<br>wayfinding help</p></article>
-              <article class="research-impact-card"><span class="research-card-index">03 / INCLUSION</span><h3>Step-free access</h3><p>Verified route completion</p></article>
-              <article class="research-impact-card research-impact-wide"><span class="research-card-index">04 / CONFIDENCE</span><h3>Feel confident</h3><p>Confidence before <span aria-hidden="true">&#8594;</span><span class="research-sr-only">compared with</span> after</p></article>
-              <article class="research-impact-card research-impact-wide"><span class="research-card-index">05 / RELIABILITY</span><h3>Trust the information</h3><p>Accuracy + update time</p></article>
+              <article class="research-impact-card"><span class="research-card-index">01 / EFFICIENCY</span>
+                <h3>Find it faster</h3>
+                <p>Time to destination</p>
+              </article>
+              <article class="research-impact-card"><span class="research-card-index">02 / INDEPENDENCE</span>
+                <h3>Go independently</h3>
+                <p>Completion without<br>wayfinding help</p>
+              </article>
+              <article class="research-impact-card"><span class="research-card-index">03 / INCLUSION</span>
+                <h3>Step-free access</h3>
+                <p>Verified route completion</p>
+              </article>
+              <article class="research-impact-card research-impact-wide"><span class="research-card-index">04 /
+                  CONFIDENCE</span>
+                <h3>Feel confident</h3>
+                <p>Confidence before <span aria-hidden="true">&#8594;</span><span class="research-sr-only">compared
+                    with</span> after</p>
+              </article>
+              <article class="research-impact-card research-impact-wide"><span class="research-card-index">05 /
+                  RELIABILITY</span>
+                <h3>Trust the information</h3>
+                <p>Accuracy + update time</p>
+              </article>
             </div>
-            <div class="research-footnote"><span>Travel time and physical access require a later, permissioned field pilot.</span><span>Sources: <a href="https://www.nist.gov/programs-projects/usability-testing" target="_blank" rel="noopener noreferrer">S9</a> / <a href="https://www.access-board.gov/ada/chapter/ch04/" target="_blank" rel="noopener noreferrer">S10</a></span></div>
+            <div class="research-footnote"><span>Travel time and physical access require a later, permissioned field
+                pilot.</span><span>Sources: <a href="https://www.nist.gov/programs-projects/usability-testing"
+                  target="_blank" rel="noopener noreferrer">S9</a> / <a
+                  href="https://www.access-board.gov/ada/chapter/ch04/" target="_blank"
+                  rel="noopener noreferrer">S10</a></span></div>
           </section>
         </div>
 
@@ -971,45 +1039,90 @@
              SCENE 15: Q&A BACKUPS (Slides 32–33, reachable via G / hash)
         ========================================================== -->
         <div class="scene scene-research-backup" data-scene="15">
-          <section class="slide research-slide" data-slide="30" data-backup="true" data-title="Real-World Implementation &amp; Operational Feasibility" aria-labelledby="research-operations-title">
-            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span> IMPLEMENTATION &amp; OPERATIONS <span class="research-status research-status-backup">Q&amp;A BACKUP / 01</span></div>
+          <section class="slide research-slide" data-slide="30" data-backup="true"
+            data-title="Real-World Implementation &amp; Operational Feasibility"
+            aria-labelledby="research-operations-title">
+            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
+              IMPLEMENTATION &amp; OPERATIONS <span class="research-status research-status-backup">Q&amp;A BACKUP /
+                01</span></div>
             <h2 id="research-operations-title">Who keeps the map <span>trustworthy?</span></h2>
             <p class="research-deck">After adoption: a named owner at every step.</p>
             <ol class="research-operations">
-              <li><span class="research-card-index">01</span><h3>Authorize</h3><p>Onboard venue<br>Map/photo rights</p><span class="research-owner">Facilities</span></li>
-              <li><span class="research-card-index">02</span><h3>Capture</h3><p>Maps, photos<br>+ route steps</p><span class="research-owner">Content steward</span></li>
-              <li><span class="research-card-index">03</span><h3>Validate</h3><p>Accessibility<br>+ security review</p><span class="research-owner">Specialist reviewers</span></li>
-              <li><span class="research-card-index">04</span><h3>Publish</h3><p>Sign off<br>Version content</p><span class="research-owner">Venue approver</span></li>
-              <li><span class="research-card-index">05</span><h3>Maintain</h3><p>Review, update<br>+ retire content</p><span class="research-owner">Operations owner</span></li>
+              <li><span class="research-card-index">01</span>
+                <h3>Authorize</h3>
+                <p>Onboard venue<br>Map/photo rights</p><span class="research-owner">Facilities</span>
+              </li>
+              <li><span class="research-card-index">02</span>
+                <h3>Capture</h3>
+                <p>Maps, photos<br>+ route steps</p><span class="research-owner">Content steward</span>
+              </li>
+              <li><span class="research-card-index">03</span>
+                <h3>Validate</h3>
+                <p>Accessibility<br>+ security review</p><span class="research-owner">Specialist reviewers</span>
+              </li>
+              <li><span class="research-card-index">04</span>
+                <h3>Publish</h3>
+                <p>Sign off<br>Version content</p><span class="research-owner">Venue approver</span>
+              </li>
+              <li><span class="research-card-index">05</span>
+                <h3>Maintain</h3>
+                <p>Review, update<br>+ retire content</p><span class="research-owner">Operations owner</span>
+              </li>
             </ol>
-            <div class="research-launch-gate"><span>PILOT GATE</span><p>Approved data. Checked routes. Named owner. Staff fallback.</p></div>
-            <div class="research-footnote"><span>Proposed operating plan, not a confirmed deployment or staffing estimate.</span><span>Sources: <a href="https://info.mappedin.com/indoor-map-editor" target="_blank" rel="noopener noreferrer">S6</a> / <a href="https://www.access-board.gov/ada/chapter/ch04/" target="_blank" rel="noopener noreferrer">S10</a> / <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">S11</a></span></div>
+            <div class="research-launch-gate"><span>PILOT GATE</span>
+              <p>Approved data. Checked routes. Named owner. Staff fallback.</p>
+            </div>
+            <div class="research-footnote"><span>Proposed operating plan, not a confirmed deployment or staffing
+                estimate.</span><span>Sources: <a href="https://info.mappedin.com/indoor-map-editor" target="_blank"
+                  rel="noopener noreferrer">S6</a> / <a href="https://www.access-board.gov/ada/chapter/ch04/"
+                  target="_blank" rel="noopener noreferrer">S10</a> / <a
+                  href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank"
+                  rel="noopener noreferrer">S11</a></span></div>
           </section>
 
-          <section class="slide research-slide" data-slide="31" data-backup="true" data-title="Key Risks &amp; Mitigation Strategies" aria-labelledby="research-risks-title">
-            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span> RISKS &amp; MITIGATION <span class="research-status research-status-backup">Q&amp;A BACKUP / 02</span></div>
+          <section class="slide research-slide" data-slide="31" data-backup="true"
+            data-title="Key Risks &amp; Mitigation Strategies" aria-labelledby="research-risks-title">
+            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
+              RISKS &amp; MITIGATION <span class="research-status research-status-backup">Q&amp;A BACKUP / 02</span>
+            </div>
             <h2 id="research-risks-title">Plan for failure <span>before launch.</span></h2>
             <p class="research-deck">Proposed safeguards. Residual risks remain.</p>
             <div class="research-risk-grid">
-              <article><span class="research-card-index">01 / CONTENT TRUST</span><h3>Wrong or stale directions</h3><p>Review community reports;<br>expire or withdraw stale routes.</p><span class="research-owner">Owner: venue content team</span></article>
-              <article><span class="research-card-index">02 / ACCESS + PRIVACY</span><h3>Unauthorized disclosure</h3><p>Check permissions server-side;<br>minimize sensitive athlete data.</p><span class="research-owner">Owner: security + privacy</span></article>
-              <article><span class="research-card-index">03 / CONTINUITY + INCLUSION</span><h3>Offline or inaccessible</h3><p>Validate routes; show cache limits<br>and a staff-assistance fallback.</p><span class="research-owner">Owner: facilities + operations</span></article>
-              <article><span class="research-card-index">04 / ADOPTION + UPKEEP</span><h3>Unused or unmaintained</h3><p>Embed access in venue workflows;<br>resource a named content steward.</p><span class="research-owner">Owner: venue + product lead</span></article>
+              <article><span class="research-card-index">01 / CONTENT TRUST</span>
+                <h3>Wrong or stale directions</h3>
+                <p>Review community reports;<br>expire or withdraw stale routes.</p><span class="research-owner">Owner:
+                  venue content team</span>
+              </article>
+              <article><span class="research-card-index">02 / ACCESS + PRIVACY</span>
+                <h3>Unauthorized disclosure</h3>
+                <p>Check permissions server-side;<br>minimize sensitive athlete data.</p><span
+                  class="research-owner">Owner: security + privacy</span>
+              </article>
+              <article><span class="research-card-index">03 / CONTINUITY + INCLUSION</span>
+                <h3>Offline or inaccessible</h3>
+                <p>Validate routes; show cache limits<br>and a staff-assistance fallback.</p><span
+                  class="research-owner">Owner: facilities + operations</span>
+              </article>
+              <article><span class="research-card-index">04 / ADOPTION + UPKEEP</span>
+                <h3>Unused or unmaintained</h3>
+                <p>Embed access in venue workflows;<br>resource a named content steward.</p><span
+                  class="research-owner">Owner: venue + product lead</span>
+              </article>
             </div>
-            <div class="research-footnote"><span>Public cache only; no promise of offline authorization or real-time safety.</span><span>Sources: <a href="https://www.access-board.gov/ada/chapter/ch04/" target="_blank" rel="noopener noreferrer">S10</a> / <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">S11</a> / <a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">S12</a></span></div>
+            <div class="research-footnote"><span>Public cache only; no promise of offline authorization or real-time
+                safety.</span><span>Sources: <a href="https://www.access-board.gov/ada/chapter/ch04/" target="_blank"
+                  rel="noopener noreferrer">S10</a> / <a
+                  href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank"
+                  rel="noopener noreferrer">S11</a> / <a
+                  href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank"
+                  rel="noopener noreferrer">S12</a></span></div>
           </section>
         </div>
 
         <!-- =========================================================
              BREADCRUMBS PIXELATED WASH SWEEP CANVAS
         ========================================================== -->
-        <canvas
-          class="slide-wash-canvas"
-          id="slideWashCanvas"
-          width="907"
-          height="510"
-          aria-hidden="true"
-        ></canvas>
+        <canvas class="slide-wash-canvas" id="slideWashCanvas" width="907" height="510" aria-hidden="true"></canvas>
 
         <!-- =========================================================
              PERSISTENT FOOTER BAR (Adapts dark/light per slide background)
@@ -1019,21 +1132,27 @@
             <div class="footer-bread">
               <div class="rot-12">
                 <svg viewBox="0 0 20.5172 18.392" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M9.37564 0.124301C9.93509 0.0124059 9.64922 0.0659844 9.95871 0C10.7416 3.32709 11.2727 7.23206 12.4195 7.1294C13.861 7.00037 17.0054 6.30683 18.5159 5.97116C18.7116 6.80993 18.8343 7.72607 19.071 8.57509C19.5638 10.3443 20.074 13.2807 20.5172 15.3599C18.8757 15.7098 16.2081 16.4787 14.8675 16.7644C13.4602 17.0162 12.0988 17.5955 10.6853 17.811C8.97182 18.0725 6.36491 18.9327 4.87561 17.8861C3.12765 16.6585 3.33216 13.4573 3.08952 11.5613C2.99284 10.806 2.85135 10.0869 2.70508 9.34138C1.19039 8.84437 -0.0326558 7.4345 0.000665055 5.79836C0.0330609 4.20724 1.05158 2.53013 2.47354 1.8255C4.69738 1.12151 5.16248 1.02237 7.57 0.509189C7.89753 0.421068 9.07389 0.184653 9.37564 0.124301Z" fill="currentColor"/>
+                  <path
+                    d="M9.37564 0.124301C9.93509 0.0124059 9.64922 0.0659844 9.95871 0C10.7416 3.32709 11.2727 7.23206 12.4195 7.1294C13.861 7.00037 17.0054 6.30683 18.5159 5.97116C18.7116 6.80993 18.8343 7.72607 19.071 8.57509C19.5638 10.3443 20.074 13.2807 20.5172 15.3599C18.8757 15.7098 16.2081 16.4787 14.8675 16.7644C13.4602 17.0162 12.0988 17.5955 10.6853 17.811C8.97182 18.0725 6.36491 18.9327 4.87561 17.8861C3.12765 16.6585 3.33216 13.4573 3.08952 11.5613C2.99284 10.806 2.85135 10.0869 2.70508 9.34138C1.19039 8.84437 -0.0326558 7.4345 0.000665055 5.79836C0.0330609 4.20724 1.05158 2.53013 2.47354 1.8255C4.69738 1.12151 5.16248 1.02237 7.57 0.509189C7.89753 0.421068 9.07389 0.184653 9.37564 0.124301Z"
+                    fill="currentColor" />
                 </svg>
               </div>
             </div>
             <div class="footer-crumb footer-crumb-1">
               <div class="rot-12">
                 <svg viewBox="0 0 5.91511 5.92834" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M0.07355 1.004L0.124357 0.95466C0.458124 0.903378 0.786842 0.838782 1.11847 0.774783C1.70535 0.665272 2.2904 0.546885 2.87362 0.419668C3.41995 0.295281 3.95588 0.158897 4.50956 0.06602C4.7183 0.0310058 4.71983 -0.060738 4.94341 0.0615824C5.03217 0.327847 5.09338 0.644123 5.15903 0.920702C5.35583 1.74969 5.51453 2.59672 5.6792 3.43222C5.73138 3.69699 5.95833 4.66291 5.90783 4.87016C5.80928 5.01054 5.34528 5.0484 5.16286 5.09304C4.39968 5.27979 3.62134 5.40609 2.85755 5.59204C2.79481 5.6073 2.71768 5.60553 2.65417 5.61934C2.41023 5.70765 2.16492 5.73179 1.91226 5.78318C1.61369 5.84394 1.22192 6.02801 0.927023 5.85814C0.890754 5.77549 0.876674 5.67716 0.856168 5.58849C0.724558 5.02006 0.622637 4.44462 0.507708 3.87292C0.349534 3.06385 0.165673 2.25576 0.0429431 1.44022C0.0264154 1.33128 -0.0302083 1.21962 0.0209052 1.11114C0.027501 1.08219 0.0327476 1.05316 0.0368213 1.02377L0.07355 1.004Z" fill="currentColor"/>
+                  <path
+                    d="M0.07355 1.004L0.124357 0.95466C0.458124 0.903378 0.786842 0.838782 1.11847 0.774783C1.70535 0.665272 2.2904 0.546885 2.87362 0.419668C3.41995 0.295281 3.95588 0.158897 4.50956 0.06602C4.7183 0.0310058 4.71983 -0.060738 4.94341 0.0615824C5.03217 0.327847 5.09338 0.644123 5.15903 0.920702C5.35583 1.74969 5.51453 2.59672 5.6792 3.43222C5.73138 3.69699 5.95833 4.66291 5.90783 4.87016C5.80928 5.01054 5.34528 5.0484 5.16286 5.09304C4.39968 5.27979 3.62134 5.40609 2.85755 5.59204C2.79481 5.6073 2.71768 5.60553 2.65417 5.61934C2.41023 5.70765 2.16492 5.73179 1.91226 5.78318C1.61369 5.84394 1.22192 6.02801 0.927023 5.85814C0.890754 5.77549 0.876674 5.67716 0.856168 5.58849C0.724558 5.02006 0.622637 4.44462 0.507708 3.87292C0.349534 3.06385 0.165673 2.25576 0.0429431 1.44022C0.0264154 1.33128 -0.0302083 1.21962 0.0209052 1.11114C0.027501 1.08219 0.0327476 1.05316 0.0368213 1.02377L0.07355 1.004Z"
+                    fill="currentColor" />
                 </svg>
               </div>
             </div>
             <div class="footer-crumb footer-crumb-2">
               <div class="rot-12">
                 <svg viewBox="0 0 5.91511 5.92834" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M0.07355 1.004L0.124357 0.95466C0.458124 0.903378 0.786842 0.838782 1.11847 0.774783C1.70535 0.665272 2.2904 0.546885 2.87362 0.419668C3.41995 0.295281 3.95588 0.158897 4.50956 0.06602C4.7183 0.0310058 4.71983 -0.060738 4.94341 0.0615824C5.03217 0.327847 5.09338 0.644123 5.15903 0.920702C5.35583 1.74969 5.51453 2.59672 5.6792 3.43222C5.73138 3.69699 5.95833 4.66291 5.90783 4.87016C5.80928 5.01054 5.34528 5.0484 5.16286 5.09304C4.39968 5.27979 3.62134 5.40609 2.85755 5.59204C2.79481 5.6073 2.71768 5.60553 2.65417 5.61934C2.41023 5.70765 2.16492 5.73179 1.91226 5.78318C1.61369 5.84394 1.22192 6.02801 0.927023 5.85814C0.890754 5.77549 0.876674 5.67716 0.856168 5.58849C0.724558 5.02006 0.622637 4.44462 0.507708 3.87292C0.349534 3.06385 0.165673 2.25576 0.0429431 1.44022C0.0264154 1.33128 -0.0302083 1.21962 0.0209052 1.11114C0.027501 1.08219 0.0327476 1.05316 0.0368213 1.02377L0.07355 1.004Z" fill="currentColor"/>
+                  <path
+                    d="M0.07355 1.004L0.124357 0.95466C0.458124 0.903378 0.786842 0.838782 1.11847 0.774783C1.70535 0.665272 2.2904 0.546885 2.87362 0.419668C3.41995 0.295281 3.95588 0.158897 4.50956 0.06602C4.7183 0.0310058 4.71983 -0.060738 4.94341 0.0615824C5.03217 0.327847 5.09338 0.644123 5.15903 0.920702C5.35583 1.74969 5.51453 2.59672 5.6792 3.43222C5.73138 3.69699 5.95833 4.66291 5.90783 4.87016C5.80928 5.01054 5.34528 5.0484 5.16286 5.09304C4.39968 5.27979 3.62134 5.40609 2.85755 5.59204C2.79481 5.6073 2.71768 5.60553 2.65417 5.61934C2.41023 5.70765 2.16492 5.73179 1.91226 5.78318C1.61369 5.84394 1.22192 6.02801 0.927023 5.85814C0.890754 5.77549 0.876674 5.67716 0.856168 5.58849C0.724558 5.02006 0.622637 4.44462 0.507708 3.87292C0.349534 3.06385 0.165673 2.25576 0.0429431 1.44022C0.0264154 1.33128 -0.0302083 1.21962 0.0209052 1.11114C0.027501 1.08219 0.0327476 1.05316 0.0368213 1.02377L0.07355 1.004Z"
+                    fill="currentColor" />
                 </svg>
               </div>
             </div>
@@ -1050,7 +1169,10 @@
     <!-- Subtle Auto-Hiding Presenter HUD -->
     <nav class="presenter-hud" id="presenterHud" aria-label="Slide controls">
       <button class="hud-btn" id="prevBtn" type="button" title="Previous slide (←)" aria-label="Previous slide">
-        <svg viewBox="0 0 20 20" fill="none"><path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
       </button>
 
       <div class="hud-meta">
@@ -1060,21 +1182,36 @@
       </div>
 
       <button class="hud-btn" id="nextBtn" type="button" title="Next slide (→ / Space)" aria-label="Next slide">
-        <svg viewBox="0 0 20 20" fill="none"><path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
       </button>
 
       <span class="hud-divider" aria-hidden="true"></span>
 
-      <button class="hud-btn" id="replayBtn" type="button" title="Replay slide animation (R)" aria-label="Replay slide animation">
-        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10a5.5 5.5 0 1 0 1.4-3.7L4.5 7.7M4.5 4.5v3.2h3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <button class="hud-btn" id="replayBtn" type="button" title="Replay slide animation (R)"
+        aria-label="Replay slide animation">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M4.5 10a5.5 5.5 0 1 0 1.4-3.7L4.5 7.7M4.5 4.5v3.2h3.2" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
       </button>
 
       <button class="hud-btn" id="gridBtn" type="button" title="Slide overview (G)" aria-label="Slide overview">
-        <svg viewBox="0 0 20 20" fill="none"><rect x="3.5" y="3.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="11.5" y="3.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="11.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="11.5" y="11.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.6"/></svg>
+        <svg viewBox="0 0 20 20" fill="none">
+          <rect x="3.5" y="3.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.6" />
+          <rect x="11.5" y="3.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.6" />
+          <rect x="3.5" y="11.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.6" />
+          <rect x="11.5" y="11.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.6" />
+        </svg>
       </button>
 
       <button class="hud-btn" id="fsBtn" type="button" title="Toggle fullscreen (F)" aria-label="Toggle fullscreen">
-        <svg viewBox="0 0 20 20" fill="none"><path d="M3.5 7.5V3.5H7.5M12.5 3.5H16.5V7.5M16.5 12.5V16.5H12.5M7.5 16.5H3.5V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M3.5 7.5V3.5H7.5M12.5 3.5H16.5V7.5M16.5 12.5V16.5H12.5M7.5 16.5H3.5V12.5" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
       </button>
     </nav>
 
@@ -1093,6 +1230,7 @@
     </div>
   </main>
 
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
+
 </html>

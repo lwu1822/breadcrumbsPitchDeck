@@ -1601,7 +1601,8 @@ body {
   width: 214px;
   height: 424px;
   pointer-events: none;
-  will-change: transform, opacity;
+  box-shadow: none;
+  filter: none;
 }
 
 .phone-mockup-frame {
@@ -1611,18 +1612,27 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+  z-index: 1;
+  box-shadow: none;
+  filter: none;
 }
 
-/* Inner iPhone display slot — drop a <video class="phone-screen-video"> inside later */
+/* Inner iPhone display slot — mathematically aligned inside phone-bezel.png cutout */
 .phone-screen-slot {
   position: absolute;
-  left: 10.5px;
-  top: 10px;
-  right: 10.5px;
-  bottom: 10px;
-  border-radius: 29px;
+  left: 16px;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  border-radius: 23px;
   overflow: hidden;
   z-index: 2;
+  box-shadow: none;
+  filter: none;
+}
+
+.phone-screen-slot:has(video) {
+  background: #141414;
 }
 
 .phone-screen-video {
@@ -1630,34 +1640,35 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+  border-radius: inherit;
+  box-shadow: none;
+  filter: none;
 }
 
-/* Preserve the iPhone Dynamic Island pill on top once a video is dropped in */
-.phone-screen-slot:has(video)::after {
-  content: '';
+/* Real iPhone 15 Pro Max titanium bezel & Dynamic Island sitting directly above the video */
+.phone-bezel-overlay {
   position: absolute;
-  top: 9px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 58px;
-  height: 17px;
-  border-radius: 999px;
-  background: #0d0d0d;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
   pointer-events: none;
   z-index: 3;
+  box-shadow: none;
+  filter: none;
 }
 
+/* Keep all phone frames completely static in their placeholder positions */
 .anim-phone-in {
-  opacity: 0;
-  transform: translate3d(0, 22px, 0) scale(0.975);
-  transition:
-    opacity 0.72s var(--ease-out-expo) 0.12s,
-    transform 0.72s var(--ease-out-expo) 0.12s;
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
 .slide.is-active .anim-phone-in {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: none;
 }
 
 /* Category Village Pins (exact 42x42 circle alignment across padded/unpadded SVGs) */
@@ -1861,16 +1872,13 @@ body {
   transition: none;
 }
 
-/* Slide 14: Two overlapping phone mockups */
+/* Slide 14: Two overlapping static phone mockups */
 .solution-phone-back {
   left: 587px;
   top: 49px;
   z-index: 1;
   opacity: 0;
-  transform: translate3d(38px, 16px, 0) scale(0.96);
-  transition:
-    opacity 0.78s var(--ease-out-expo) 0.24s,
-    transform 0.78s var(--ease-out-expo) 0.24s;
+  transition: opacity 0.55s var(--ease-out-expo) 0.14s;
 }
 
 .solution-phone-front {
@@ -1878,16 +1886,12 @@ body {
   top: 23px;
   z-index: 2;
   opacity: 0;
-  transform: translate3d(28px, 24px, 0) scale(0.96);
-  transition:
-    opacity 0.78s var(--ease-out-expo) 0.14s,
-    transform 0.78s var(--ease-out-expo) 0.14s;
+  transition: opacity 0.55s var(--ease-out-expo) 0.08s;
 }
 
 .slide-solution-phones.is-active .solution-phone-back,
 .slide-solution-phones.is-active .solution-phone-front {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* Slide 15: What's so special? */
@@ -2017,11 +2021,17 @@ body {
 .pinning-phone {
   left: 114px;
   top: 37px;
-  transition: transform 0.65s var(--ease-out-expo);
 }
 
-.pinning-shared-layer.mode-navigate .pinning-phone {
-  transform: translate3d(0, -5px, 0);
+.pinning-video-slot,
+.pinning-bezel-overlay {
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-out-expo);
+}
+
+.pinning-shared-layer.mode-navigate .pinning-video-slot,
+.pinning-shared-layer.mode-navigate .pinning-bezel-overlay {
+  opacity: 1;
 }
 
 .pinning-heading {

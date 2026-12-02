@@ -23,8 +23,8 @@
     { title: '01 Interactive Map', note: 'Feature 01 preview' },
     { title: '02 Landmark Navigation', note: 'Feature 02 preview' },
     { title: 'How it works', note: 'Orange section opener' },
-    { title: 'Organizers pin locations', note: '5 village category pins' },
-    { title: 'Navigate village locations', note: 'User navigation overview' },
+    { title: 'Verified staff pin locations', note: '5 village category pins' },
+    { title: 'Navigate village locations', note: 'Live village map navigation video' },
     { title: 'Like Google Map pins', note: 'Single pin navigation model' },
     { title: 'Larger & organized scale', note: 'Breadcrumbs multi-pin curved route' },
     { title: '50% of the way...', note: 'The indoor last-mile gap' },
@@ -133,6 +133,15 @@
 
   // Slide 27: Why Breadcrumbs? click-to-reveal second point
   const whyPoint2 = document.getElementById('whyPoint2');
+
+  // Embedded Phone Screen Videos (auto-played on active slide, paused off-screen)
+  const PHONE_VIDEOS = [
+    { el: document.getElementById('videoMapOverview'), slides: [15], scene: 7 },
+    { el: document.getElementById('videoLandmarkNav'), slides: [16], scene: 7 },
+    { el: document.getElementById('videoPinningNav'), slides: [19], scene: 9 },
+    { el: document.getElementById('videoGmapsNav'), slides: [20, 21], scene: 10 },
+    { el: document.getElementById('videoAthletesFollow'), slides: [25], scene: 12 },
+  ];
 
   // HUD & Overview
   const slideFooter = document.getElementById('slideFooter');
@@ -443,6 +452,27 @@
   /* ========================================================================
      6. Slides 9–12 — Persistent Magic Move Header Layer
      ======================================================================== */
+  function syncPhoneVideos(index, { keepScene = -1, prevIndex = -1, forceReplay = false } = {}) {
+    PHONE_VIDEOS.forEach(({ el, slides: targetSlides, scene }) => {
+      if (!el) return;
+      const shouldPlay = targetSlides.includes(index);
+      const wasPlaying = targetSlides.includes(prevIndex);
+      if (shouldPlay) {
+        if ((forceReplay || !wasPlaying) && el.readyState >= 1) {
+          try {
+            el.currentTime = 0;
+          } catch (_) {}
+        }
+        if (el.paused) {
+          const p = el.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } else if (scene !== keepScene && !el.paused) {
+        el.pause();
+      }
+    });
+  }
+
   function updateMagicNeedHeader(index) {
     if (index === 8) {
       magicNeedLayer.classList.remove('mode-top');
@@ -874,8 +904,9 @@
         startPixelWash(wash);
       }
 
-      // Keep drone footage playing smoothly while Village scene exits, then pause after exit
+      // Keep drone footage & departing phone videos playing smoothly while scene exits
       updateDroneScene(currentIndex, { keepPlayingDuringExit: prevSceneIdx === 3 });
+      syncPhoneVideos(currentIndex, { keepScene: prevSceneIdx, prevIndex, forceReplay });
       updateMagicNeedHeader(currentIndex);
       updateSolutionBrandLayer(currentIndex);
       updateFeaturesPhoneStage(currentIndex, { instant: true });
@@ -887,6 +918,7 @@
         if (SLIDE_TO_SCENE[currentIndex] !== 3 && !droneVideo.paused) {
           droneVideo.pause();
         }
+        syncPhoneVideos(currentIndex, { prevIndex: currentIndex });
         if (SLIDE_TO_SCENE[currentIndex] !== 4) {
           gpsIconsRow.classList.remove('is-greyed', 'is-compact');
           setGpsPoint2(false);
@@ -920,6 +952,7 @@
       });
 
       updateDroneScene(currentIndex);
+      syncPhoneVideos(currentIndex, { prevIndex, forceReplay });
       updateMagicNeedHeader(currentIndex);
       updateSolutionBrandLayer(currentIndex);
       if (forceReplay && currentIndex === 16) {
