@@ -424,7 +424,7 @@ body {
 .slide.is-leaving-slide .anim-phone-in,
 .slide.is-leaving-slide .solution-phone-back,
 .slide.is-leaving-slide .solution-phone-front,
-.slide.is-leaving-slide .fifty-line,
+.slide.is-leaving-slide .fifty-body.is-revealed .fifty-line,
 .slide.is-leaving-slide .crumbs-ov-pin,
 .slide.is-leaving-slide .crumbs-ov-crumb,
 .slide.is-leaving-slide .staff-crumb,
@@ -2336,8 +2336,46 @@ body {
 .gmaps-pin-food    { left: 774px; top: 325px; }
 
 /* ==========================================================================
-   SCENE 11: THIS ONLY TAKES YOU 50% OF THE WAY (Slide 24, Figma 49:485)
+   SCENE 11: THIS ONLY TAKES YOU 50% OF THE WAY (Slide 23, Figma 49:485)
    ========================================================================== */
+
+.fifty-qmarks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out-expo) 0.15s;
+}
+
+.slide-50pct.is-active .fifty-qmarks {
+  opacity: 1;
+}
+
+.slide-50pct.is-leaving-slide .fifty-qmarks {
+  opacity: 1;
+  transition: none;
+}
+
+.fifty-qmark {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold);
+  opacity: var(--q-op, 0.18);
+  user-select: none;
+  will-change: transform;
+  animation: qmarkFloat var(--dur, 6s) ease-in-out var(--del, 0s) infinite;
+}
+
+@keyframes qmarkFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(calc(var(--rot, 0deg) + 3.5deg));
+  }
+}
 
 .fifty-kicker {
   position: absolute;
@@ -2383,14 +2421,15 @@ body {
   color: var(--white);
   text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(12px);
   transition:
-    opacity 0.58s var(--ease-out-expo),
-    transform 0.58s var(--ease-out-expo);
-  transition-delay: calc(0.28s + var(--l-idx, 0) * 0.1s);
+    opacity 0.56s var(--ease-out-expo),
+    transform 0.56s var(--ease-out-expo);
+  transition-delay: calc(var(--l-idx, 0) * 0.11s);
 }
 
-.slide-50pct.is-active .fifty-line {
+/* Click-to-reveal questions on Slide 23 */
+.fifty-body.is-revealed .fifty-line {
   opacity: 1;
   transform: translateY(0);
 }

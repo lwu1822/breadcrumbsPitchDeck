@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
   <link rel="stylesheet" href="research-slides.css?v=1" />
 </head>
 <body>
@@ -662,15 +662,27 @@
         </div>
 
         <!-- =========================================================
-             SCENE 11: ONLY 50% OF THE WAY (Slide 24, Figma 49:485)
-             Entered via Breadcrumbs pixelated orange wash sweep
+             SCENE 11: ONLY 50% OF THE WAY (Slide 23, Figma 49:485)
+             Top 2 lines appear first; click reveals questions + subtle floating orange ?s
         ========================================================== -->
         <div class="scene scene-50pct" data-scene="11">
         <section class="slide slide-50pct" data-slide="22" data-title="50% of the way">
+          <div class="fifty-qmarks" id="fiftyQmarks" aria-hidden="true">
+            <span class="fifty-qmark" style="left: 82px; top: 96px; font-size: 34px; --rot: -14deg; --dur: 6.2s; --del: 0s; --q-op: 0.2;">?</span>
+            <span class="fifty-qmark" style="left: 118px; top: 236px; font-size: 26px; --rot: 10deg; --dur: 5.6s; --del: -1.8s; --q-op: 0.16;">?</span>
+            <span class="fifty-qmark" style="left: 64px; top: 356px; font-size: 42px; --rot: -9deg; --dur: 7.0s; --del: -3.1s; --q-op: 0.22;">?</span>
+            <span class="fifty-qmark" style="left: 168px; top: 412px; font-size: 24px; --rot: 13deg; --dur: 5.9s; --del: -0.9s; --q-op: 0.15;">?</span>
+            <span class="fifty-qmark" style="left: 792px; top: 88px; font-size: 38px; --rot: 12deg; --dur: 6.6s; --del: -2.2s; --q-op: 0.21;">?</span>
+            <span class="fifty-qmark" style="left: 752px; top: 212px; font-size: 24px; --rot: -11deg; --dur: 5.4s; --del: -0.6s; --q-op: 0.16;">?</span>
+            <span class="fifty-qmark" style="left: 812px; top: 326px; font-size: 40px; --rot: 15deg; --dur: 6.8s; --del: -3.7s; --q-op: 0.22;">?</span>
+            <span class="fifty-qmark" style="left: 724px; top: 410px; font-size: 28px; --rot: -12deg; --dur: 6.0s; --del: -1.5s; --q-op: 0.17;">?</span>
+            <span class="fifty-qmark" style="left: 444px; top: 42px; font-size: 22px; --rot: 8deg; --dur: 6.4s; --del: -2.6s; --q-op: 0.14;">?</span>
+          </div>
+
           <p class="fifty-kicker anim-rise">Google has provided us with the navigational technology but,</p>
           <h2 class="fifty-heading anim-rise-soft">This only takes you 50% of the way...</h2>
 
-          <div class="fifty-body">
+          <div class="fifty-body" id="fiftyBody">
             <p class="fifty-line" style="--l-idx: 0;">You arrive at the location, but how do you know...</p>
             <p class="fifty-line" style="--l-idx: 1;">Where the temporary ramp is?</p>
             <p class="fifty-line" style="--l-idx: 2;">What door to open?</p>
@@ -1081,6 +1093,6 @@
     </div>
   </main>
 
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

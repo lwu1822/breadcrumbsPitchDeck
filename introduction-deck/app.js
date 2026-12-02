@@ -128,6 +128,9 @@
   const gpsIconsRow = document.getElementById('gpsIconsRow');
   const gpsPoint2 = document.getElementById('gpsPoint2');
 
+  // Slide 23: 50% of the way click-to-reveal questions
+  const fiftyBody = document.getElementById('fiftyBody');
+
   // HUD & Overview
   const slideFooter = document.getElementById('slideFooter');
   const presenterHud = document.getElementById('presenterHud');
@@ -154,6 +157,7 @@
   let strokeTimerId = null;
   let gpsTimerId = null;
   let gpsPoint2Revealed = false;
+  let fiftyQuestionsRevealed = false;
   let hudIdleTimerId = null;
   let overviewOpen = false;
   let touchStartX = null;
@@ -500,6 +504,11 @@
     }
   }
 
+  function setFiftyQuestions(revealed) {
+    fiftyQuestionsRevealed = revealed;
+    fiftyBody.classList.toggle('is-revealed', revealed);
+  }
+
   function setFollowTargetCrumb(targetIdx) {
     followCrumbs.forEach((crumb, i) => {
       crumb.classList.toggle('is-target', i === targetIdx);
@@ -535,9 +544,9 @@
     const SEG_TO_C1 = 1050;
     const HOLD_C1 = 620;
     const SEG_TO_C2 = 1050;
-    const HOLD_C2 = 820;
+    const HOLD_C2 = 1350;
     const SEG_RETURN = 1250;
-    const REST_START = 900;
+    const REST_START = 750;
 
     const CYCLE_MS =
       SEG_TO_C0 +
@@ -556,6 +565,15 @@
       if (!revealed[idx]) {
         revealed[idx] = true;
         followSteps[idx].classList.add('is-revealed');
+      }
+    }
+
+    function clearSteps() {
+      for (let i = 0; i < 3; i++) {
+        if (revealed[i]) {
+          revealed[i] = false;
+          followSteps[i].classList.remove('is-revealed');
+        }
       }
     }
 
@@ -600,10 +618,13 @@
           targetCrumb = 2;
           revealStep(2);
         } else if ((t -= HOLD_C2) < SEG_RETURN) {
+          // Fade photos & captions out cleanly as the animation restarts
+          clearSteps();
           const p = easeInOutCubic(t / SEG_RETURN);
           tx = TX_C2 + (TX_START - TX_C2) * p;
           targetCrumb = -1;
         } else {
+          clearSteps();
           tx = TX_START;
           targetCrumb = 0;
         }
@@ -897,6 +918,9 @@
           gpsIconsRow.classList.remove('is-greyed', 'is-compact');
           setGpsPoint2(false);
         }
+        if (currentIndex !== 22) {
+          setFiftyQuestions(false);
+        }
         if (currentIndex !== 25) {
           stopFollowAnimation({ resetSteps: true });
         }
@@ -940,6 +964,8 @@
       startCoverAnimation();
     } else if (currentIndex === 3) {
       startAthletesAnimation(entryDelay);
+    } else if (currentIndex === 22) {
+      setFiftyQuestions(Boolean(revealBuild));
     } else if (currentIndex === 25) {
       startFollowAnimation(entryDelay);
     } else if (currentIndex === 6 || currentIndex === 7) {
@@ -952,6 +978,7 @@
       });
     } else if (!isSceneChange) {
       updateGpsScene(currentIndex);
+      setFiftyQuestions(false);
     }
 
     // Update HUD, footer theme, progress bar, URL hash, and overview cards
@@ -1008,6 +1035,11 @@
       setGpsPoint2(true);
       return;
     }
+    // Slide 23 build step: first click reveals the 4 questions before advancing
+    if (currentIndex === 22 && !fiftyQuestionsRevealed) {
+      setFiftyQuestions(true);
+      return;
+    }
     const sequence = slides[currentIndex].dataset.backup === 'true' ? backupSlideIndices : mainSlideIndices;
     const nextIndex = sequence[sequence.indexOf(currentIndex) + 1];
     if (nextIndex !== undefined) {
@@ -1021,10 +1053,15 @@
       setGpsPoint2(false);
       return;
     }
+    // Slide 23 build step: going back hides questions first before returning to Slide 22
+    if (currentIndex === 22 && fiftyQuestionsRevealed) {
+      setFiftyQuestions(false);
+      return;
+    }
     if (currentIndex > 0) {
       const target = currentIndex - 1;
-      // Stepping backward from Slide 9 into Slide 8 shows both points already revealed
-      goToSlide(target, { revealBuild: target === 7 });
+      // Stepping backward into a build slide shows its revealed state
+      goToSlide(target, { revealBuild: target === 7 || target === 22 });
     }
   }
 
