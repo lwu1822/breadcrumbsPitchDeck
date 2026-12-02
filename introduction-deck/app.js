@@ -18,11 +18,16 @@
     { title: 'Prince Moses Mumba', note: '2x Zambian Olympian' },
     { title: 'Heather Abrams-Shintaku', note: 'Olympic Technology PM' },
     { title: 'Our Solution', note: 'Expanding orange square reveal' },
+    { title: 'Competitive Analysis & Differentiation', note: 'Documented strengths; proposed Village workflow', section: 'Evidence' },
+    { title: 'Underlying Data, Technology & Privacy', note: 'Proposed architecture, verification and access boundaries', section: 'Evidence' },
+    { title: 'Measuring Social Impact', note: 'Proposed pilot metrics, not measured outcomes', section: 'Evidence' },
+    { title: 'Real-World Implementation & Operational Feasibility', note: 'Permissions, content ownership and maintenance', section: 'Q&A', backup: true },
+    { title: 'Key Risks & Mitigation Strategies', note: 'Safeguards, accountable owners and residual risks', section: 'Q&A', backup: true },
   ];
 
   // Purpose-grouped scene mapping (physical transitions happen ONLY across different scenes)
-  // 0: Cover | 1: People | 2: Scale (~17k) | 3: Village Video | 4: GPS Fail | 5: Quotes | 6: Our Solution
-  const SLIDE_TO_SCENE = [0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 5, 6];
+  // 0: Cover | 1: People | 2: Scale | 3: Village | 4: GPS | 5: Quotes | 6: Solution | 7: Evidence | 8: Q&A
+  const SLIDE_TO_SCENE = [0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 5, 6, 7, 7, 7, 8, 8];
 
   const SCENE_ANIM_CLASSES = [
     'is-entering',
@@ -58,6 +63,9 @@
   const slideWashCanvas = document.getElementById('slideWashCanvas');
   const slideWashCtx = slideWashCanvas.getContext('2d');
   const totalSlides = slides.length;
+  const mainSlideIndices = slides.flatMap((slide, index) => slide.dataset.backup === 'true' ? [] : [index]);
+  const backupSlideIndices = slides.flatMap((slide, index) => slide.dataset.backup === 'true' ? [index] : []);
+  const lastMainIndex = mainSlideIndices[mainSlideIndices.length - 1];
 
   // Persistent layers inside scenes
   const droneVideo = document.getElementById('droneVideo');
@@ -546,6 +554,9 @@
       // Leaving Our Solution: Orange slide collapses back into small orange square in center
       return { kind: 'square-collapse', duration: 820, wash: null };
     }
+    if (prevScene >= 7 || nextScene >= 7) {
+      return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
+    }
 
     // Non-adjacent jumps across different purpose groups (e.g. Overview / number keys)
     return {
@@ -690,11 +701,15 @@
       slideFooter.classList.toggle('is-dark', isOrangeSlide);
     }
 
-    hudSection.textContent = isOrangeSlide ? 'Our Solution' : 'Introduction';
-    hudCounter.textContent = `${currentIndex + 1} / ${totalSlides}`;
+    const isBackup = slides[currentIndex].dataset.backup === 'true';
+    const sequence = isBackup ? backupSlideIndices : mainSlideIndices;
+    const sequencePosition = sequence.indexOf(currentIndex);
+    hudSection.textContent = SLIDE_META[currentIndex].section || (isOrangeSlide ? 'Our Solution' : 'Introduction');
+    hudCounter.textContent = `${sequencePosition + 1} / ${sequence.length}${isBackup ? ' backups' : ''}`;
     prevBtn.disabled = currentIndex === 0;
-    nextBtn.disabled = currentIndex === totalSlides - 1;
-    progressBar.style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+    nextBtn.disabled = isBackup ? currentIndex === backupSlideIndices[backupSlideIndices.length - 1] : currentIndex === lastMainIndex;
+    nextBtn.title = !isBackup && currentIndex === lastMainIndex ? 'End of main deck; press G for Q&A backups' : 'Next slide';
+    progressBar.style.width = `${isBackup ? 100 : ((sequencePosition + 1) / mainSlideIndices.length) * 100}%`;
 
     const targetHash = `#slide-${currentIndex + 1}`;
     if (window.location.hash !== targetHash) {
@@ -710,9 +725,9 @@
       setGpsPoint2(true);
       return;
     }
-    if (currentIndex < totalSlides - 1) {
-      goToSlide(currentIndex + 1);
-    }
+    const sequence = slides[currentIndex].dataset.backup === 'true' ? backupSlideIndices : mainSlideIndices;
+    const nextIndex = sequence[sequence.indexOf(currentIndex) + 1];
+    if (nextIndex !== undefined) goToSlide(nextIndex);
   }
 
   function prevSlide() {
@@ -740,9 +755,10 @@
     SLIDE_META.forEach((meta, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'overview-card';
+      btn.className = `overview-card${meta.backup ? ' is-backup' : ''}`;
       btn.dataset.slideIdx = String(idx);
       btn.innerHTML = `
+        <span class="overview-card-section">${meta.backup ? 'Q&A BACKUP' : meta.section ? 'MAIN / EVIDENCE' : 'MAIN / INTRODUCTION'}</span>
         <span class="overview-card-num">${String(idx + 1).padStart(2, '0')}</span>
         <span class="overview-card-title">${meta.title}</span>
         <span class="overview-card-note">${meta.note}</span>
@@ -768,6 +784,9 @@
     overviewModal.setAttribute('aria-hidden', String(!open));
     if (open) {
       updateOverviewHighlight();
+      overviewClose.focus();
+    } else {
+      gridBtn.focus();
     }
   }
 
@@ -802,6 +821,8 @@
       }
       return;
     }
+    if (e.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+    if (['Enter', ' '].includes(e.key) && e.target.closest?.('a, button')) return;
 
     switch (e.key) {
       case 'ArrowRight':
@@ -823,7 +844,7 @@
         break;
       case 'End':
         e.preventDefault();
-        goToSlide(totalSlides - 1);
+        goToSlide(lastMainIndex);
         break;
       case 'r':
       case 'R':

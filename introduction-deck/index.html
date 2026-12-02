@@ -11,6 +11,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="research-slides.css?v=1" />
 </head>
 <body>
   <main class="deck-viewport" id="deckViewport" aria-label="Breadcrumbs Introduction Slide Deck">
@@ -448,6 +449,112 @@
         </section>
         </div>
 
+        <!-- Evidence section: additive slides; the original 13 slides remain unchanged. -->
+        <div class="scene scene-research" data-scene="7">
+          <section class="slide research-slide" data-slide="13" data-title="Competitive Analysis &amp; Differentiation" aria-labelledby="research-competition-title">
+            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span> WHY BREADCRUMBS <span class="research-status">MAIN / EVIDENCE</span></div>
+            <h2 id="research-competition-title">Indoor navigation <span>already exists.</span></h2>
+            <p class="research-deck">Our opportunity is the Village workflow.</p>
+            <div class="research-comparison" aria-label="Documented competitor strengths and Breadcrumbs' proposed focus">
+              <article class="research-competitor">
+                <span class="research-card-index">01 / DOCUMENTED</span>
+                <h3>Google Maps</h3>
+                <p>Indoor maps at<br>supported venues</p>
+                <a class="research-card-source" href="https://support.google.com/maps/answer/2803784?hl=en" target="_blank" rel="noopener noreferrer">Google documentation <span aria-hidden="true">&#8599;</span></a>
+              </article>
+              <article class="research-competitor">
+                <span class="research-card-index">02 / DOCUMENTED</span>
+                <h3>Eyedog</h3>
+                <p>Photo-landmark<br>directions</p>
+                <a class="research-card-source" href="https://eyedog.us/" target="_blank" rel="noopener noreferrer">Eyedog product overview <span aria-hidden="true">&#8599;</span></a>
+              </article>
+              <article class="research-competitor">
+                <span class="research-card-index">03 / DOCUMENTED</span>
+                <h3>Mappedin</h3>
+                <p>Step-free +<br>access-aware routes</p>
+                <a class="research-card-source" href="https://www.mappedin.com/wayfinding/" target="_blank" rel="noopener noreferrer">Mappedin wayfinding <span aria-hidden="true">&#8599;</span></a>
+              </article>
+              <article class="research-competitor research-competitor-focus">
+                <span class="research-card-index">04 / PROPOSED FOCUS</span>
+                <h3>Breadcrumbs</h3>
+                <p>Organizer-verified<br>updates for temporary<br>Village amenities</p>
+              </article>
+            </div>
+            <p class="research-takeaway"><span aria-hidden="true">&#8594;</span> A focused operating model. <strong>Not a feature-uniqueness claim.</strong></p>
+            <div class="research-footnote"><span>Public product documentation, not comparative product testing.</span><span>Research / 01</span></div>
+          </section>
+
+          <section class="slide research-slide" data-slide="14" data-title="Underlying Data, Technology &amp; Privacy" aria-labelledby="research-data-title">
+            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span> UNDERLYING DATA &amp; TECHNOLOGY <span class="research-status">PROPOSED ARCHITECTURE</span></div>
+            <h2 id="research-data-title">Trusted data. <span>Clear boundaries.</span></h2>
+            <p class="research-deck">From organizer knowledge to athlete guidance.</p>
+            <div class="research-flow" role="group" aria-label="Organizer changes and community reports go to review, then published venue data, access checks, athlete navigation, and limited on-device storage.">
+              <svg class="research-flow-lines" viewBox="0 0 794 230" fill="none" aria-hidden="true">
+                <defs><marker id="research-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" stroke="#ffc355" stroke-width="1.5" fill="none"/></marker></defs>
+                <g stroke="#ffc355" stroke-width="1.5" marker-end="url(#research-flow-arrow)">
+                  <path d="M198 30H232V75H270"/><path d="M198 109H232V75"/>
+                  <path d="M486 75H566"/><path d="M680 111V157"/>
+                  <path d="M566 193H486"/><path d="M270 193H198"/>
+                </g>
+              </svg>
+              <div class="research-flow-node research-flow-organizer"><h3>Organizer</h3><p>Dashboard updates</p></div>
+              <div class="research-flow-node research-flow-community"><h3>Community reports</h3><p>Suggestions, not live edits</p></div>
+              <div class="research-flow-node research-flow-review"><span class="research-node-label">CONTENT BOUNDARY</span><h3>Review + verify</h3><p>Venue reviewers approve</p></div>
+              <div class="research-flow-node research-flow-published"><h3>Published venue data</h3><p>Maps, photos, route steps<br>Version + review date</p></div>
+              <div class="research-flow-node research-flow-access"><span class="research-node-label">PERMISSION BOUNDARY</span><h3>Access check</h3><p>Role, zone + expiry</p></div>
+              <div class="research-flow-node research-flow-athlete"><h3>Athlete navigation</h3><p>Only permitted information</p></div>
+              <div class="research-flow-node research-flow-local"><h3>On device</h3><p>Settings + optional<br>public cache only</p></div>
+            </div>
+            <div class="research-principles"><span>Reports never publish directly.</span><span>No credentials in browser storage.</span></div>
+            <div class="research-footnote"><span>Production model proposed; product demo presented separately.</span><span>Sources: <a href="https://info.mappedin.com/indoor-map-editor" target="_blank" rel="noopener noreferrer">S6</a> / <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">S11</a> / <a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">S12</a></span></div>
+          </section>
+
+          <section class="slide research-slide" data-slide="15" data-title="Measuring Social Impact" aria-labelledby="research-impact-title">
+            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span> MEASURING SOCIAL IMPACT <span class="research-status">PROPOSED PILOT METRICS</span></div>
+            <h2 id="research-impact-title">Measure <span>independence.</span></h2>
+            <p class="research-deck">Not just downloads. No outcome results claimed.</p>
+            <div class="research-impact-grid">
+              <article class="research-impact-card"><span class="research-card-index">01 / EFFICIENCY</span><h3>Find it faster</h3><p>Time to destination</p></article>
+              <article class="research-impact-card"><span class="research-card-index">02 / INDEPENDENCE</span><h3>Go independently</h3><p>Completion without<br>wayfinding help</p></article>
+              <article class="research-impact-card"><span class="research-card-index">03 / INCLUSION</span><h3>Step-free access</h3><p>Verified route completion</p></article>
+              <article class="research-impact-card research-impact-wide"><span class="research-card-index">04 / CONFIDENCE</span><h3>Feel confident</h3><p>Confidence before <span aria-hidden="true">&#8594;</span><span class="research-sr-only">compared with</span> after</p></article>
+              <article class="research-impact-card research-impact-wide"><span class="research-card-index">05 / RELIABILITY</span><h3>Trust the information</h3><p>Accuracy + update time</p></article>
+            </div>
+            <div class="research-footnote"><span>Travel time and physical access require a later, permissioned field pilot.</span><span>Sources: <a href="https://www.nist.gov/programs-projects/usability-testing" target="_blank" rel="noopener noreferrer">S9</a> / <a href="https://www.access-board.gov/ada/chapter/ch04/" target="_blank" rel="noopener noreferrer">S10</a></span></div>
+          </section>
+        </div>
+
+        <!-- Backups are reachable from the overview/hash, outside normal pitch progression. -->
+        <div class="scene scene-research-backup" data-scene="8">
+          <section class="slide research-slide" data-slide="16" data-backup="true" data-title="Real-World Implementation &amp; Operational Feasibility" aria-labelledby="research-operations-title">
+            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span> IMPLEMENTATION &amp; OPERATIONS <span class="research-status research-status-backup">Q&amp;A BACKUP / 01</span></div>
+            <h2 id="research-operations-title">Who keeps the map <span>trustworthy?</span></h2>
+            <p class="research-deck">After adoption: a named owner at every step.</p>
+            <ol class="research-operations">
+              <li><span class="research-card-index">01</span><h3>Authorize</h3><p>Onboard venue<br>Map/photo rights</p><span class="research-owner">Facilities</span></li>
+              <li><span class="research-card-index">02</span><h3>Capture</h3><p>Maps, photos<br>+ route steps</p><span class="research-owner">Content steward</span></li>
+              <li><span class="research-card-index">03</span><h3>Validate</h3><p>Accessibility<br>+ security review</p><span class="research-owner">Specialist reviewers</span></li>
+              <li><span class="research-card-index">04</span><h3>Publish</h3><p>Sign off<br>Version content</p><span class="research-owner">Venue approver</span></li>
+              <li><span class="research-card-index">05</span><h3>Maintain</h3><p>Review, update<br>+ retire content</p><span class="research-owner">Operations owner</span></li>
+            </ol>
+            <div class="research-launch-gate"><span>PILOT GATE</span><p>Approved data. Checked routes. Named owner. Staff fallback.</p></div>
+            <div class="research-footnote"><span>Proposed operating plan, not a confirmed deployment or staffing estimate.</span><span>Sources: <a href="https://info.mappedin.com/indoor-map-editor" target="_blank" rel="noopener noreferrer">S6</a> / <a href="https://www.access-board.gov/ada/chapter/ch04/" target="_blank" rel="noopener noreferrer">S10</a> / <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">S11</a></span></div>
+          </section>
+
+          <section class="slide research-slide" data-slide="17" data-backup="true" data-title="Key Risks &amp; Mitigation Strategies" aria-labelledby="research-risks-title">
+            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span> RISKS &amp; MITIGATION <span class="research-status research-status-backup">Q&amp;A BACKUP / 02</span></div>
+            <h2 id="research-risks-title">Plan for failure <span>before launch.</span></h2>
+            <p class="research-deck">Proposed safeguards. Residual risks remain.</p>
+            <div class="research-risk-grid">
+              <article><span class="research-card-index">01 / CONTENT TRUST</span><h3>Wrong or stale directions</h3><p>Review community reports;<br>expire or withdraw stale routes.</p><span class="research-owner">Owner: venue content team</span></article>
+              <article><span class="research-card-index">02 / ACCESS + PRIVACY</span><h3>Unauthorized disclosure</h3><p>Check permissions server-side;<br>minimize sensitive athlete data.</p><span class="research-owner">Owner: security + privacy</span></article>
+              <article><span class="research-card-index">03 / CONTINUITY + INCLUSION</span><h3>Offline or inaccessible</h3><p>Validate routes; show cache limits<br>and a staff-assistance fallback.</p><span class="research-owner">Owner: facilities + operations</span></article>
+              <article><span class="research-card-index">04 / ADOPTION + UPKEEP</span><h3>Unused or unmaintained</h3><p>Embed access in venue workflows;<br>resource a named content steward.</p><span class="research-owner">Owner: venue + product lead</span></article>
+            </div>
+            <div class="research-footnote"><span>Public cache only; no promise of offline authorization or real-time safety.</span><span>Sources: <a href="https://www.access-board.gov/ada/chapter/ch04/" target="_blank" rel="noopener noreferrer">S10</a> / <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">S11</a> / <a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">S12</a></span></div>
+          </section>
+        </div>
+
         <!-- =========================================================
              BREADCRUMBS PIXELATED WASH SWEEP CANVAS
         ========================================================== -->
@@ -531,7 +638,7 @@
       <div class="overview-panel">
         <div class="overview-header">
           <div>
-            <span class="overview-kicker">BREADCRUMBS · INTRODUCTION</span>
+            <span class="overview-kicker">BREADCRUMBS · PITCH + Q&amp;A</span>
             <h3 class="overview-title">Slide Overview</h3>
           </div>
           <button class="overview-close" id="overviewClose" type="button" aria-label="Close overview">&times;</button>
@@ -541,6 +648,6 @@
     </div>
   </main>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
