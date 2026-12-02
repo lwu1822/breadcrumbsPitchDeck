@@ -96,6 +96,7 @@
   const cityMorphCard = document.getElementById('cityMorphCard');
   const magicNeedLayer = document.getElementById('magicNeedLayer');
   const solutionBrandLayer = document.getElementById('solutionBrandLayer');
+  const featuresPhoneStage = document.getElementById('featuresPhoneStage');
   const pinningSharedLayer = document.getElementById('pinningSharedLayer');
   const gmapsSharedLayer = document.getElementById('gmapsSharedLayer');
 
@@ -456,6 +457,27 @@
     } else if (index === 14) {
       solutionBrandLayer.classList.remove('mode-hero', 'mode-compact');
       solutionBrandLayer.classList.add('mode-hidden');
+    }
+  }
+
+  function updateFeaturesPhoneStage(index, { instant = false } = {}) {
+    if (index !== 15 && index !== 16) return;
+
+    if (instant) {
+      featuresPhoneStage.classList.add('is-instant');
+    }
+
+    if (index === 15) {
+      featuresPhoneStage.classList.remove('mode-02');
+      featuresPhoneStage.classList.add('mode-01');
+    } else {
+      featuresPhoneStage.classList.remove('mode-01');
+      featuresPhoneStage.classList.add('mode-02');
+    }
+
+    if (instant) {
+      void featuresPhoneStage.offsetWidth;
+      featuresPhoneStage.classList.remove('is-instant');
     }
   }
 
@@ -820,7 +842,8 @@
     const prevIndex = currentIndex;
     const prevSceneIdx = SLIDE_TO_SCENE[prevIndex];
     const nextSceneIdx = SLIDE_TO_SCENE[clamped];
-    const isSceneChange = hasInitialized && !forceReplay && prevSceneIdx !== nextSceneIdx;
+    const wasInitialized = hasInitialized;
+    const isSceneChange = wasInitialized && !forceReplay && prevSceneIdx !== nextSceneIdx;
 
     // Stop previous slide-specific JS animations
     stopCoverAnimation();
@@ -865,6 +888,7 @@
       updateDroneScene(currentIndex, { keepPlayingDuringExit: prevSceneIdx === 3 });
       updateMagicNeedHeader(currentIndex);
       updateSolutionBrandLayer(currentIndex);
+      updateFeaturesPhoneStage(currentIndex, { instant: true });
       updatePinningLayer(currentIndex);
       updateGmapsLayer(currentIndex);
 
@@ -902,6 +926,14 @@
       updateDroneScene(currentIndex);
       updateMagicNeedHeader(currentIndex);
       updateSolutionBrandLayer(currentIndex);
+      if (forceReplay && currentIndex === 16) {
+        updateFeaturesPhoneStage(15, { instant: true });
+        requestAnimationFrame(() => {
+          if (currentIndex === 16) updateFeaturesPhoneStage(16);
+        });
+      } else {
+        updateFeaturesPhoneStage(currentIndex, { instant: !wasInitialized });
+      }
       updatePinningLayer(currentIndex);
       updateGmapsLayer(currentIndex);
     }

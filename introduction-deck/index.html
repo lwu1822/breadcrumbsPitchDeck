@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
   <link rel="stylesheet" href="research-slides.css?v=1" />
 </head>
 <body>
@@ -484,9 +484,22 @@
 
         <!-- =========================================================
              SCENE 7: KEY FEATURES 01 & 02 (Slides 16 & 17)
-             Same purpose: smooth internal crossfade between the 2 features
+             Both phones share the exact same spot (631, 43):
+             Phone 1 glides up off-screen while Phone 2 rises from the bottom!
         ========================================================== -->
         <div class="scene scene-features" data-scene="7">
+          <div class="features-phone-stage mode-01" id="featuresPhoneStage" aria-hidden="true">
+            <div class="phone-mockup feature-phone-01" data-video-slot="slide-16-interactive-map">
+              <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Interactive Map app preview" />
+              <div class="phone-screen-slot" aria-hidden="true"></div>
+            </div>
+
+            <div class="phone-mockup feature-phone-02" data-video-slot="slide-17-landmark-nav">
+              <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Landmark based Navigation app preview" />
+              <div class="phone-screen-slot" aria-hidden="true"></div>
+            </div>
+          </div>
+
         <!-- =========================================================
              SLIDE 16: 01 INTERACTIVE MAP (Figma 42:56)
         ========================================================== -->
@@ -494,11 +507,6 @@
           <h2 class="feature-heading feature-heading-01 anim-rise">
             <span class="accent-gold">01</span> Interactive Map
           </h2>
-
-          <div class="phone-mockup feature-phone-01 anim-phone-in" data-video-slot="slide-16-interactive-map">
-            <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Interactive Map app preview" />
-            <div class="phone-screen-slot" aria-hidden="true"></div>
-          </div>
         </section>
 
         <!-- =========================================================
@@ -508,11 +516,6 @@
           <h2 class="feature-heading feature-heading-02 anim-rise">
             <span class="accent-gold">02</span> Landmark based Navigation
           </h2>
-
-          <div class="phone-mockup feature-phone-02 anim-phone-in" data-video-slot="slide-17-landmark-nav">
-            <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Landmark based Navigation app preview" />
-            <div class="phone-screen-slot" aria-hidden="true"></div>
-          </div>
         </section>
         </div>
 
@@ -1082,6 +1085,6 @@
     </div>
   </main>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

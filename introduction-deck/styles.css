@@ -1925,10 +1925,53 @@ body {
 
 /* ==========================================================================
    SCENE 7: KEY FEATURES 01 & 02 (Slides 16 & 17)
+   Shared phone slot at (631, 43): Phone 1 exits upward, Phone 2 rises from bottom
    ========================================================================== */
+
+.features-phone-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 22;
+}
+
+.features-phone-stage .phone-mockup {
+  left: 631px;
+  top: 43px;
+  will-change: transform;
+  transition: transform 0.86s var(--ease-out-expo);
+}
+
+.features-phone-stage.is-instant .phone-mockup {
+  transition: none !important;
+}
+
+/* Mode 01 (Slide 16): Phone 1 in slot, Phone 2 staged below bottom edge */
+.features-phone-stage.mode-01 .feature-phone-01 {
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.06s;
+}
+
+.features-phone-stage.mode-01 .feature-phone-02 {
+  transform: translate3d(0, 500px, 0);
+  transition-delay: 0s;
+}
+
+/* Mode 02 (Slide 17): Phone 1 glides up off-screen, Phone 2 rises from bottom into slot */
+.features-phone-stage.mode-02 .feature-phone-01 {
+  transform: translate3d(0, -500px, 0);
+  transition-delay: 0s;
+}
+
+.features-phone-stage.mode-02 .feature-phone-02 {
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.06s;
+}
 
 .feature-heading {
   position: absolute;
+  left: 62px;
   top: 235px;
   font-family: var(--font-display);
   font-weight: 400;
@@ -1936,24 +1979,6 @@ body {
   line-height: 1.1;
   color: var(--white);
   white-space: nowrap;
-}
-
-.feature-heading-01 {
-  left: 78px;
-}
-
-.feature-heading-02 {
-  left: 62px;
-}
-
-.feature-phone-01 {
-  left: 551px;
-  top: 43px;
-}
-
-.feature-phone-02 {
-  left: 631px;
-  top: 43px;
 }
 
 /* ==========================================================================
