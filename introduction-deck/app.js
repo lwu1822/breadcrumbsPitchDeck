@@ -786,16 +786,16 @@
       return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
     }
     if (lo === 10 && hi === 11) {
-      // Google Maps Scale <-> 50% Gap: Full Pixelated Breadcrumbs Wash Sweep
+      // Google Maps Scale <-> 50% Gap: Vertical Push
+      return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
+    }
+    if (lo === 11 && hi === 12) {
+      // 50% Gap <-> Our Solution (The Breadcrumbs): Full Pixelated Breadcrumbs Wash Sweep
       return {
         kind: forward ? 'wash-left' : 'wash-right',
         duration: 880,
         wash: { direction: dir, mode: 'wash', duration: 860 },
       };
-    }
-    if (lo === 11 && hi === 12) {
-      // 50% Gap <-> The Breadcrumbs Solution Story: Vertical Push
-      return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
     }
     if (lo === 12 && hi === 13) {
       // The Breadcrumbs Story <-> Why Breadcrumbs?: Horizontal Push

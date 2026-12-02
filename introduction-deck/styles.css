@@ -2428,27 +2428,20 @@ body {
   text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 
+/* Colorful village markers are already present immediately on Our Solution */
 .crumbs-ov-pin {
-  opacity: 0;
-  transform: scale(0.84);
-  transition:
-    opacity 0.58s var(--ease-out-expo),
-    transform 0.58s var(--ease-out-expo);
-  transition-delay: calc(0.14s + var(--stagger, 0) * 0.06s);
-}
-
-.slide-crumbs-overview.is-active .crumbs-ov-pin {
   opacity: 1;
-  transform: scale(1);
+  transform: none;
 }
 
+/* Orange breadcrumbs appear one at a time cleanly across the village */
 .crumbs-ov-crumb {
   opacity: 0;
   transform: scale(0.55) translateY(-8px);
   transition:
-    opacity 0.55s var(--ease-out-expo),
-    transform 0.55s var(--ease-out-expo);
-  transition-delay: calc(0.38s + var(--c-idx, 0) * 0.09s);
+    opacity 0.48s var(--ease-out-expo),
+    transform 0.48s var(--ease-out-expo);
+  transition-delay: calc(0.55s + var(--c-idx, 0) * 0.24s);
 }
 
 .slide-crumbs-overview.is-active .crumbs-ov-crumb {
