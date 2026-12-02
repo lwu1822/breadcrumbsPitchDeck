@@ -17,11 +17,12 @@
     { title: 'Tasha Danvers', note: 'British Olympic bronze medallist' },
     { title: 'Prince Moses Mumba', note: '2x Zambian Olympian' },
     { title: 'Heather Abrams-Shintaku', note: 'Olympic Technology PM' },
+    { title: 'Our Solution', note: 'Expanding orange square reveal' },
   ];
 
   // Purpose-grouped scene mapping (physical transitions happen ONLY across different scenes)
-  // 0: Cover | 1: People | 2: Scale (~17k) | 3: Village Video | 4: GPS Fail (2 slides) | 5: Athlete Quotes
-  const SLIDE_TO_SCENE = [0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 5];
+  // 0: Cover | 1: People | 2: Scale (~17k) | 3: Village Video | 4: GPS Fail | 5: Quotes | 6: Our Solution
+  const SLIDE_TO_SCENE = [0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 5, 6];
 
   const SCENE_ANIM_CLASSES = [
     'is-entering',
@@ -42,6 +43,10 @@
     'anim-leave-wash-left',
     'anim-enter-wash-right',
     'anim-leave-wash-right',
+    'anim-enter-square-expand',
+    'anim-leave-square-expand',
+    'anim-enter-square-collapse',
+    'anim-leave-square-collapse',
   ];
 
   // DOM References
@@ -76,7 +81,9 @@
   const gpsPoint2 = document.getElementById('gpsPoint2');
 
   // HUD & Overview
+  const slideFooter = document.getElementById('slideFooter');
   const presenterHud = document.getElementById('presenterHud');
+  const hudSection = document.getElementById('hudSection');
   const hudCounter = document.getElementById('hudCounter');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
@@ -91,6 +98,7 @@
   let currentIndex = 0;
   let hasInitialized = false;
   let sceneTransitionTimerId = null;
+  let footerThemeTimerId = null;
   let washRafId = null;
   let coverRafId = null;
   let counterRafId = null;
@@ -530,6 +538,14 @@
         wash: { direction: dir, mode: 'wash', duration: 860 },
       };
     }
+    if (nextScene === 6) {
+      // Entering Our Solution: Small orange square in center expands into full orange slide!
+      return { kind: 'square-expand', duration: 920, wash: null };
+    }
+    if (prevScene === 6) {
+      // Leaving Our Solution: Orange slide collapses back into small orange square in center
+      return { kind: 'square-collapse', duration: 820, wash: null };
+    }
 
     // Non-adjacent jumps across different purpose groups (e.g. Overview / number keys)
     return {
@@ -657,7 +673,24 @@
       updateGpsScene(currentIndex);
     }
 
-    // Update HUD, progress bar, URL hash, and overview cards
+    // Update HUD, footer theme, progress bar, URL hash, and overview cards
+    clearTimeout(footerThemeTimerId);
+    const isOrangeSlide = currentIndex === 12;
+    if (isSceneChange && isOrangeSlide) {
+      // Flip footer to dark right as the expanding orange square reaches the bottom edge
+      footerThemeTimerId = setTimeout(() => {
+        slideFooter.classList.toggle('is-dark', currentIndex === 12);
+      }, 360);
+    } else if (isSceneChange && prevSceneIdx === 6) {
+      // Flip footer back to gray early as the orange square pulls inward from the bottom edge
+      footerThemeTimerId = setTimeout(() => {
+        slideFooter.classList.toggle('is-dark', currentIndex === 12);
+      }, 120);
+    } else {
+      slideFooter.classList.toggle('is-dark', isOrangeSlide);
+    }
+
+    hudSection.textContent = isOrangeSlide ? 'Our Solution' : 'Introduction';
     hudCounter.textContent = `${currentIndex + 1} / ${totalSlides}`;
     prevBtn.disabled = currentIndex === 0;
     nextBtn.disabled = currentIndex === totalSlides - 1;

@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <main class="deck-viewport" id="deckViewport" aria-label="Breadcrumbs Introduction Slide Deck">
@@ -420,6 +420,35 @@
         </div>
 
         <!-- =========================================================
+             SCENE 6: OUR SOLUTION (Slide 13, Figma 26:230)
+             Expands from a small orange square in the center of the screen!
+        ========================================================== -->
+        <div class="scene scene-solution" data-scene="6">
+        <section class="slide slide-solution" data-slide="12" data-title="Our Solution">
+          <div class="solution-brand">
+            <div class="solution-brand-bread">
+              <div class="rot-12">
+                <img src="assets/logo-bread-dark.svg" alt="" />
+              </div>
+            </div>
+            <div class="solution-brand-crumb solution-brand-crumb-1">
+              <div class="rot-12">
+                <img src="assets/crumb-dark.svg" alt="" />
+              </div>
+            </div>
+            <div class="solution-brand-crumb solution-brand-crumb-2">
+              <div class="rot-12">
+                <img src="assets/crumb-dark.svg" alt="" />
+              </div>
+            </div>
+            <span class="solution-brand-text">BREADCRUMBS</span>
+          </div>
+
+          <p class="solution-subtitle">Visual Navigation and Discovery</p>
+        </section>
+        </div>
+
+        <!-- =========================================================
              BREADCRUMBS PIXELATED WASH SWEEP CANVAS
         ========================================================== -->
         <canvas
@@ -431,23 +460,29 @@
         ></canvas>
 
         <!-- =========================================================
-             PERSISTENT FOOTER BAR (Present across all 11 slides)
+             PERSISTENT FOOTER BAR (Adapts dark/light per slide background)
         ========================================================== -->
-        <footer class="slide-footer" aria-hidden="true">
+        <footer class="slide-footer" id="slideFooter" aria-hidden="true">
           <div class="footer-brand">
             <div class="footer-bread">
               <div class="rot-12">
-                <img src="assets/logo-bread-gray.svg" alt="" />
+                <svg viewBox="0 0 20.5172 18.392" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9.37564 0.124301C9.93509 0.0124059 9.64922 0.0659844 9.95871 0C10.7416 3.32709 11.2727 7.23206 12.4195 7.1294C13.861 7.00037 17.0054 6.30683 18.5159 5.97116C18.7116 6.80993 18.8343 7.72607 19.071 8.57509C19.5638 10.3443 20.074 13.2807 20.5172 15.3599C18.8757 15.7098 16.2081 16.4787 14.8675 16.7644C13.4602 17.0162 12.0988 17.5955 10.6853 17.811C8.97182 18.0725 6.36491 18.9327 4.87561 17.8861C3.12765 16.6585 3.33216 13.4573 3.08952 11.5613C2.99284 10.806 2.85135 10.0869 2.70508 9.34138C1.19039 8.84437 -0.0326558 7.4345 0.000665055 5.79836C0.0330609 4.20724 1.05158 2.53013 2.47354 1.8255C4.69738 1.12151 5.16248 1.02237 7.57 0.509189C7.89753 0.421068 9.07389 0.184653 9.37564 0.124301Z" fill="currentColor"/>
+                </svg>
               </div>
             </div>
             <div class="footer-crumb footer-crumb-1">
               <div class="rot-12">
-                <img src="assets/crumb-gray.svg" alt="" />
+                <svg viewBox="0 0 5.91511 5.92834" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.07355 1.004L0.124357 0.95466C0.458124 0.903378 0.786842 0.838782 1.11847 0.774783C1.70535 0.665272 2.2904 0.546885 2.87362 0.419668C3.41995 0.295281 3.95588 0.158897 4.50956 0.06602C4.7183 0.0310058 4.71983 -0.060738 4.94341 0.0615824C5.03217 0.327847 5.09338 0.644123 5.15903 0.920702C5.35583 1.74969 5.51453 2.59672 5.6792 3.43222C5.73138 3.69699 5.95833 4.66291 5.90783 4.87016C5.80928 5.01054 5.34528 5.0484 5.16286 5.09304C4.39968 5.27979 3.62134 5.40609 2.85755 5.59204C2.79481 5.6073 2.71768 5.60553 2.65417 5.61934C2.41023 5.70765 2.16492 5.73179 1.91226 5.78318C1.61369 5.84394 1.22192 6.02801 0.927023 5.85814C0.890754 5.77549 0.876674 5.67716 0.856168 5.58849C0.724558 5.02006 0.622637 4.44462 0.507708 3.87292C0.349534 3.06385 0.165673 2.25576 0.0429431 1.44022C0.0264154 1.33128 -0.0302083 1.21962 0.0209052 1.11114C0.027501 1.08219 0.0327476 1.05316 0.0368213 1.02377L0.07355 1.004Z" fill="currentColor"/>
+                </svg>
               </div>
             </div>
             <div class="footer-crumb footer-crumb-2">
               <div class="rot-12">
-                <img src="assets/crumb-gray.svg" alt="" />
+                <svg viewBox="0 0 5.91511 5.92834" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0.07355 1.004L0.124357 0.95466C0.458124 0.903378 0.786842 0.838782 1.11847 0.774783C1.70535 0.665272 2.2904 0.546885 2.87362 0.419668C3.41995 0.295281 3.95588 0.158897 4.50956 0.06602C4.7183 0.0310058 4.71983 -0.060738 4.94341 0.0615824C5.03217 0.327847 5.09338 0.644123 5.15903 0.920702C5.35583 1.74969 5.51453 2.59672 5.6792 3.43222C5.73138 3.69699 5.95833 4.66291 5.90783 4.87016C5.80928 5.01054 5.34528 5.0484 5.16286 5.09304C4.39968 5.27979 3.62134 5.40609 2.85755 5.59204C2.79481 5.6073 2.71768 5.60553 2.65417 5.61934C2.41023 5.70765 2.16492 5.73179 1.91226 5.78318C1.61369 5.84394 1.22192 6.02801 0.927023 5.85814C0.890754 5.77549 0.876674 5.67716 0.856168 5.58849C0.724558 5.02006 0.622637 4.44462 0.507708 3.87292C0.349534 3.06385 0.165673 2.25576 0.0429431 1.44022C0.0264154 1.33128 -0.0302083 1.21962 0.0209052 1.11114C0.027501 1.08219 0.0327476 1.05316 0.0368213 1.02377L0.07355 1.004Z" fill="currentColor"/>
+                </svg>
               </div>
             </div>
             <span class="footer-brand-name">BREADCRUMBS</span>
@@ -467,9 +502,9 @@
       </button>
 
       <div class="hud-meta">
-        <span class="hud-section">Introduction</span>
+        <span class="hud-section" id="hudSection">Introduction</span>
         <span class="hud-sep">·</span>
-        <span class="hud-counter" id="hudCounter">1 / 12</span>
+        <span class="hud-counter" id="hudCounter">1 / 13</span>
       </div>
 
       <button class="hud-btn" id="nextBtn" type="button" title="Next slide (→ / Space)" aria-label="Next slide">
@@ -506,6 +541,6 @@
     </div>
   </main>
 
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
