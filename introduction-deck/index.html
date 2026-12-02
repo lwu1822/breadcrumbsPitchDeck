@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
   <link rel="stylesheet" href="research-slides.css?v=1" />
 </head>
 <body>
@@ -576,15 +576,18 @@
         </div>
 
         <!-- =========================================================
-             SCENE 10: GOOGLE MAPS VS BREADCRUMBS SCALE (Slides 22 & 23)
-             Shared phone + Google Maps row smoothly shifts up as Breadcrumbs row appears
+             SCENE 10: GOOGLE MAPS VS BREADCRUMBS SCALE (Slides 21 & 22)
+             Top half ("Like Google Map pins" + Google Maps diagram) stays anchored;
+             Slide 22 reveals "but to a larger and organized scale" + Breadcrumbs below!
         ========================================================== -->
         <div class="scene scene-gmaps-compare" data-scene="10">
           <div class="gmaps-shared-layer mode-single" id="gmapsSharedLayer" aria-hidden="true">
-            <div class="phone-mockup gmaps-phone" data-video-slot="slide-22-23-navigation">
+            <div class="phone-mockup gmaps-phone" data-video-slot="slide-21-22-navigation">
               <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Village map navigation preview" />
               <div class="phone-screen-slot" aria-hidden="true"></div>
             </div>
+
+            <h2 class="gmaps-heading gmaps-heading-scale">Like Google Map pins</h2>
 
             <div class="gmaps-top-row">
               <img class="gmaps-square-icon" src="assets/gmaps-square.png" alt="Google Maps" />
@@ -603,17 +606,13 @@
             </div>
           </div>
 
-        <!-- SLIDE 22: LIKE GOOGLE MAP PINS... (Figma 49:327) -->
-        <section class="slide slide-gmaps-scale" data-slide="20" data-title="Google Map pins at scale">
-          <h2 class="gmaps-heading gmaps-heading-scale anim-rise">
-            Like Google Map pins but to a larger and organized scale
-          </h2>
-        </section>
+        <!-- SLIDE 21: LIKE GOOGLE MAP PINS (Figma 49:327) -->
+        <section class="slide slide-gmaps-scale" data-slide="20" data-title="Like Google Map pins" aria-label="Like Google Map pins"></section>
 
-        <!-- SLIDE 23: USERS NAVIGATE TO THESE LOCATIONS (Figma 49:451) -->
-        <section class="slide slide-gmaps-multi" data-slide="21" data-title="Users navigate to locations">
+        <!-- SLIDE 22: BUT TO A LARGER AND ORGANIZED SCALE (Figma 57:1248) -->
+        <section class="slide slide-gmaps-multi" data-slide="21" data-title="Larger and organized scale">
           <h2 class="gmaps-heading gmaps-heading-multi anim-rise">
-            Users navigate to these locations
+            but to a larger and organized scale
           </h2>
 
           <div class="gmaps-bc-row">
@@ -1082,6 +1081,6 @@
     </div>
   </main>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

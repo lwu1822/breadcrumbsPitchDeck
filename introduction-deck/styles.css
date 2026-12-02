@@ -2086,7 +2086,8 @@ body {
 }
 
 /* ==========================================================================
-   SCENE 10: GOOGLE MAPS VS BREADCRUMBS SCALE (Slides 22 & 23)
+   SCENE 10: GOOGLE MAPS VS BREADCRUMBS SCALE (Slides 21 & 22)
+   Figma 49:327 -> 57:1248: top half stays anchored, bottom half builds in!
    ========================================================================== */
 
 .gmaps-shared-layer {
@@ -2104,18 +2105,12 @@ body {
 .gmaps-top-row {
   position: absolute;
   inset: 0;
-  will-change: transform;
-  transition: transform 0.78s var(--ease-out-expo);
-}
-
-.gmaps-shared-layer.mode-compare .gmaps-top-row {
-  transform: translate3d(0, -14px, 0);
 }
 
 .gmaps-square-icon {
   position: absolute;
   left: 445px;
-  top: 178px;
+  top: 134px;
   width: 63px;
   height: 63px;
   object-fit: cover;
@@ -2163,18 +2158,18 @@ body {
 
 .gmaps-cone-top {
   left: 503px;
-  top: 169px;
+  top: 125px;
 }
 
 .gmaps-dot-top {
   left: 532px;
-  top: 201px;
+  top: 157px;
 }
 
 .gmaps-dashed-line {
   position: absolute;
   left: 570px;
-  top: 210.5px;
+  top: 166.5px;
   width: 161px;
   height: 3px;
   display: block;
@@ -2182,23 +2177,16 @@ body {
 
 .gmaps-red-pin {
   position: absolute;
-  left: 729px;
-  top: 189px;
+  left: 708px;
+  top: 143px;
   width: 82px;
   height: 46px;
   object-fit: contain;
   display: block;
-  transition: opacity 0.45s var(--ease-out-expo), transform 0.45s var(--ease-out-expo);
-}
-
-.gmaps-shared-layer.mode-compare .gmaps-red-pin {
-  opacity: 0;
-  transform: scale(0.86);
 }
 
 .gmaps-heading {
   position: absolute;
-  left: 349px;
   width: 511px;
   font-family: var(--font-display);
   font-weight: 400;
@@ -2210,14 +2198,16 @@ body {
 }
 
 .gmaps-heading-scale {
+  left: 349px;
   top: 79px;
 }
 
 .gmaps-heading-multi {
-  top: 91px;
+  left: 358px;
+  top: 259px;
 }
 
-/* Slide 23: Breadcrumbs comparison row */
+/* Slide 22: Breadcrumbs comparison row (Figma 57:1248) */
 .gmaps-bc-row {
   position: absolute;
   inset: 0;
@@ -2240,8 +2230,8 @@ body {
 
 .mini-bc-bread {
   position: absolute;
-  left: 354px;
-  top: 332.12px;
+  left: 360px;
+  top: 330.12px;
   width: 28.29px;
   height: 26.36px;
   display: flex;
@@ -2256,7 +2246,7 @@ body {
 
 .mini-bc-crumb {
   position: absolute;
-  top: 333.31px;
+  top: 331.31px;
   width: 8.31px;
   height: 8.32px;
   display: flex;
@@ -2270,17 +2260,17 @@ body {
 }
 
 .mini-bc-crumb-1 {
-  left: 371.8px;
+  left: 377.8px;
 }
 
 .mini-bc-crumb-2 {
-  left: 380.1px;
+  left: 386.1px;
 }
 
 .mini-bc-text {
   position: absolute;
-  left: 380.23px;
-  top: 340.87px;
+  left: 386.23px;
+  top: 338.87px;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 15.8px;
@@ -2290,19 +2280,19 @@ body {
 }
 
 .gmaps-cone-bc {
-  left: 503px;
-  top: 302px;
+  left: 509px;
+  top: 300px;
 }
 
 .gmaps-dot-bc {
-  left: 532px;
-  top: 334px;
+  left: 538px;
+  top: 332px;
 }
 
 .gmaps-curve-wrap {
   position: absolute;
-  left: 545px;
-  top: 349px;
+  left: 551px;
+  top: 347px;
   width: 232px;
   height: 69.056px;
   clip-path: inset(0 100% 0 0);
@@ -2341,9 +2331,9 @@ body {
   transform: scale(1);
 }
 
-.gmaps-pin-weight  { left: 677px; top: 333px; }
-.gmaps-pin-medical { left: 738px; top: 405px; }
-.gmaps-pin-food    { left: 768px; top: 327px; }
+.gmaps-pin-weight  { left: 683px; top: 331px; }
+.gmaps-pin-medical { left: 744px; top: 403px; }
+.gmaps-pin-food    { left: 774px; top: 325px; }
 
 /* ==========================================================================
    SCENE 11: THIS ONLY TAKES YOU 50% OF THE WAY (Slide 24, Figma 49:485)
