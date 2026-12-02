@@ -24,7 +24,6 @@
     { title: '02 Landmark Navigation', note: 'Feature 02 preview' },
     { title: 'How it works', note: 'Orange section opener' },
     { title: 'Organizers pin locations', note: '5 village category pins' },
-    { title: 'Village pins placed', note: 'Pins glide into village map' },
     { title: 'Navigate village locations', note: 'User navigation overview' },
     { title: 'Google Map pins at scale', note: 'Single pin vs village scale' },
     { title: 'Users navigate to locations', note: 'Breadcrumbs curved route reveal' },
@@ -47,7 +46,7 @@
   // 14: Evidence | 15: Q&A Backups
   const SLIDE_TO_SCENE = [
     0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 5,
-    6, 6, 6, 7, 7, 8, 9, 9, 9, 10, 10, 11, 12, 12, 12, 13,
+    6, 6, 6, 7, 7, 8, 9, 9, 10, 10, 11, 12, 12, 12, 13,
     14, 14, 14, 15, 15,
   ];
 
@@ -483,22 +482,19 @@
 
   function updatePinningLayer(index) {
     if (index === 18) {
-      pinningSharedLayer.classList.remove('mode-scatter', 'mode-navigate');
+      pinningSharedLayer.classList.remove('mode-navigate');
       pinningSharedLayer.classList.add('mode-row');
     } else if (index === 19) {
-      pinningSharedLayer.classList.remove('mode-row', 'mode-navigate');
-      pinningSharedLayer.classList.add('mode-scatter');
-    } else if (index === 20) {
-      pinningSharedLayer.classList.remove('mode-row', 'mode-scatter');
+      pinningSharedLayer.classList.remove('mode-row');
       pinningSharedLayer.classList.add('mode-navigate');
     }
   }
 
   function updateGmapsLayer(index) {
-    if (index === 21) {
+    if (index === 20) {
       gmapsSharedLayer.classList.remove('mode-compare');
       gmapsSharedLayer.classList.add('mode-single');
-    } else if (index === 22) {
+    } else if (index === 21) {
       gmapsSharedLayer.classList.remove('mode-single');
       gmapsSharedLayer.classList.add('mode-compare');
     }
@@ -564,7 +560,7 @@
     }
 
     function tick(now) {
-      if (currentIndex !== 26) return;
+      if (currentIndex !== 25) return;
 
       const elapsed = now - startTime;
       let tx = TX_START;
@@ -847,7 +843,7 @@
 
     // Stop previous slide-specific JS animations
     stopCoverAnimation();
-    stopFollowAnimation({ resetSteps: !isSceneChange && prevIndex === 26 && clamped !== 26 });
+    stopFollowAnimation({ resetSteps: !isSceneChange && prevIndex === 25 && clamped !== 25 });
     stopAthletesAnimation();
     stopGpsTimer();
     clearSceneTransitionClasses();
@@ -901,7 +897,7 @@
           gpsIconsRow.classList.remove('is-greyed', 'is-compact');
           setGpsPoint2(false);
         }
-        if (currentIndex !== 26) {
+        if (currentIndex !== 25) {
           stopFollowAnimation({ resetSteps: true });
         }
       }, duration);
@@ -944,7 +940,7 @@
       startCoverAnimation();
     } else if (currentIndex === 3) {
       startAthletesAnimation(entryDelay);
-    } else if (currentIndex === 26) {
+    } else if (currentIndex === 25) {
       startFollowAnimation(entryDelay);
     } else if (currentIndex === 6 || currentIndex === 7) {
       // Force fresh color->grey run when arriving onto Slide 7 from another scene or via replay

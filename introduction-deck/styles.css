@@ -2003,8 +2003,8 @@ body {
 }
 
 /* ==========================================================================
-   SCENE 9: VILLAGE PINNING & NAVIGATION (Slides 19, 20, 21)
-   Shared phone + Magic Move 5 category pins (Row -> Scattered)
+   SCENE 9: VILLAGE PINNING & NAVIGATION (Slides 19 & 20)
+   Shared phone + 5 category pins -> Users navigate
    ========================================================================== */
 
 .pinning-shared-layer {
@@ -2041,54 +2041,36 @@ body {
     transform 0.65s var(--ease-out-expo);
 }
 
-.pinning-shared-layer.mode-scatter .pinning-heading {
-  transform: translate3d(-18px, 0, 0);
-}
-
 .pinning-shared-layer.mode-navigate .pinning-heading {
   opacity: 0;
-  transform: translate3d(-18px, -10px, 0);
+  transform: translate3d(0, -10px, 0);
 }
 
 .pinning-pins-stage {
   position: absolute;
   inset: 0;
-  transition: opacity 0.48s var(--ease-out-expo);
+  transition: opacity 0.48s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
 }
 
 .pinning-shared-layer.mode-navigate .pinning-pins-stage {
   opacity: 0;
+  transform: translate3d(0, -8px, 0);
 }
 
 .pinning-pins-stage .village-pin {
   left: 0;
   top: 0;
   will-change: transform, opacity;
-  transition:
-    transform 0.88s var(--ease-out-expo),
-    opacity 0.55s var(--ease-out-expo);
 }
 
-/* Row mode (Slide 19, Figma 47:110) */
-.pinning-shared-layer.mode-row .pin-services { transform: translate3d(444px, 228px, 0); transition-delay: 0.00s; }
-.pinning-shared-layer.mode-row .pin-weight   { transform: translate3d(513px, 228px, 0); transition-delay: 0.04s; }
-.pinning-shared-layer.mode-row .pin-medical  { transform: translate3d(582px, 228px, 0); transition-delay: 0.08s; }
-.pinning-shared-layer.mode-row .pin-lounge   { transform: translate3d(651px, 228px, 0); transition-delay: 0.12s; }
-.pinning-shared-layer.mode-row .pin-food     { transform: translate3d(720px, 228px, 0); transition-delay: 0.16s; }
+/* Row positions (Slide 19, Figma 47:110) */
+.pinning-pins-stage .pin-services { transform: translate3d(444px, 228px, 0); }
+.pinning-pins-stage .pin-weight   { transform: translate3d(513px, 228px, 0); }
+.pinning-pins-stage .pin-medical  { transform: translate3d(582px, 228px, 0); }
+.pinning-pins-stage .pin-lounge   { transform: translate3d(651px, 228px, 0); }
+.pinning-pins-stage .pin-food     { transform: translate3d(720px, 228px, 0); }
 
-/* Scattered map mode (Slide 20, Figma 47:139) */
-.pinning-shared-layer.mode-scatter .pin-services,
-.pinning-shared-layer.mode-navigate .pin-services { transform: translate3d(449px, 333px, 0); transition-delay: 0.00s; }
-.pinning-shared-layer.mode-scatter .pin-weight,
-.pinning-shared-layer.mode-navigate .pin-weight   { transform: translate3d(449px, 222px, 0); transition-delay: 0.05s; }
-.pinning-shared-layer.mode-scatter .pin-medical,
-.pinning-shared-layer.mode-navigate .pin-medical  { transform: translate3d(556px, 277px, 0); transition-delay: 0.10s; }
-.pinning-shared-layer.mode-scatter .pin-lounge,
-.pinning-shared-layer.mode-navigate .pin-lounge   { transform: translate3d(703px, 385px, 0); transition-delay: 0.15s; }
-.pinning-shared-layer.mode-scatter .pin-food,
-.pinning-shared-layer.mode-navigate .pin-food     { transform: translate3d(660px, 249px, 0); transition-delay: 0.20s; }
-
-/* Slide 21: Users can navigate to village locations */
+/* Slide 20: Users can navigate to village locations */
 .pin-navigate-heading {
   position: absolute;
   left: 341px;
