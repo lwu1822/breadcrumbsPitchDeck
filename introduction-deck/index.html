@@ -7,10 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=9" />
   <link rel="stylesheet" href="research-slides.css?v=1" />
 </head>
 <body>
@@ -421,37 +421,469 @@
         </div>
 
         <!-- =========================================================
-             SCENE 6: OUR SOLUTION (Slide 13, Figma 26:230)
-             Expands from a small orange square in the center of the screen!
+             SCENE 6: OUR SOLUTION & WHAT'S SO SPECIAL (Slides 13, 14, 15)
+             Orange canvas (#ffc355) — expands from center orange square!
+             Shared Magic Move dark BREADCRUMBS logo transitions 13 -> 14.
         ========================================================== -->
         <div class="scene scene-solution" data-scene="6">
-        <section class="slide slide-solution" data-slide="12" data-title="Our Solution">
-          <div class="solution-brand">
-            <div class="solution-brand-bread">
-              <div class="rot-12">
-                <img src="assets/logo-bread-dark.svg" alt="" />
+          <div class="solution-brand-layer mode-hero" id="solutionBrandLayer" aria-hidden="true">
+            <div class="solution-brand-group">
+              <div class="solution-brand-bread">
+                <div class="rot-12">
+                  <img src="assets/logo-bread-dark.svg" alt="" />
+                </div>
               </div>
-            </div>
-            <div class="solution-brand-crumb solution-brand-crumb-1">
-              <div class="rot-12">
-                <img src="assets/crumb-dark.svg" alt="" />
+              <div class="solution-brand-crumb solution-brand-crumb-1">
+                <div class="rot-12">
+                  <img src="assets/crumb-dark.svg" alt="" />
+                </div>
               </div>
-            </div>
-            <div class="solution-brand-crumb solution-brand-crumb-2">
-              <div class="rot-12">
-                <img src="assets/crumb-dark.svg" alt="" />
+              <div class="solution-brand-crumb solution-brand-crumb-2">
+                <div class="rot-12">
+                  <img src="assets/crumb-dark.svg" alt="" />
+                </div>
               </div>
+              <span class="solution-brand-text">BREADCRUMBS</span>
             </div>
-            <span class="solution-brand-text">BREADCRUMBS</span>
           </div>
 
+        <!-- =========================================================
+             SLIDE 13: OUR SOLUTION (Figma 26:230)
+        ========================================================== -->
+        <section class="slide slide-solution" data-slide="12" data-title="Our Solution">
           <p class="solution-subtitle">Visual Navigation and Discovery</p>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 14: OUR SOLUTION — APP PREVIEW (Figma 47:74)
+             Logo Magic Moves left/smaller while 2 phone placeholders glide in
+        ========================================================== -->
+        <section class="slide slide-solution-phones" data-slide="13" data-title="Breadcrumbs App Preview">
+          <div class="phone-mockup solution-phone-back" data-video-slot="slide-14-back">
+            <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Breadcrumbs app preview" />
+            <!-- Drop <video class="phone-screen-video" autoplay muted loop playsinline src="assets/..."></video> inside .phone-screen-slot -->
+            <div class="phone-screen-slot" aria-hidden="true"></div>
+          </div>
+
+          <div class="phone-mockup solution-phone-front" data-video-slot="slide-14-front">
+            <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Breadcrumbs app preview" />
+            <div class="phone-screen-slot" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 15: WHAT'S SO SPECIAL? (Figma 30:63)
+        ========================================================== -->
+        <section class="slide slide-special" data-slide="14" data-title="What’s so special?">
+          <h2 class="special-heading anim-rise">What’s so special?</h2>
+          <p class="special-subtitle anim-rise-soft">
+            There are <strong>two</strong> key features →
+          </p>
         </section>
         </div>
 
-        <!-- Evidence section: additive slides; the original 13 slides remain unchanged. -->
-        <div class="scene scene-research" data-scene="7">
-          <section class="slide research-slide" data-slide="13" data-title="Competitive Analysis &amp; Differentiation" aria-labelledby="research-competition-title">
+        <!-- =========================================================
+             SCENE 7: KEY FEATURES 01 & 02 (Slides 16 & 17)
+             Same purpose: smooth internal crossfade between the 2 features
+        ========================================================== -->
+        <div class="scene scene-features" data-scene="7">
+        <!-- =========================================================
+             SLIDE 16: 01 INTERACTIVE MAP (Figma 42:56)
+        ========================================================== -->
+        <section class="slide slide-feature slide-feature-01" data-slide="15" data-title="01 Interactive Map">
+          <h2 class="feature-heading feature-heading-01 anim-rise">
+            <span class="accent-gold">01</span> Interactive Map
+          </h2>
+
+          <div class="phone-mockup feature-phone-01 anim-phone-in" data-video-slot="slide-16-interactive-map">
+            <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Interactive Map app preview" />
+            <div class="phone-screen-slot" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 17: 02 LANDMARK BASED NAVIGATION (Figma 47:95)
+        ========================================================== -->
+        <section class="slide slide-feature slide-feature-02" data-slide="16" data-title="02 Landmark based Navigation">
+          <h2 class="feature-heading feature-heading-02 anim-rise">
+            <span class="accent-gold">02</span> Landmark based Navigation
+          </h2>
+
+          <div class="phone-mockup feature-phone-02 anim-phone-in" data-video-slot="slide-17-landmark-nav">
+            <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Landmark based Navigation app preview" />
+            <div class="phone-screen-slot" aria-hidden="true"></div>
+          </div>
+        </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 8: HOW IT WORKS (Slide 18, Figma 42:66)
+             Orange canvas (#ffc355) with dark footer
+        ========================================================== -->
+        <div class="scene scene-how-intro" data-scene="8">
+        <section class="slide slide-how-intro" data-slide="17" data-title="How it works">
+          <h2 class="how-intro-heading anim-rise">How it works</h2>
+
+          <div class="phone-mockup how-intro-phone anim-phone-in" data-video-slot="slide-18-how-it-works">
+            <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="How Breadcrumbs works preview" />
+            <div class="phone-screen-slot" aria-hidden="true"></div>
+          </div>
+        </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 9: VILLAGE PINNING & NAVIGATION (Slides 19, 20, 21)
+             Shared phone + Magic Move 5 category pins (Row -> Scattered)
+        ========================================================== -->
+        <div class="scene scene-pinning" data-scene="9">
+          <div class="pinning-shared-layer mode-row" id="pinningSharedLayer" aria-hidden="true">
+            <div class="phone-mockup pinning-phone" data-video-slot="slide-19-21-pinning">
+              <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Village pinning preview" />
+              <div class="phone-screen-slot" aria-hidden="true"></div>
+            </div>
+
+            <h2 class="pinning-heading">Organizers pin key village locations</h2>
+
+            <div class="pinning-pins-stage">
+              <div class="village-pin pin-services">
+                <img src="assets/pin-services.svg" alt="Services" />
+              </div>
+              <div class="village-pin village-pin--padded pin-weight">
+                <img src="assets/pin-weight.svg" alt="Fitness" />
+              </div>
+              <div class="village-pin village-pin--padded pin-medical">
+                <img src="assets/pin-medical.svg" alt="Medical" />
+              </div>
+              <div class="village-pin village-pin--padded pin-lounge">
+                <img src="assets/pin-lounge.svg" alt="Transit" />
+              </div>
+              <div class="village-pin village-pin--padded village-pin--food pin-food">
+                <img src="assets/pin-food.svg" alt="Dining" />
+              </div>
+            </div>
+          </div>
+
+        <!-- SLIDE 19: ORGANIZERS PIN KEY VILLAGE LOCATIONS — ROW (Figma 47:110) -->
+        <section class="slide slide-pin-row" data-slide="18" data-title="Organizers pin locations" aria-label="Organizers pin key village locations"></section>
+
+        <!-- SLIDE 20: ORGANIZERS PIN KEY VILLAGE LOCATIONS — SCATTERED (Figma 47:139) -->
+        <section class="slide slide-pin-scatter" data-slide="19" data-title="Village pins placed" aria-label="Organizers pin key village locations across the village"></section>
+
+        <!-- SLIDE 21: USERS CAN NAVIGATE TO VILLAGE LOCATIONS (Figma 49:295) -->
+        <section class="slide slide-pin-navigate" data-slide="20" data-title="Navigate village locations">
+          <h2 class="pin-navigate-heading anim-rise">Users can navigate to village locations</h2>
+        </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 10: GOOGLE MAPS VS BREADCRUMBS SCALE (Slides 22 & 23)
+             Shared phone + Google Maps row smoothly shifts up as Breadcrumbs row appears
+        ========================================================== -->
+        <div class="scene scene-gmaps-compare" data-scene="10">
+          <div class="gmaps-shared-layer mode-single" id="gmapsSharedLayer" aria-hidden="true">
+            <div class="phone-mockup gmaps-phone" data-video-slot="slide-22-23-navigation">
+              <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Village map navigation preview" />
+              <div class="phone-screen-slot" aria-hidden="true"></div>
+            </div>
+
+            <div class="gmaps-top-row">
+              <img class="gmaps-square-icon" src="assets/gmaps-square.png" alt="Google Maps" />
+
+              <div class="blue-cone-wrap gmaps-cone-top">
+                <div class="blue-cone-rot">
+                  <div class="blue-cone-box">
+                    <img class="blue-cone-img" src="assets/blue-dot-cone.svg" alt="" />
+                  </div>
+                </div>
+              </div>
+              <img class="blue-dot-img gmaps-dot-top" src="assets/blue-dot.svg" alt="" />
+
+              <img class="gmaps-dashed-line" src="assets/route-dashed-line.svg" alt="" />
+              <img class="gmaps-red-pin" src="assets/red-map-pin.png" alt="" />
+            </div>
+          </div>
+
+        <!-- SLIDE 22: LIKE GOOGLE MAP PINS... (Figma 49:327) -->
+        <section class="slide slide-gmaps-scale" data-slide="21" data-title="Google Map pins at scale">
+          <h2 class="gmaps-heading gmaps-heading-scale anim-rise">
+            Like Google Map pins but to a larger and organized scale
+          </h2>
+        </section>
+
+        <!-- SLIDE 23: USERS NAVIGATE TO THESE LOCATIONS (Figma 49:451) -->
+        <section class="slide slide-gmaps-multi" data-slide="22" data-title="Users navigate to locations">
+          <h2 class="gmaps-heading gmaps-heading-multi anim-rise">
+            Users navigate to these locations
+          </h2>
+
+          <div class="gmaps-bc-row">
+            <div class="mini-bc-brand">
+              <div class="mini-bc-bread">
+                <div class="rot-12">
+                  <img src="assets/logo-bread-gold.svg" alt="" />
+                </div>
+              </div>
+              <div class="mini-bc-crumb mini-bc-crumb-1">
+                <div class="rot-12">
+                  <img src="assets/crumb-gold.svg" alt="" />
+                </div>
+              </div>
+              <div class="mini-bc-crumb mini-bc-crumb-2">
+                <div class="rot-12">
+                  <img src="assets/crumb-gold.svg" alt="" />
+                </div>
+              </div>
+              <span class="mini-bc-text">BREADCRUMBS</span>
+            </div>
+
+            <div class="blue-cone-wrap gmaps-cone-bc">
+              <div class="blue-cone-rot">
+                <div class="blue-cone-box">
+                  <img class="blue-cone-img" src="assets/blue-dot-cone.svg" alt="" />
+                </div>
+              </div>
+            </div>
+            <img class="blue-dot-img gmaps-dot-bc" src="assets/blue-dot.svg" alt="" />
+
+            <div class="gmaps-curve-wrap">
+              <img class="gmaps-curve-img" src="assets/route-breadcrumbs-curve.svg" alt="" />
+            </div>
+
+            <div class="village-pin village-pin--sm village-pin--padded gmaps-pin-weight" style="--pin-delay: 0.34s;">
+              <img src="assets/pin-weight.svg" alt="Fitness" />
+            </div>
+            <div class="village-pin village-pin--sm village-pin--padded gmaps-pin-medical" style="--pin-delay: 0.44s;">
+              <img src="assets/pin-medical.svg" alt="Medical" />
+            </div>
+            <div class="village-pin village-pin--sm village-pin--padded village-pin--food gmaps-pin-food" style="--pin-delay: 0.54s;">
+              <img src="assets/pin-food.svg" alt="Dining" />
+            </div>
+          </div>
+        </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 11: ONLY 50% OF THE WAY (Slide 24, Figma 49:485)
+             Entered via Breadcrumbs pixelated orange wash sweep
+        ========================================================== -->
+        <div class="scene scene-50pct" data-scene="11">
+        <section class="slide slide-50pct" data-slide="23" data-title="50% of the way">
+          <p class="fifty-kicker anim-rise">Google has provided us with the navigational technology but,</p>
+          <h2 class="fifty-heading anim-rise-soft">This only takes you 50% of the way...</h2>
+
+          <div class="fifty-body">
+            <p class="fifty-line" style="--l-idx: 0;">You arrive at the location, but how do you know...</p>
+            <p class="fifty-line" style="--l-idx: 1;">Where the temporary ramp is?</p>
+            <p class="fifty-line" style="--l-idx: 2;">What door to open?</p>
+            <p class="fifty-line" style="--l-idx: 3;">What floor to go to?</p>
+            <p class="fifty-line" style="--l-idx: 4;">What turn to take?</p>
+          </div>
+        </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 12: THE BREADCRUMBS — FEATURE 02 STORY (Slides 25, 26, 27)
+             Same purpose: The Breadcrumbs -> Verified Staff -> Athletes Follow
+        ========================================================== -->
+        <div class="scene scene-crumbs-solution" data-scene="12">
+        <!-- SLIDE 25: OUR SOLUTION — THE BREADCRUMBS (Figma 49:198) -->
+        <section class="slide slide-crumbs-overview" data-slide="24" data-title="The Breadcrumbs">
+          <h2 class="crumbs-ov-title anim-rise">Our Solution</h2>
+          <p class="crumbs-ov-sub anim-rise-soft">The Breadcrumbs</p>
+
+          <div class="crumbs-ov-map">
+            <div class="village-pin crumbs-ov-pin" style="left: 322px; top: 320px; --stagger: 0;">
+              <img src="assets/pin-services.svg" alt="Services" />
+            </div>
+            <div class="village-pin village-pin--padded crumbs-ov-pin" style="left: 324px; top: 242px; --stagger: 1;">
+              <img src="assets/pin-weight.svg" alt="Fitness" />
+            </div>
+            <div class="village-pin village-pin--padded crumbs-ov-pin" style="left: 431px; top: 280px; --stagger: 2;">
+              <img src="assets/pin-medical.svg" alt="Medical" />
+            </div>
+            <div class="village-pin village-pin--padded crumbs-ov-pin" style="left: 576px; top: 372px; --stagger: 3;">
+              <img src="assets/pin-lounge.svg" alt="Transit" />
+            </div>
+            <div class="village-pin village-pin--padded village-pin--food crumbs-ov-pin" style="left: 541px; top: 279px; --stagger: 4;">
+              <img src="assets/pin-food.svg" alt="Dining" />
+            </div>
+
+            <div class="big-gold-crumb crumbs-ov-crumb" style="left: 522.21px; top: 246px; --c-idx: 0;">
+              <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
+            </div>
+            <div class="big-gold-crumb crumbs-ov-crumb" style="left: 608.21px; top: 336px; --c-idx: 1;">
+              <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
+            </div>
+            <div class="big-gold-crumb crumbs-ov-crumb" style="left: 473.21px; top: 331px; --c-idx: 2;">
+              <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
+            </div>
+            <div class="big-gold-crumb crumbs-ov-crumb" style="left: 303.21px; top: 283px; --c-idx: 3;">
+              <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
+            </div>
+            <div class="big-gold-crumb crumbs-ov-crumb" style="left: 279.21px; top: 376px; --c-idx: 4;">
+              <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 26: VERIFIED STAFF LEAVE BREADCRUMBS (Figma 49:232) -->
+        <section class="slide slide-staff-crumbs" data-slide="25" data-title="Verified Staff Leave Breadcrumbs">
+          <div class="phone-mockup staff-phone anim-phone-in" data-video-slot="slide-26-staff-crumbs">
+            <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Staff leaving breadcrumbs preview" />
+            <div class="phone-screen-slot" aria-hidden="true"></div>
+          </div>
+
+          <h2 class="staff-heading anim-rise">
+            Verified Staff Leave <span class="accent-gold">Breadcrumbs</span>
+          </h2>
+
+          <div class="big-gold-crumb staff-crumb" style="left: 484.21px; top: 297px; --c-idx: 0;">
+            <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
+          </div>
+          <div class="big-gold-crumb staff-crumb" style="left: 597.21px; top: 297px; --c-idx: 1;">
+            <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
+          </div>
+          <div class="big-gold-crumb staff-crumb" style="left: 710.21px; top: 297px; --c-idx: 2;">
+            <div class="rot-12"><img src="assets/crumb-gold.svg" alt="" /></div>
+          </div>
+        </section>
+
+        <!-- SLIDE 27: ATHLETES CAN FOLLOW THEM (Figma 56:538) -->
+        <section class="slide slide-athletes-follow" data-slide="26" data-title="Athletes can follow them">
+          <h2 class="follow-heading anim-rise">
+            Athletes can <span class="accent-gold">follow them</span>
+          </h2>
+
+          <!-- Animated location marker gliding along the 3 landmark breadcrumbs -->
+          <div class="follow-marker-wrap" id="followMarkerWrap" aria-hidden="true">
+            <div class="cover-marker-rot">
+              <svg
+                class="cover-marker-svg"
+                preserveAspectRatio="none"
+                overflow="visible"
+                width="115.336"
+                height="115.576"
+                viewBox="0 0 115.336 115.576"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g>
+                  <path
+                    class="marker-cone"
+                    d="M78.6161 94.7844C87.5372 89.7331 94.3003 81.5823 97.6421 71.8547C100.984 62.1271 100.676 51.488 96.7755 41.9249L57.6678 57.7879L78.6161 94.7844Z"
+                    fill="url(#followConeGrad)"
+                    fill-opacity="0.55"
+                  />
+                  <circle
+                    class="marker-dot"
+                    cx="53.8353"
+                    cy="56.4925"
+                    r="10.3771"
+                    fill="#2D2D2D"
+                    stroke="white"
+                    stroke-width="2.00847"
+                  />
+                </g>
+                <defs>
+                  <linearGradient
+                    id="followConeGrad"
+                    x1="64.3364"
+                    y1="60.9927"
+                    x2="98.3364"
+                    y2="76.9927"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stop-color="#2E2E2E" />
+                    <stop offset="1" stop-color="#949494" stop-opacity="0.78" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 3 Golden Breadcrumbs -->
+          <div class="big-gold-crumb follow-crumb" id="followCrumb0" style="left: 157.21px; top: 297px;">
+            <div class="rot-12">
+              <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="follow-crumb-path" d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="big-gold-crumb follow-crumb" id="followCrumb1" style="left: 270.21px; top: 297px;">
+            <div class="rot-12">
+              <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="follow-crumb-path" d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="big-gold-crumb follow-crumb" id="followCrumb2" style="left: 383.21px; top: 297px;">
+            <div class="rot-12">
+              <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="follow-crumb-path" d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 3 Landmark Polaroids + Handwritten Captions -->
+          <div class="follow-step" id="followStep0">
+            <div class="landmark-polaroid-slot landmark-slot-1">
+              <div class="landmark-polaroid landmark-tilt-left">
+                <img src="assets/landmark-vending.png" alt="Vending machine landmark" />
+              </div>
+            </div>
+            <p class="landmark-caption landmark-caption-1">turn left at the vending machine!</p>
+          </div>
+
+          <div class="follow-step" id="followStep1">
+            <div class="landmark-polaroid-slot landmark-slot-2">
+              <div class="landmark-polaroid landmark-tilt-right">
+                <img src="assets/landmark-elevator.png" alt="Elevator landmark" />
+              </div>
+            </div>
+            <p class="landmark-caption landmark-caption-2">Take the elevator up to level 3</p>
+          </div>
+
+          <div class="follow-step" id="followStep2">
+            <div class="landmark-polaroid-slot landmark-slot-3">
+              <div class="landmark-polaroid landmark-tilt-left">
+                <img src="assets/landmark-room.png" alt="Hallway room landmark" />
+              </div>
+            </div>
+            <p class="landmark-caption landmark-caption-3">Go to Room 213</p>
+          </div>
+
+          <div class="phone-mockup follow-phone anim-phone-in" data-video-slot="slide-27-athletes-follow">
+            <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Athletes following breadcrumbs preview" />
+            <div class="phone-screen-slot" aria-hidden="true"></div>
+          </div>
+        </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 13: WHY BREADCRUMBS? (Slide 28, Figma 56:573)
+        ========================================================== -->
+        <div class="scene scene-why" data-scene="13">
+        <section class="slide slide-why" data-slide="27" data-title="Why Breadcrumbs?">
+          <h2 class="why-heading anim-rise">Why Breadcrumbs?</h2>
+
+          <div class="why-points">
+            <p class="why-point anim-stagger" style="--stagger: 0;">
+              Athletes are brand new to the Village and don’t know what the buildings look like. Real photos give visitors instant <span class="accent-gold">visual confidence</span>
+            </p>
+            <p class="why-point anim-stagger" style="--stagger: 1;">
+              <span class="accent-gold">Easy setup</span> for temporary events, skip expensive, time-consuming 3D space and floor plans.
+            </p>
+          </div>
+        </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 14: EVIDENCE — COMPETITION, ARCHITECTURE & IMPACT (Slides 29–31)
+        ========================================================== -->
+        <div class="scene scene-research" data-scene="14">
+          <section class="slide research-slide" data-slide="28" data-title="Competitive Analysis &amp; Differentiation" aria-labelledby="research-competition-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span> WHY BREADCRUMBS <span class="research-status">MAIN / EVIDENCE</span></div>
             <h2 id="research-competition-title">Indoor navigation <span>already exists.</span></h2>
             <p class="research-deck">Our opportunity is the Village workflow.</p>
@@ -484,7 +916,7 @@
             <div class="research-footnote"><span>Public product documentation, not comparative product testing.</span><span>Research / 01</span></div>
           </section>
 
-          <section class="slide research-slide" data-slide="14" data-title="Underlying Data, Technology &amp; Privacy" aria-labelledby="research-data-title">
+          <section class="slide research-slide" data-slide="29" data-title="Underlying Data, Technology &amp; Privacy" aria-labelledby="research-data-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span> UNDERLYING DATA &amp; TECHNOLOGY <span class="research-status">PROPOSED ARCHITECTURE</span></div>
             <h2 id="research-data-title">Trusted data. <span>Clear boundaries.</span></h2>
             <p class="research-deck">From organizer knowledge to athlete guidance.</p>
@@ -509,7 +941,7 @@
             <div class="research-footnote"><span>Production model proposed; product demo presented separately.</span><span>Sources: <a href="https://info.mappedin.com/indoor-map-editor" target="_blank" rel="noopener noreferrer">S6</a> / <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">S11</a> / <a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">S12</a></span></div>
           </section>
 
-          <section class="slide research-slide" data-slide="15" data-title="Measuring Social Impact" aria-labelledby="research-impact-title">
+          <section class="slide research-slide" data-slide="30" data-title="Measuring Social Impact" aria-labelledby="research-impact-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span> MEASURING SOCIAL IMPACT <span class="research-status">PROPOSED PILOT METRICS</span></div>
             <h2 id="research-impact-title">Measure <span>independence.</span></h2>
             <p class="research-deck">Not just downloads. No outcome results claimed.</p>
@@ -524,9 +956,11 @@
           </section>
         </div>
 
-        <!-- Backups are reachable from the overview/hash, outside normal pitch progression. -->
-        <div class="scene scene-research-backup" data-scene="8">
-          <section class="slide research-slide" data-slide="16" data-backup="true" data-title="Real-World Implementation &amp; Operational Feasibility" aria-labelledby="research-operations-title">
+        <!-- =========================================================
+             SCENE 15: Q&A BACKUPS (Slides 32–33, reachable via G / hash)
+        ========================================================== -->
+        <div class="scene scene-research-backup" data-scene="15">
+          <section class="slide research-slide" data-slide="31" data-backup="true" data-title="Real-World Implementation &amp; Operational Feasibility" aria-labelledby="research-operations-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span> IMPLEMENTATION &amp; OPERATIONS <span class="research-status research-status-backup">Q&amp;A BACKUP / 01</span></div>
             <h2 id="research-operations-title">Who keeps the map <span>trustworthy?</span></h2>
             <p class="research-deck">After adoption: a named owner at every step.</p>
@@ -541,7 +975,7 @@
             <div class="research-footnote"><span>Proposed operating plan, not a confirmed deployment or staffing estimate.</span><span>Sources: <a href="https://info.mappedin.com/indoor-map-editor" target="_blank" rel="noopener noreferrer">S6</a> / <a href="https://www.access-board.gov/ada/chapter/ch04/" target="_blank" rel="noopener noreferrer">S10</a> / <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">S11</a></span></div>
           </section>
 
-          <section class="slide research-slide" data-slide="17" data-backup="true" data-title="Key Risks &amp; Mitigation Strategies" aria-labelledby="research-risks-title">
+          <section class="slide research-slide" data-slide="32" data-backup="true" data-title="Key Risks &amp; Mitigation Strategies" aria-labelledby="research-risks-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span> RISKS &amp; MITIGATION <span class="research-status research-status-backup">Q&amp;A BACKUP / 02</span></div>
             <h2 id="research-risks-title">Plan for failure <span>before launch.</span></h2>
             <p class="research-deck">Proposed safeguards. Residual risks remain.</p>
@@ -611,7 +1045,7 @@
       <div class="hud-meta">
         <span class="hud-section" id="hudSection">Introduction</span>
         <span class="hud-sep">·</span>
-        <span class="hud-counter" id="hudCounter">1 / 13</span>
+        <span class="hud-counter" id="hudCounter">1 / 31</span>
       </div>
 
       <button class="hud-btn" id="nextBtn" type="button" title="Next slide (→ / Space)" aria-label="Next slide">
@@ -648,6 +1082,6 @@
     </div>
   </main>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

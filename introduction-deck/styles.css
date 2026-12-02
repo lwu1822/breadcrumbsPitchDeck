@@ -11,6 +11,7 @@
   --muted: #969696;
   --font-display: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: 'Bradley Hand', 'Caveat', cursive;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -116,7 +117,8 @@ body {
   background-color: #14181f;
 }
 
-.scene-solution {
+.scene-solution,
+.scene-how-intro {
   background-color: var(--gold);
 }
 
@@ -419,8 +421,18 @@ body {
 .slide.is-leaving-slide .gps-icon-slot,
 .slide.is-leaving-slide .anim-quote-photo,
 .slide.is-leaving-slide .anim-quote-line,
-.slide.is-leaving-slide .solution-brand,
-.slide.is-leaving-slide .solution-subtitle {
+.slide.is-leaving-slide .anim-phone-in,
+.slide.is-leaving-slide .solution-phone-back,
+.slide.is-leaving-slide .solution-phone-front,
+.slide.is-leaving-slide .fifty-line,
+.slide.is-leaving-slide .crumbs-ov-pin,
+.slide.is-leaving-slide .crumbs-ov-crumb,
+.slide.is-leaving-slide .staff-crumb,
+.slide.is-leaving-slide .gmaps-bc-row,
+.slide.is-leaving-slide .gmaps-curve-wrap,
+.slide.is-leaving-slide .gmaps-pin-weight,
+.slide.is-leaving-slide .gmaps-pin-medical,
+.slide.is-leaving-slide .gmaps-pin-food {
   opacity: 1;
   transform: none;
   transition: none;
@@ -1578,33 +1590,196 @@ body {
 }
 
 /* ==========================================================================
-   SLIDE 13: OUR SOLUTION (Figma 26:230)
-   Orange #ffc355 background + dark #2d2d2d BREADCRUMBS hero + subtitle
+   SHARED PRODUCT COMPONENTS
+   - Video-ready iPhone mockup placeholder (.phone-mockup)
+   - Category village pins (.village-pin)
+   - Large golden breadcrumbs (.big-gold-crumb)
    ========================================================================== */
 
-.solution-brand {
+.phone-mockup {
+  position: absolute;
+  width: 214px;
+  height: 424px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.phone-mockup-frame {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Inner iPhone display slot — drop a <video class="phone-screen-video"> inside later */
+.phone-screen-slot {
+  position: absolute;
+  left: 10.5px;
+  top: 10px;
+  right: 10.5px;
+  bottom: 10px;
+  border-radius: 29px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.phone-screen-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Preserve the iPhone Dynamic Island pill on top once a video is dropped in */
+.phone-screen-slot:has(video)::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 17px;
+  border-radius: 999px;
+  background: #0d0d0d;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.anim-phone-in {
   opacity: 0;
-  transform: translateY(10px) scale(0.97);
+  transform: translate3d(0, 22px, 0) scale(0.975);
   transition:
-    opacity 0.65s var(--ease-out-expo) 0.1s,
-    transform 0.65s var(--ease-out-expo) 0.1s;
+    opacity 0.72s var(--ease-out-expo) 0.12s,
+    transform 0.72s var(--ease-out-expo) 0.12s;
 }
 
-.scene-solution.anim-enter-square-expand .solution-brand {
-  transition-delay: 0.42s;
-}
-
-.slide-solution.is-active .solution-brand {
+.slide.is-active .anim-phone-in {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Category Village Pins (exact 42x42 circle alignment across padded/unpadded SVGs) */
+.village-pin {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  pointer-events: none;
+}
+
+.village-pin--food {
+  width: 43px;
+}
+
+.village-pin--sm {
+  width: 30px;
+  height: 30px;
+}
+
+.village-pin--sm.village-pin--food {
+  width: 30px;
+  height: 29.302px;
+}
+
+.village-pin img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.village-pin--padded img {
+  top: 0;
+  left: -9.52%;
+  right: -9.52%;
+  bottom: -19.05%;
+  width: 119.05%;
+  height: 119.05%;
+}
+
+.village-pin--padded.village-pin--food img {
+  left: -9.3%;
+  right: -9.3%;
+  width: 118.6%;
+}
+
+/* Large Golden Breadcrumb Tile (29.60 x 29.64px) */
+.big-gold-crumb {
+  position: absolute;
+  width: 29.601px;
+  height: 29.644px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.big-gold-crumb .rot-12 {
+  width: 24.92px;
+  height: 24.97px;
+}
+
+/* ==========================================================================
+   SCENE 6: OUR SOLUTION, APP PREVIEW & WHAT'S SO SPECIAL (Slides 13, 14, 15)
+   Orange #ffc355 background + Magic Move dark BREADCRUMBS logo
+   ========================================================================== */
+
+.solution-brand-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.solution-brand-group {
+  position: absolute;
+  left: 166.01px;
+  top: 205.99px;
+  width: 575px;
+  height: 99px;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  transition:
+    transform 0.85s var(--ease-out-expo),
+    opacity 0.55s var(--ease-out-expo);
+}
+
+.solution-brand-layer.mode-hero .solution-brand-group {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.solution-brand-layer.mode-compact .solution-brand-group {
+  opacity: 1;
+  transform: translate3d(-73.01px, 24.01px, 0) scale(0.502);
+}
+
+.solution-brand-layer.mode-hidden .solution-brand-group {
+  opacity: 0;
+  transform: translate3d(-73.01px, 14px, 0) scale(0.49);
+}
+
+.scene-solution.anim-enter-square-expand .solution-brand-layer.mode-hero .solution-brand-group {
+  animation: solutionHeroReveal 0.7s var(--ease-out-expo) 0.34s both;
+}
+
+@keyframes solutionHeroReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .solution-brand-bread {
   position: absolute;
-  left: 166.01px;
-  top: 205.99px;
+  left: 0;
+  top: 0;
   width: 105.63px;
   height: 98.43px;
   display: flex;
@@ -1619,7 +1794,7 @@ body {
 
 .solution-brand-crumb {
   position: absolute;
-  top: 210.43px;
+  top: 4.44px;
   width: 31.01px;
   height: 31.06px;
   display: flex;
@@ -1633,17 +1808,17 @@ body {
 }
 
 .solution-brand-crumb-1 {
-  left: 232.47px;
+  left: 66.46px;
 }
 
 .solution-brand-crumb-2 {
-  left: 263.39px;
+  left: 97.38px;
 }
 
 .solution-brand-text {
   position: absolute;
-  left: 263.91px;
-  top: 238.64px;
+  left: 97.90px;
+  top: 32.65px;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 58.982px;
@@ -1652,6 +1827,7 @@ body {
   white-space: nowrap;
 }
 
+/* Slide 13 subtitle */
 .solution-subtitle {
   position: absolute;
   left: 453px;
@@ -1683,6 +1859,810 @@ body {
   opacity: 1;
   transform: translate(-50%, 0);
   transition: none;
+}
+
+/* Slide 14: Two overlapping phone mockups */
+.solution-phone-back {
+  left: 587px;
+  top: 49px;
+  z-index: 1;
+  opacity: 0;
+  transform: translate3d(38px, 16px, 0) scale(0.96);
+  transition:
+    opacity 0.78s var(--ease-out-expo) 0.24s,
+    transform 0.78s var(--ease-out-expo) 0.24s;
+}
+
+.solution-phone-front {
+  left: 470px;
+  top: 23px;
+  z-index: 2;
+  opacity: 0;
+  transform: translate3d(28px, 24px, 0) scale(0.96);
+  transition:
+    opacity 0.78s var(--ease-out-expo) 0.14s,
+    transform 0.78s var(--ease-out-expo) 0.14s;
+}
+
+.slide-solution-phones.is-active .solution-phone-back,
+.slide-solution-phones.is-active .solution-phone-front {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Slide 15: What's so special? */
+.special-heading {
+  position: absolute;
+  left: 50%;
+  top: 233px;
+  margin-left: -260px;
+  width: 520px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--bg-slide);
+  white-space: nowrap;
+}
+
+.special-subtitle {
+  position: absolute;
+  left: 4px;
+  top: 289px;
+  width: 898px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.3;
+  text-align: center;
+  color: #000000;
+}
+
+.special-subtitle strong {
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   SCENE 7: KEY FEATURES 01 & 02 (Slides 16 & 17)
+   ========================================================================== */
+
+.feature-heading {
+  position: absolute;
+  top: 235px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.1;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.feature-heading-01 {
+  left: 78px;
+}
+
+.feature-heading-02 {
+  left: 62px;
+}
+
+.feature-phone-01 {
+  left: 551px;
+  top: 43px;
+}
+
+.feature-phone-02 {
+  left: 631px;
+  top: 43px;
+}
+
+/* ==========================================================================
+   SCENE 8: HOW IT WORKS (Slide 18, Figma 42:66)
+   ========================================================================== */
+
+.how-intro-heading {
+  position: absolute;
+  left: 170px;
+  top: 233px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.1;
+  color: #242424;
+  white-space: nowrap;
+}
+
+.how-intro-phone {
+  left: 453px;
+  top: 43px;
+}
+
+/* ==========================================================================
+   SCENE 9: VILLAGE PINNING & NAVIGATION (Slides 19, 20, 21)
+   Shared phone + Magic Move 5 category pins (Row -> Scattered)
+   ========================================================================== */
+
+.pinning-shared-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 22;
+}
+
+.pinning-phone {
+  left: 114px;
+  top: 37px;
+  transition: transform 0.65s var(--ease-out-expo);
+}
+
+.pinning-shared-layer.mode-navigate .pinning-phone {
+  transform: translate3d(0, -5px, 0);
+}
+
+.pinning-heading {
+  position: absolute;
+  left: 385px;
+  top: 137px;
+  width: 435px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--white);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  transition:
+    opacity 0.52s var(--ease-out-expo),
+    transform 0.65s var(--ease-out-expo);
+}
+
+.pinning-shared-layer.mode-scatter .pinning-heading {
+  transform: translate3d(-18px, 0, 0);
+}
+
+.pinning-shared-layer.mode-navigate .pinning-heading {
+  opacity: 0;
+  transform: translate3d(-18px, -10px, 0);
+}
+
+.pinning-pins-stage {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.48s var(--ease-out-expo);
+}
+
+.pinning-shared-layer.mode-navigate .pinning-pins-stage {
+  opacity: 0;
+}
+
+.pinning-pins-stage .village-pin {
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 0.88s var(--ease-out-expo),
+    opacity 0.55s var(--ease-out-expo);
+}
+
+/* Row mode (Slide 19, Figma 47:110) */
+.pinning-shared-layer.mode-row .pin-services { transform: translate3d(444px, 228px, 0); transition-delay: 0.00s; }
+.pinning-shared-layer.mode-row .pin-weight   { transform: translate3d(513px, 228px, 0); transition-delay: 0.04s; }
+.pinning-shared-layer.mode-row .pin-medical  { transform: translate3d(582px, 228px, 0); transition-delay: 0.08s; }
+.pinning-shared-layer.mode-row .pin-lounge   { transform: translate3d(651px, 228px, 0); transition-delay: 0.12s; }
+.pinning-shared-layer.mode-row .pin-food     { transform: translate3d(720px, 228px, 0); transition-delay: 0.16s; }
+
+/* Scattered map mode (Slide 20, Figma 47:139) */
+.pinning-shared-layer.mode-scatter .pin-services,
+.pinning-shared-layer.mode-navigate .pin-services { transform: translate3d(449px, 333px, 0); transition-delay: 0.00s; }
+.pinning-shared-layer.mode-scatter .pin-weight,
+.pinning-shared-layer.mode-navigate .pin-weight   { transform: translate3d(449px, 222px, 0); transition-delay: 0.05s; }
+.pinning-shared-layer.mode-scatter .pin-medical,
+.pinning-shared-layer.mode-navigate .pin-medical  { transform: translate3d(556px, 277px, 0); transition-delay: 0.10s; }
+.pinning-shared-layer.mode-scatter .pin-lounge,
+.pinning-shared-layer.mode-navigate .pin-lounge   { transform: translate3d(703px, 385px, 0); transition-delay: 0.15s; }
+.pinning-shared-layer.mode-scatter .pin-food,
+.pinning-shared-layer.mode-navigate .pin-food     { transform: translate3d(660px, 249px, 0); transition-delay: 0.20s; }
+
+/* Slide 21: Users can navigate to village locations */
+.pin-navigate-heading {
+  position: absolute;
+  left: 341px;
+  top: 234px;
+  width: 511px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--white);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   SCENE 10: GOOGLE MAPS VS BREADCRUMBS SCALE (Slides 22 & 23)
+   ========================================================================== */
+
+.gmaps-shared-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 22;
+}
+
+.gmaps-phone {
+  left: 102px;
+  top: 32px;
+}
+
+.gmaps-top-row {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  transition: transform 0.78s var(--ease-out-expo);
+}
+
+.gmaps-shared-layer.mode-compare .gmaps-top-row {
+  transform: translate3d(0, -14px, 0);
+}
+
+.gmaps-square-icon {
+  position: absolute;
+  left: 445px;
+  top: 178px;
+  width: 63px;
+  height: 63px;
+  object-fit: cover;
+  display: block;
+}
+
+.blue-cone-wrap {
+  position: absolute;
+  width: 86.267px;
+  height: 86.267px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blue-cone-rot {
+  width: 61px;
+  height: 61px;
+  transform: rotate(45deg);
+}
+
+.blue-cone-box {
+  position: relative;
+  width: 61px;
+  height: 61px;
+}
+
+.blue-cone-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 50%;
+  left: 40.75%;
+  width: 59.25%;
+  height: 50%;
+  display: block;
+}
+
+.blue-dot-img {
+  position: absolute;
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+
+.gmaps-cone-top {
+  left: 503px;
+  top: 169px;
+}
+
+.gmaps-dot-top {
+  left: 532px;
+  top: 201px;
+}
+
+.gmaps-dashed-line {
+  position: absolute;
+  left: 570px;
+  top: 210.5px;
+  width: 161px;
+  height: 3px;
+  display: block;
+}
+
+.gmaps-red-pin {
+  position: absolute;
+  left: 729px;
+  top: 189px;
+  width: 82px;
+  height: 46px;
+  object-fit: contain;
+  display: block;
+  transition: opacity 0.45s var(--ease-out-expo), transform 0.45s var(--ease-out-expo);
+}
+
+.gmaps-shared-layer.mode-compare .gmaps-red-pin {
+  opacity: 0;
+  transform: scale(0.86);
+}
+
+.gmaps-heading {
+  position: absolute;
+  left: 349px;
+  width: 511px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--white);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.gmaps-heading-scale {
+  top: 79px;
+}
+
+.gmaps-heading-multi {
+  top: 91px;
+}
+
+/* Slide 23: Breadcrumbs comparison row */
+.gmaps-bc-row {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.65s var(--ease-out-expo) 0.14s,
+    transform 0.65s var(--ease-out-expo) 0.14s;
+}
+
+.slide-gmaps-multi.is-active .gmaps-bc-row {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.mini-bc-brand {
+  position: absolute;
+  inset: 0;
+}
+
+.mini-bc-bread {
+  position: absolute;
+  left: 354px;
+  top: 332.12px;
+  width: 28.29px;
+  height: 26.36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-bc-bread .rot-12 {
+  width: 24.30px;
+  height: 21.79px;
+}
+
+.mini-bc-crumb {
+  position: absolute;
+  top: 333.31px;
+  width: 8.31px;
+  height: 8.32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-bc-crumb .rot-12 {
+  width: 7.00px;
+  height: 7.01px;
+}
+
+.mini-bc-crumb-1 {
+  left: 371.8px;
+}
+
+.mini-bc-crumb-2 {
+  left: 380.1px;
+}
+
+.mini-bc-text {
+  position: absolute;
+  left: 380.23px;
+  top: 340.87px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15.8px;
+  line-height: 1.08;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.gmaps-cone-bc {
+  left: 503px;
+  top: 302px;
+}
+
+.gmaps-dot-bc {
+  left: 532px;
+  top: 334px;
+}
+
+.gmaps-curve-wrap {
+  position: absolute;
+  left: 545px;
+  top: 349px;
+  width: 232px;
+  height: 69.056px;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.85s var(--ease-out-expo) 0.24s;
+}
+
+.slide-gmaps-multi.is-active .gmaps-curve-wrap {
+  clip-path: inset(0 0 0 0);
+}
+
+.gmaps-curve-img {
+  position: absolute;
+  top: -1.57%;
+  right: -0.45%;
+  bottom: -2.17%;
+  left: -0.46%;
+  width: 100.91%;
+  height: 103.74%;
+  display: block;
+}
+
+.gmaps-pin-weight,
+.gmaps-pin-medical,
+.gmaps-pin-food {
+  opacity: 0;
+  transform: scale(0.75);
+  transition:
+    opacity 0.55s var(--ease-out-expo) var(--pin-delay, 0.3s),
+    transform 0.55s var(--ease-out-expo) var(--pin-delay, 0.3s);
+}
+
+.slide-gmaps-multi.is-active .gmaps-pin-weight,
+.slide-gmaps-multi.is-active .gmaps-pin-medical,
+.slide-gmaps-multi.is-active .gmaps-pin-food {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gmaps-pin-weight  { left: 677px; top: 333px; }
+.gmaps-pin-medical { left: 738px; top: 405px; }
+.gmaps-pin-food    { left: 768px; top: 327px; }
+
+/* ==========================================================================
+   SCENE 11: THIS ONLY TAKES YOU 50% OF THE WAY (Slide 24, Figma 49:485)
+   ========================================================================== */
+
+.fifty-kicker {
+  position: absolute;
+  left: 154px;
+  top: 112px;
+  width: 598px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--muted);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.fifty-heading {
+  position: absolute;
+  left: 167px;
+  top: 147px;
+  width: 572px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--white);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.fifty-body {
+  position: absolute;
+  left: 197px;
+  top: 237px;
+  width: 511px;
+  text-align: center;
+}
+
+.fifty-line {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.24;
+  color: var(--white);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.58s var(--ease-out-expo),
+    transform 0.58s var(--ease-out-expo);
+  transition-delay: calc(0.28s + var(--l-idx, 0) * 0.1s);
+}
+
+.slide-50pct.is-active .fifty-line {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   SCENE 12: THE BREADCRUMBS STORY (Slides 25, 26, 27)
+   ========================================================================== */
+
+/* Slide 25: Our Solution — The Breadcrumbs (Figma 49:198) */
+.crumbs-ov-title {
+  position: absolute;
+  left: 200px;
+  top: 72px;
+  width: 511px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--white);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.crumbs-ov-sub {
+  position: absolute;
+  left: 200px;
+  top: 134px;
+  width: 511px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--gold);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.crumbs-ov-pin {
+  opacity: 0;
+  transform: scale(0.84);
+  transition:
+    opacity 0.58s var(--ease-out-expo),
+    transform 0.58s var(--ease-out-expo);
+  transition-delay: calc(0.14s + var(--stagger, 0) * 0.06s);
+}
+
+.slide-crumbs-overview.is-active .crumbs-ov-pin {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.crumbs-ov-crumb {
+  opacity: 0;
+  transform: scale(0.55) translateY(-8px);
+  transition:
+    opacity 0.55s var(--ease-out-expo),
+    transform 0.55s var(--ease-out-expo);
+  transition-delay: calc(0.38s + var(--c-idx, 0) * 0.09s);
+}
+
+.slide-crumbs-overview.is-active .crumbs-ov-crumb {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Slide 26: Verified Staff Leave Breadcrumbs (Figma 49:232) */
+.staff-phone {
+  left: 114px;
+  top: 37px;
+}
+
+.staff-heading {
+  position: absolute;
+  left: 371px;
+  top: 206px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.15;
+  color: var(--white);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+.staff-crumb {
+  opacity: 0;
+  transform: translateY(-16px) scale(0.75);
+  transition:
+    opacity 0.58s var(--ease-out-expo),
+    transform 0.58s var(--ease-out-expo);
+  transition-delay: calc(0.24s + var(--c-idx, 0) * 0.18s);
+}
+
+.slide-staff-crumbs.is-active .staff-crumb {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Slide 27: Athletes can follow them (Figma 56:538) */
+.follow-heading {
+  position: absolute;
+  left: 97px;
+  top: 207px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.15;
+  color: var(--white);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+.follow-phone {
+  left: 590px;
+  top: 43px;
+}
+
+.follow-marker-wrap {
+  position: absolute;
+  left: -70px;
+  top: 239px;
+  width: 141.319px;
+  height: 141.489px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.follow-crumb {
+  z-index: 6;
+  transition: transform 0.36s var(--ease-out-expo);
+}
+
+.follow-crumb-path {
+  fill: var(--gold);
+  stroke: transparent;
+  stroke-width: 1.25px;
+  stroke-linejoin: round;
+  paint-order: fill stroke;
+  transition: stroke 0.28s var(--ease-smooth), stroke-width 0.28s var(--ease-smooth);
+}
+
+.follow-crumb.is-target {
+  transform: scale(1.12);
+}
+
+.follow-crumb.is-target .follow-crumb-path {
+  stroke: #000000;
+  stroke-width: 1.45px;
+}
+
+.follow-step {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.landmark-polaroid-slot {
+  position: absolute;
+  width: 86.787px;
+  height: 92.901px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(10px) scale(0.9);
+  transition:
+    opacity 0.55s var(--ease-out-expo),
+    transform 0.55s var(--ease-out-expo);
+}
+
+.follow-step.is-revealed .landmark-polaroid-slot {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.landmark-slot-1 { left: 125px; top: 312px; }
+.landmark-slot-2 { left: 248px; top: 313px; }
+.landmark-slot-3 { left: 376px; top: 311px; }
+
+.landmark-polaroid {
+  width: 71.52px;
+  height: 79.517px;
+  border: 3px solid #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #1f1f1f;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+}
+
+.landmark-tilt-left {
+  transform: rotate(-12.27deg);
+}
+
+.landmark-tilt-right {
+  transform: rotate(12.27deg);
+}
+
+.landmark-polaroid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.landmark-caption {
+  position: absolute;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.25;
+  color: var(--gold);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.52s var(--ease-out-expo) 0.1s,
+    transform 0.52s var(--ease-out-expo) 0.1s;
+}
+
+.follow-step.is-revealed .landmark-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.landmark-caption-1 { left: 74px; top: 414px; }
+.landmark-caption-2 { left: 192px; top: 269px; }
+.landmark-caption-3 { left: 344px; top: 411px; }
+
+/* ==========================================================================
+   SCENE 13: WHY BREADCRUMBS? (Slide 28, Figma 56:573)
+   ========================================================================== */
+
+.why-heading {
+  position: absolute;
+  left: 200px;
+  top: 82px;
+  width: 506px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--white);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.why-points {
+  position: absolute;
+  left: 197px;
+  top: 186px;
+  width: 511px;
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+}
+
+.why-point {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--white);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 
 /* ==========================================================================

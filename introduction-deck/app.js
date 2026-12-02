@@ -18,6 +18,21 @@
     { title: 'Prince Moses Mumba', note: '2x Zambian Olympian' },
     { title: 'Heather Abrams-Shintaku', note: 'Olympic Technology PM' },
     { title: 'Our Solution', note: 'Expanding orange square reveal' },
+    { title: 'Breadcrumbs App Preview', note: 'Magic Move logo + phone slots' },
+    { title: 'What’s so special?', note: 'Two key features overview' },
+    { title: '01 Interactive Map', note: 'Feature 01 preview' },
+    { title: '02 Landmark Navigation', note: 'Feature 02 preview' },
+    { title: 'How it works', note: 'Orange section opener' },
+    { title: 'Organizers pin locations', note: '5 village category pins' },
+    { title: 'Village pins placed', note: 'Pins glide into village map' },
+    { title: 'Navigate village locations', note: 'User navigation overview' },
+    { title: 'Google Map pins at scale', note: 'Single pin vs village scale' },
+    { title: 'Users navigate to locations', note: 'Breadcrumbs curved route reveal' },
+    { title: '50% of the way...', note: 'The indoor last-mile gap' },
+    { title: 'The Breadcrumbs', note: 'Pins paired with breadcrumbs' },
+    { title: 'Verified Staff Leave Breadcrumbs', note: 'Staff drop visual crumbs' },
+    { title: 'Athletes can follow them', note: 'Marker trail + landmark photos' },
+    { title: 'Why Breadcrumbs?', note: 'Visual confidence & easy setup' },
     { title: 'Competitive Analysis & Differentiation', note: 'Documented strengths; proposed Village workflow', section: 'Evidence' },
     { title: 'Underlying Data, Technology & Privacy', note: 'Proposed architecture, verification and access boundaries', section: 'Evidence' },
     { title: 'Measuring Social Impact', note: 'Proposed pilot metrics, not measured outcomes', section: 'Evidence' },
@@ -26,8 +41,17 @@
   ];
 
   // Purpose-grouped scene mapping (physical transitions happen ONLY across different scenes)
-  // 0: Cover | 1: People | 2: Scale | 3: Village | 4: GPS | 5: Quotes | 6: Solution | 7: Evidence | 8: Q&A
-  const SLIDE_TO_SCENE = [0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 5, 6, 7, 7, 7, 8, 8];
+  // 0: Cover | 1: People | 2: Scale | 3: Village Video | 4: GPS Fail | 5: Quotes
+  // 6: Our Solution (Orange) | 7: Key Features | 8: How It Works (Orange)
+  // 9: Pinning | 10: GMaps Compare | 11: 50% Gap | 12: Breadcrumbs Story | 13: Why Breadcrumbs
+  // 14: Evidence | 15: Q&A Backups
+  const SLIDE_TO_SCENE = [
+    0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 5,
+    6, 6, 6, 7, 7, 8, 9, 9, 9, 10, 10, 11, 12, 12, 12, 13,
+    14, 14, 14, 15, 15,
+  ];
+
+  const ORANGE_SLIDES = new Set([12, 13, 14, 17]);
 
   const SCENE_ANIM_CLASSES = [
     'is-entering',
@@ -63,14 +87,30 @@
   const slideWashCanvas = document.getElementById('slideWashCanvas');
   const slideWashCtx = slideWashCanvas.getContext('2d');
   const totalSlides = slides.length;
-  const mainSlideIndices = slides.flatMap((slide, index) => slide.dataset.backup === 'true' ? [] : [index]);
-  const backupSlideIndices = slides.flatMap((slide, index) => slide.dataset.backup === 'true' ? [index] : []);
+  const mainSlideIndices = slides.flatMap((slide, index) => (slide.dataset.backup === 'true' ? [] : [index]));
+  const backupSlideIndices = slides.flatMap((slide, index) => (slide.dataset.backup === 'true' ? [index] : []));
   const lastMainIndex = mainSlideIndices[mainSlideIndices.length - 1];
 
   // Persistent layers inside scenes
   const droneVideo = document.getElementById('droneVideo');
   const cityMorphCard = document.getElementById('cityMorphCard');
   const magicNeedLayer = document.getElementById('magicNeedLayer');
+  const solutionBrandLayer = document.getElementById('solutionBrandLayer');
+  const pinningSharedLayer = document.getElementById('pinningSharedLayer');
+  const gmapsSharedLayer = document.getElementById('gmapsSharedLayer');
+
+  // Slide 27: Athletes follow breadcrumbs trail
+  const followMarkerWrap = document.getElementById('followMarkerWrap');
+  const followCrumbs = [
+    document.getElementById('followCrumb0'),
+    document.getElementById('followCrumb1'),
+    document.getElementById('followCrumb2'),
+  ];
+  const followSteps = [
+    document.getElementById('followStep0'),
+    document.getElementById('followStep1'),
+    document.getElementById('followStep2'),
+  ];
 
   // Slide 1: Cover trail elements
   const coverMarkerWrap = document.getElementById('coverMarkerWrap');
@@ -109,6 +149,7 @@
   let footerThemeTimerId = null;
   let washRafId = null;
   let coverRafId = null;
+  let followRafId = null;
   let counterRafId = null;
   let strokeTimerId = null;
   let gpsTimerId = null;
@@ -403,6 +444,162 @@
   }
 
   /* ========================================================================
+     6B. Product Section Persistent Layers (Scenes 6, 9, 10) & Slide 27 Trail
+     ======================================================================== */
+  function updateSolutionBrandLayer(index) {
+    if (index === 12) {
+      solutionBrandLayer.classList.remove('mode-compact', 'mode-hidden');
+      solutionBrandLayer.classList.add('mode-hero');
+    } else if (index === 13) {
+      solutionBrandLayer.classList.remove('mode-hero', 'mode-hidden');
+      solutionBrandLayer.classList.add('mode-compact');
+    } else if (index === 14) {
+      solutionBrandLayer.classList.remove('mode-hero', 'mode-compact');
+      solutionBrandLayer.classList.add('mode-hidden');
+    }
+  }
+
+  function updatePinningLayer(index) {
+    if (index === 18) {
+      pinningSharedLayer.classList.remove('mode-scatter', 'mode-navigate');
+      pinningSharedLayer.classList.add('mode-row');
+    } else if (index === 19) {
+      pinningSharedLayer.classList.remove('mode-row', 'mode-navigate');
+      pinningSharedLayer.classList.add('mode-scatter');
+    } else if (index === 20) {
+      pinningSharedLayer.classList.remove('mode-row', 'mode-scatter');
+      pinningSharedLayer.classList.add('mode-navigate');
+    }
+  }
+
+  function updateGmapsLayer(index) {
+    if (index === 21) {
+      gmapsSharedLayer.classList.remove('mode-compare');
+      gmapsSharedLayer.classList.add('mode-single');
+    } else if (index === 22) {
+      gmapsSharedLayer.classList.remove('mode-single');
+      gmapsSharedLayer.classList.add('mode-compare');
+    }
+  }
+
+  function setFollowTargetCrumb(targetIdx) {
+    followCrumbs.forEach((crumb, i) => {
+      crumb.classList.toggle('is-target', i === targetIdx);
+    });
+  }
+
+  function stopFollowAnimation({ resetSteps = false } = {}) {
+    if (followRafId !== null) {
+      cancelAnimationFrame(followRafId);
+      followRafId = null;
+    }
+    setFollowTargetCrumb(-1);
+    if (resetSteps) {
+      followSteps.forEach((step) => step.classList.remove('is-revealed'));
+      followMarkerWrap.style.transform = 'translate3d(0px, 0, 0)';
+      followMarkerWrap.style.opacity = '1';
+    }
+  }
+
+  function startFollowAnimation(extraDelay = 0) {
+    stopFollowAnimation({ resetSteps: true });
+
+    // Marker circle starts centered at x=-3.38px (left: -70px, tx: 0).
+    // Breadcrumb centers: 172.01, 285.01, 398.01 => tx: 175.4, 288.4, 401.4
+    const TX_START = 0;
+    const TX_C0 = 175.4;
+    const TX_C1 = 288.4;
+    const TX_C2 = 401.4;
+
+    const INITIAL_HOLD = 380 + extraDelay;
+    const SEG_TO_C0 = 1150;
+    const HOLD_C0 = 620;
+    const SEG_TO_C1 = 1050;
+    const HOLD_C1 = 620;
+    const SEG_TO_C2 = 1050;
+    const HOLD_C2 = 820;
+    const SEG_RETURN = 1250;
+    const REST_START = 900;
+
+    const CYCLE_MS =
+      SEG_TO_C0 +
+      HOLD_C0 +
+      SEG_TO_C1 +
+      HOLD_C1 +
+      SEG_TO_C2 +
+      HOLD_C2 +
+      SEG_RETURN +
+      REST_START;
+
+    const revealed = [false, false, false];
+    const startTime = performance.now();
+
+    function revealStep(idx) {
+      if (!revealed[idx]) {
+        revealed[idx] = true;
+        followSteps[idx].classList.add('is-revealed');
+      }
+    }
+
+    function tick(now) {
+      if (currentIndex !== 26) return;
+
+      const elapsed = now - startTime;
+      let tx = TX_START;
+      let targetCrumb = -1;
+
+      if (elapsed < INITIAL_HOLD) {
+        tx = TX_START;
+        targetCrumb = 0;
+      } else {
+        let t = (elapsed - INITIAL_HOLD) % CYCLE_MS;
+
+        if (t < SEG_TO_C0) {
+          const p = easeInOutCubic(t / SEG_TO_C0);
+          tx = TX_START + (TX_C0 - TX_START) * p;
+          targetCrumb = 0;
+          if (p > 0.72) revealStep(0);
+        } else if ((t -= SEG_TO_C0) < HOLD_C0) {
+          tx = TX_C0;
+          targetCrumb = 0;
+          revealStep(0);
+        } else if ((t -= HOLD_C0) < SEG_TO_C1) {
+          const p = easeInOutCubic(t / SEG_TO_C1);
+          tx = TX_C0 + (TX_C1 - TX_C0) * p;
+          targetCrumb = 1;
+          if (p > 0.72) revealStep(1);
+        } else if ((t -= SEG_TO_C1) < HOLD_C1) {
+          tx = TX_C1;
+          targetCrumb = 1;
+          revealStep(1);
+        } else if ((t -= HOLD_C1) < SEG_TO_C2) {
+          const p = easeInOutCubic(t / SEG_TO_C2);
+          tx = TX_C1 + (TX_C2 - TX_C1) * p;
+          targetCrumb = 2;
+          if (p > 0.72) revealStep(2);
+        } else if ((t -= SEG_TO_C2) < HOLD_C2) {
+          tx = TX_C2;
+          targetCrumb = 2;
+          revealStep(2);
+        } else if ((t -= HOLD_C2) < SEG_RETURN) {
+          const p = easeInOutCubic(t / SEG_RETURN);
+          tx = TX_C2 + (TX_START - TX_C2) * p;
+          targetCrumb = -1;
+        } else {
+          tx = TX_START;
+          targetCrumb = 0;
+        }
+      }
+
+      followMarkerWrap.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
+      setFollowTargetCrumb(targetCrumb);
+      followRafId = requestAnimationFrame(tick);
+    }
+
+    followRafId = requestAnimationFrame(tick);
+  }
+
+  /* ========================================================================
      7. Breadcrumbs Pixelated Wash Sweep Renderer (Scattered Orange Pixels)
      ======================================================================== */
   const ORANGE_PIXELS = ['#ffc355', '#f5b03e', '#e89b2d', '#ffd27a', '#eb9f34'];
@@ -546,15 +743,48 @@
         wash: { direction: dir, mode: 'wash', duration: 860 },
       };
     }
-    if (nextScene === 6) {
+    if (prevScene < 6 && nextScene === 6) {
       // Entering Our Solution: Small orange square in center expands into full orange slide!
       return { kind: 'square-expand', duration: 920, wash: null };
     }
-    if (prevScene === 6) {
-      // Leaving Our Solution: Orange slide collapses back into small orange square in center
+    if (prevScene === 6 && nextScene < 6) {
+      // Leaving Our Solution back to Intro/Quotes: Orange slide collapses back into center square
       return { kind: 'square-collapse', duration: 820, wash: null };
     }
-    if (prevScene >= 7 || nextScene >= 7) {
+    if (lo === 6 && hi === 7) {
+      // Our Solution (Orange) <-> Key Features: Horizontal Push
+      return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
+    }
+    if (lo === 7 && hi === 8) {
+      // Key Features <-> How it works (Orange): Vertical Push
+      return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
+    }
+    if (lo === 8 && hi === 9) {
+      // How it works <-> Village Pinning: Horizontal Push
+      return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
+    }
+    if (lo === 9 && hi === 10) {
+      // Village Pinning <-> Google Maps Scale Comparison: Vertical Push
+      return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
+    }
+    if (lo === 10 && hi === 11) {
+      // Google Maps Scale <-> 50% Gap: Full Pixelated Breadcrumbs Wash Sweep
+      return {
+        kind: forward ? 'wash-left' : 'wash-right',
+        duration: 880,
+        wash: { direction: dir, mode: 'wash', duration: 860 },
+      };
+    }
+    if (lo === 11 && hi === 12) {
+      // 50% Gap <-> The Breadcrumbs Solution Story: Vertical Push
+      return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
+    }
+    if (lo === 12 && hi === 13) {
+      // The Breadcrumbs Story <-> Why Breadcrumbs?: Horizontal Push
+      return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
+    }
+    if (prevScene >= 14 || nextScene >= 14) {
+      // Product <-> Evidence <-> Q&A Backups: Horizontal Push
       return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
     }
 
@@ -594,6 +824,7 @@
 
     // Stop previous slide-specific JS animations
     stopCoverAnimation();
+    stopFollowAnimation({ resetSteps: !isSceneChange && prevIndex === 26 && clamped !== 26 });
     stopAthletesAnimation();
     stopGpsTimer();
     clearSceneTransitionClasses();
@@ -633,6 +864,9 @@
       // Keep drone footage playing smoothly while Village scene exits, then pause after exit
       updateDroneScene(currentIndex, { keepPlayingDuringExit: prevSceneIdx === 3 });
       updateMagicNeedHeader(currentIndex);
+      updateSolutionBrandLayer(currentIndex);
+      updatePinningLayer(currentIndex);
+      updateGmapsLayer(currentIndex);
 
       sceneTransitionTimerId = setTimeout(() => {
         clearSceneTransitionClasses();
@@ -642,6 +876,9 @@
         if (SLIDE_TO_SCENE[currentIndex] !== 4) {
           gpsIconsRow.classList.remove('is-greyed', 'is-compact');
           setGpsPoint2(false);
+        }
+        if (currentIndex !== 26) {
+          stopFollowAnimation({ resetSteps: true });
         }
       }, duration);
     } else {
@@ -664,6 +901,9 @@
 
       updateDroneScene(currentIndex);
       updateMagicNeedHeader(currentIndex);
+      updateSolutionBrandLayer(currentIndex);
+      updatePinningLayer(currentIndex);
+      updateGmapsLayer(currentIndex);
     }
 
     // Kick off slide-specific animations (slight delay when arriving via a physical scene transition)
@@ -672,6 +912,8 @@
       startCoverAnimation();
     } else if (currentIndex === 3) {
       startAthletesAnimation(entryDelay);
+    } else if (currentIndex === 26) {
+      startFollowAnimation(entryDelay);
     } else if (currentIndex === 6 || currentIndex === 7) {
       // Force fresh color->grey run when arriving onto Slide 7 from another scene or via replay
       const replayGps = forceReplay || (currentIndex === 6 && prevIndex !== 7);
@@ -686,17 +928,18 @@
 
     // Update HUD, footer theme, progress bar, URL hash, and overview cards
     clearTimeout(footerThemeTimerId);
-    const isOrangeSlide = currentIndex === 12;
-    if (isSceneChange && isOrangeSlide) {
-      // Flip footer to dark right as the expanding orange square reaches the bottom edge
+    const isOrangeSlide = ORANGE_SLIDES.has(currentIndex);
+    const wasOrangeSlide = ORANGE_SLIDES.has(prevIndex);
+    if (isSceneChange && isOrangeSlide !== wasOrangeSlide) {
+      const flipDelay =
+        prevSceneIdx < 6 && nextSceneIdx === 6
+          ? 360
+          : prevSceneIdx === 6 && nextSceneIdx < 6
+            ? 120
+            : 260;
       footerThemeTimerId = setTimeout(() => {
-        slideFooter.classList.toggle('is-dark', currentIndex === 12);
-      }, 360);
-    } else if (isSceneChange && prevSceneIdx === 6) {
-      // Flip footer back to gray early as the orange square pulls inward from the bottom edge
-      footerThemeTimerId = setTimeout(() => {
-        slideFooter.classList.toggle('is-dark', currentIndex === 12);
-      }, 120);
+        slideFooter.classList.toggle('is-dark', ORANGE_SLIDES.has(currentIndex));
+      }, flipDelay);
     } else {
       slideFooter.classList.toggle('is-dark', isOrangeSlide);
     }
@@ -704,11 +947,23 @@
     const isBackup = slides[currentIndex].dataset.backup === 'true';
     const sequence = isBackup ? backupSlideIndices : mainSlideIndices;
     const sequencePosition = sequence.indexOf(currentIndex);
-    hudSection.textContent = SLIDE_META[currentIndex].section || (isOrangeSlide ? 'Our Solution' : 'Introduction');
+    const defaultSection =
+      currentIndex <= 11
+        ? 'Introduction'
+        : currentIndex <= 14
+          ? 'Our Solution'
+          : currentIndex <= 16
+            ? 'Key Features'
+            : 'How It Works';
+    hudSection.textContent = SLIDE_META[currentIndex].section || defaultSection;
     hudCounter.textContent = `${sequencePosition + 1} / ${sequence.length}${isBackup ? ' backups' : ''}`;
     prevBtn.disabled = currentIndex === 0;
-    nextBtn.disabled = isBackup ? currentIndex === backupSlideIndices[backupSlideIndices.length - 1] : currentIndex === lastMainIndex;
-    nextBtn.title = !isBackup && currentIndex === lastMainIndex ? 'End of main deck; press G for Q&A backups' : 'Next slide';
+    nextBtn.disabled = isBackup
+      ? currentIndex === backupSlideIndices[backupSlideIndices.length - 1]
+      : currentIndex === lastMainIndex;
+    nextBtn.title = !isBackup && currentIndex === lastMainIndex
+      ? 'End of main deck; press G for Q&A backups'
+      : 'Next slide (→ / Space)';
     progressBar.style.width = `${isBackup ? 100 : ((sequencePosition + 1) / mainSlideIndices.length) * 100}%`;
 
     const targetHash = `#slide-${currentIndex + 1}`;
@@ -727,7 +982,9 @@
     }
     const sequence = slides[currentIndex].dataset.backup === 'true' ? backupSlideIndices : mainSlideIndices;
     const nextIndex = sequence[sequence.indexOf(currentIndex) + 1];
-    if (nextIndex !== undefined) goToSlide(nextIndex);
+    if (nextIndex !== undefined) {
+      goToSlide(nextIndex);
+    }
   }
 
   function prevSlide() {
@@ -757,8 +1014,15 @@
       btn.type = 'button';
       btn.className = `overview-card${meta.backup ? ' is-backup' : ''}`;
       btn.dataset.slideIdx = String(idx);
+      const sectionLabel = meta.backup
+        ? 'Q&A BACKUP'
+        : meta.section
+          ? `MAIN / ${meta.section.toUpperCase()}`
+          : idx <= 11
+            ? 'MAIN / INTRODUCTION'
+            : 'MAIN / PRODUCT';
       btn.innerHTML = `
-        <span class="overview-card-section">${meta.backup ? 'Q&A BACKUP' : meta.section ? 'MAIN / EVIDENCE' : 'MAIN / INTRODUCTION'}</span>
+        <span class="overview-card-section">${sectionLabel}</span>
         <span class="overview-card-num">${String(idx + 1).padStart(2, '0')}</span>
         <span class="overview-card-title">${meta.title}</span>
         <span class="overview-card-note">${meta.note}</span>
