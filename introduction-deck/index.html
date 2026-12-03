@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=21" />
-  <link rel="stylesheet" href="research-slides.css?v=1" />
+  <link rel="stylesheet" href="research-slides.css?v=3" />
 </head>
 
 <body>
@@ -1024,150 +1024,58 @@
              SCENE 17: EVIDENCE — COMPETITION, ARCHITECTURE & IMPACT (Slides 35–37)
         ========================================================== -->
         <div class="scene scene-research" data-scene="17">
-          <section class="slide research-slide" data-slide="34" data-title="Competitive Analysis &amp; Differentiation"
-            aria-labelledby="research-competition-title">
-            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
-              WHY BREADCRUMBS <span class="research-status">MAIN / EVIDENCE</span></div>
-            <h2 id="research-competition-title">Indoor navigation <span>already exists.</span></h2>
-            <p class="research-deck">Our opportunity is the Village workflow.</p>
-            <div class="research-comparison"
-              aria-label="Documented competitor strengths and Breadcrumbs' proposed focus">
-              <article class="research-competitor">
-                <span class="research-card-index">01 / DOCUMENTED</span>
-                <h3>Google Maps</h3>
-                <p>Indoor maps at<br>supported venues</p>
-                <a class="research-card-source" href="https://support.google.com/maps/answer/2803784?hl=en"
-                  target="_blank" rel="noopener noreferrer">Google documentation <span
-                    aria-hidden="true">&#8599;</span></a>
-              </article>
-              <article class="research-competitor">
-                <span class="research-card-index">02 / DOCUMENTED</span>
-                <h3>Eyedog</h3>
-                <p>Photo-landmark<br>directions</p>
-                <a class="research-card-source" href="https://eyedog.us/" target="_blank"
-                  rel="noopener noreferrer">Eyedog product overview <span aria-hidden="true">&#8599;</span></a>
-              </article>
-              <article class="research-competitor">
-                <span class="research-card-index">03 / DOCUMENTED</span>
-                <h3>Mappedin</h3>
-                <p>Step-free +<br>access-aware routes</p>
-                <a class="research-card-source" href="https://www.mappedin.com/wayfinding/" target="_blank"
-                  rel="noopener noreferrer">Mappedin wayfinding <span aria-hidden="true">&#8599;</span></a>
-              </article>
-              <article class="research-competitor research-competitor-focus">
-                <span class="research-card-index">04 / PROPOSED FOCUS</span>
-                <h3>Breadcrumbs</h3>
-                <p>Organizer-verified<br>updates for temporary<br>Village amenities</p>
-              </article>
+          <section class="slide research-slide research-main research-positioning" data-slide="34"
+            data-title="Competitive Analysis &amp; Differentiation" aria-labelledby="research-competition-title">
+            <h2 id="research-competition-title" class="anim-rise">Made for the <span>Village.</span></h2>
+            <div class="village-fit anim-rise-soft">
+              <table aria-describedby="village-fit-key">
+                <caption class="research-sr-only">Breadcrumbs design scope compared with documented vendor support. Different focus is not a claim of technical inability; unverified is not unavailable.</caption>
+                <colgroup><col class="fit-feature"><col class="fit-ours"><col><col><col></colgroup>
+                <thead><tr><th scope="col"><span class="research-sr-only">Capability</span></th><th scope="col">Breadcrumbs<small>Our design</small></th><th scope="col">Eyedog</th><th scope="col">Mappedin</th><th scope="col">Google<br>Maps</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Village-first experience</th><td><span class="fit-symbol" role="img" aria-label="In Breadcrumbs design">&#10003;</span></td><td><span class="fit-symbol fit-different" role="img" aria-label="Different product focus">&#215;</span></td><td><span class="fit-symbol fit-different" role="img" aria-label="Different product focus">&#215;</span></td><td><span class="fit-symbol fit-different" role="img" aria-label="Different product focus">&#215;</span></td></tr>
+                  <tr><th scope="row">Temporary venue updates</th><td><span class="fit-symbol" role="img" aria-label="In Breadcrumbs design">&#10003;</span></td><td><span class="fit-symbol" role="img" aria-label="Documented support">&#10003;</span></td><td><span class="fit-symbol" role="img" aria-label="Documented support">&#10003;</span></td><td><span class="fit-symbol fit-unknown" role="img" aria-label="Not verified for temporary indoor venue updates">&mdash;</span></td></tr>
+                  <tr><th scope="row">Photo / landmark guidance</th><td><span class="fit-symbol" role="img" aria-label="In Breadcrumbs design">&#10003;</span></td><td><span class="fit-symbol" role="img" aria-label="Documented support">&#10003;</span></td><td><span class="fit-symbol" role="img" aria-label="Documented support">&#10003;</span></td><td><span class="fit-symbol fit-unknown" role="img" aria-label="Indoor photo-led guidance not verified">&mdash;</span></td></tr>
+                  <tr><th scope="row">Community + organizer review</th><td><span class="fit-symbol" role="img" aria-label="In Breadcrumbs design">&#10003;</span></td><td><span class="fit-symbol fit-unknown" role="img" aria-label="Combined workflow not verified">&mdash;</span></td><td><span class="fit-symbol fit-unknown" role="img" aria-label="Combined workflow not verified">&mdash;</span></td><td><span class="fit-symbol fit-unknown" role="img" aria-label="Private organizer-reviewed directions not verified">&mdash;</span></td></tr>
+                  <tr><th scope="row">Accessibility support</th><td><span class="fit-symbol" role="img" aria-label="In Breadcrumbs design">&#10003;</span></td><td><span class="fit-symbol" role="img" aria-label="Documented support">&#10003;</span></td><td><span class="fit-symbol" role="img" aria-label="Documented support">&#10003;</span></td><td><span class="fit-symbol" role="img" aria-label="Documented support, including accessible-place information">&#10003;</span></td></tr>
+                  <tr><th scope="row">Multiple languages</th><td><span class="fit-symbol" role="img" aria-label="In Breadcrumbs design">&#10003;</span></td><td><span class="fit-symbol" role="img" aria-label="Documented language configuration">&#10003;</span></td><td><span class="fit-symbol" role="img" aria-label="Documented multilingual support">&#10003;</span></td><td><span class="fit-symbol" role="img" aria-label="Documented multilingual support">&#10003;</span></td></tr>
+                  <tr><th scope="row">Accreditation-aware access</th><td><span class="fit-symbol" role="img" aria-label="In Breadcrumbs design">&#10003;</span></td><td><span class="fit-symbol fit-unknown" role="img" aria-label="Games credential integration not verified">&mdash;</span></td><td><span class="fit-symbol fit-unknown" role="img" aria-label="Access-aware routing exists; Games credential integration not verified">&mdash;</span></td><td><span class="fit-symbol fit-unknown" role="img" aria-label="Games credential integration not verified">&mdash;</span></td></tr>
+                </tbody>
+              </table>
             </div>
-            <p class="research-takeaway"><span aria-hidden="true">&#8594;</span> A focused operating model. <strong>Not
-                a feature-uniqueness claim.</strong></p>
-            <div class="research-footnote"><span>Public product documentation, not comparative product
-                testing.</span><span>Research / 01</span></div>
+            <p id="village-fit-key" class="village-fit-key"><span>&#10003; Design scope / documented support</span><span>&#215; Different focus</span><span>&mdash; Not verified</span></p>
           </section>
 
-          <section class="slide research-slide" data-slide="35" data-title="Underlying Data, Technology &amp; Privacy"
-            aria-labelledby="research-data-title">
-            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
-              UNDERLYING DATA &amp; TECHNOLOGY <span class="research-status">PROPOSED ARCHITECTURE</span></div>
-            <h2 id="research-data-title">Trusted data. <span>Clear boundaries.</span></h2>
-            <p class="research-deck">From organizer knowledge to athlete guidance.</p>
-            <div class="research-flow" role="group"
-              aria-label="Organizer changes and community reports go to review, then published venue data, access checks, athlete navigation, and limited on-device storage.">
-              <svg class="research-flow-lines" viewBox="0 0 794 230" fill="none" aria-hidden="true">
-                <defs>
-                  <marker id="research-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6"
-                    markerHeight="6" orient="auto-start-reverse">
-                    <path d="M1 1L8 5L1 9" stroke="#ffc355" stroke-width="1.5" fill="none" />
-                  </marker>
-                </defs>
-                <g stroke="#ffc355" stroke-width="1.5" marker-end="url(#research-flow-arrow)">
-                  <path d="M198 30H232V75H270" />
-                  <path d="M198 109H232V75" />
-                  <path d="M486 75H566" />
-                  <path d="M680 111V157" />
-                  <path d="M566 193H486" />
-                  <path d="M270 193H198" />
-                </g>
-              </svg>
-              <div class="research-flow-node research-flow-organizer">
-                <h3>Organizer</h3>
-                <p>Dashboard updates</p>
-              </div>
-              <div class="research-flow-node research-flow-community">
-                <h3>Community reports</h3>
-                <p>Suggestions, not live edits</p>
-              </div>
-              <div class="research-flow-node research-flow-review"><span class="research-node-label">CONTENT
-                  BOUNDARY</span>
-                <h3>Review + verify</h3>
-                <p>Venue reviewers approve</p>
-              </div>
-              <div class="research-flow-node research-flow-published">
-                <h3>Published venue data</h3>
-                <p>Maps, photos, route steps<br>Version + review date</p>
-              </div>
-              <div class="research-flow-node research-flow-access"><span class="research-node-label">PERMISSION
-                  BOUNDARY</span>
-                <h3>Access check</h3>
-                <p>Role, zone + expiry</p>
-              </div>
-              <div class="research-flow-node research-flow-athlete">
-                <h3>Athlete navigation</h3>
-                <p>Only permitted information</p>
-              </div>
-              <div class="research-flow-node research-flow-local">
-                <h3>On device</h3>
-                <p>Settings + optional<br>public cache only</p>
-              </div>
+          <section class="slide research-slide research-main research-magic" data-slide="35"
+            data-title="Underlying Data, Technology &amp; Privacy" aria-labelledby="research-data-title">
+            <h2 id="research-data-title" class="anim-rise">Helpful data. <span>Handled with care.</span></h2>
+            <div class="data-illustration anim-pop" aria-hidden="true">
+              <svg class="data-art-map" viewBox="0 0 174 122" fill="none"><rect x="1" y="1" width="172" height="120" rx="8" fill="#383838" stroke="#969696"/><path d="M18 18H73V53H112V18H156V102H97V73H58V102H18Z M73 18V39 M18 53H38 M131 53H156 M97 102V86" stroke="#d0d0d0" stroke-width="2"/><path d="M36 86V65H84V55H134" stroke="#ffc355" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/></svg>
+              <img class="data-art-photo" src="assets/landmark-elevator.png" alt="" />
+              <svg class="data-art-shield" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="#2d2d2d" stroke="#ffc355" stroke-width="1.5"/><path d="M32 14L45 20V31C45 42 32 50 32 50C32 50 19 42 19 31V20Z" stroke="#ffc355" stroke-width="2"/><path d="M25 31L30 36L39 26" stroke="#ffc355" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="data-art-tip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4H19V16H10L5 20Z M9 8H15 M9 12H13" stroke="currentColor" stroke-width="1.5"/></svg>Shared directions</span>
+              <img class="data-art-crumb" src="assets/crumb-gold.svg" alt="" />
             </div>
-            <div class="research-principles"><span>Reports never publish directly.</span><span>No credentials in browser
-                storage.</span></div>
-            <div class="research-footnote"><span>Production model proposed; product demo presented
-                separately.</span><span>Sources: <a href="https://info.mappedin.com/indoor-map-editor" target="_blank"
-                  rel="noopener noreferrer">S6</a> / <a
-                  href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank"
-                  rel="noopener noreferrer">S11</a> / <a
-                  href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" target="_blank"
-                  rel="noopener noreferrer">S12</a></span></div>
+            <ul class="data-principles">
+              <li class="anim-stagger" style="--stagger: 0;"><h3>Guide with <span>familiar places.</span></h3><p>Indoor maps + landmark photos.</p></li>
+              <li class="anim-stagger" style="--stagger: 1;"><h3>Helpful tips. <span>Trusted updates.</span></h3><p>Shared directions, checked by organizers.</p></li>
+              <li class="anim-stagger" style="--stagger: 2;"><h3>Keep personal details <span>private.</span></h3><p>Use less personal data.</p></li>
+              <li class="anim-stagger" style="--stagger: 3;"><h3>Right places. <span>Right people.</span></h3><p>Accessible routes. The right view for each role.</p></li>
+            </ul>
           </section>
 
-          <section class="slide research-slide" data-slide="36" data-title="Measuring Social Impact"
-            aria-labelledby="research-impact-title">
-            <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
-              MEASURING SOCIAL IMPACT <span class="research-status">PROPOSED PILOT METRICS</span></div>
-            <h2 id="research-impact-title">Measure <span>independence.</span></h2>
-            <p class="research-deck">Not just downloads. No outcome results claimed.</p>
-            <div class="research-impact-grid">
-              <article class="research-impact-card"><span class="research-card-index">01 / EFFICIENCY</span>
-                <h3>Find it faster</h3>
-                <p>Time to destination</p>
-              </article>
-              <article class="research-impact-card"><span class="research-card-index">02 / INDEPENDENCE</span>
-                <h3>Go independently</h3>
-                <p>Completion without<br>wayfinding help</p>
-              </article>
-              <article class="research-impact-card"><span class="research-card-index">03 / INCLUSION</span>
-                <h3>Step-free access</h3>
-                <p>Verified route completion</p>
-              </article>
-              <article class="research-impact-card research-impact-wide"><span class="research-card-index">04 /
-                  CONFIDENCE</span>
-                <h3>Feel confident</h3>
-                <p>Confidence before <span aria-hidden="true">&#8594;</span><span class="research-sr-only">compared
-                    with</span> after</p>
-              </article>
-              <article class="research-impact-card research-impact-wide"><span class="research-card-index">05 /
-                  RELIABILITY</span>
-                <h3>Trust the information</h3>
-                <p>Accuracy + update time</p>
-              </article>
-            </div>
-            <div class="research-footnote"><span>Travel time and physical access require a later, permissioned field
-                pilot.</span><span>Sources: <a href="https://www.nist.gov/programs-projects/usability-testing"
-                  target="_blank" rel="noopener noreferrer">S9</a> / <a
-                  href="https://www.access-board.gov/ada/chapter/ch04/" target="_blank"
-                  rel="noopener noreferrer">S10</a></span></div>
+          <section class="slide research-slide research-main research-journeys" data-slide="36"
+            data-title="Measuring Social Impact" aria-labelledby="research-impact-title">
+            <h2 id="research-impact-title" class="anim-rise">More confidence.<br><span>More independence.</span></h2>
+            <figure class="impact-athlete anim-pop"><div class="impact-portrait"><img class="imagine-portrait-img" src="assets/story-alex.png" alt="The athlete persona from the preceding Village journey" /></div><figcaption>Your Village. Your way.</figcaption></figure>
+            <svg class="impact-trail" viewBox="0 0 906.6667 510" fill="none" aria-hidden="true"><path d="M342 362C394 386 369 319 407 303C446 288 385 251 417 223C439 204 416 185 430 170" stroke="#969696" stroke-width="1.5" stroke-dasharray="3 8"/></svg>
+            <ol class="impact-benefits">
+              <li class="anim-stagger" style="--stagger: 0;"><img src="assets/crumb-gold.svg" alt="" /><span>Less time searching</span></li>
+              <li class="anim-stagger" style="--stagger: 1;"><img src="assets/crumb-gold.svg" alt="" /><span>Find your own way</span></li>
+              <li class="anim-stagger" style="--stagger: 2;"><img src="assets/crumb-gold.svg" alt="" /><span>Complete an accessible journey</span></li>
+              <li class="anim-stagger" style="--stagger: 3;"><img src="assets/crumb-gold.svg" alt="" /><span>Feel ready to explore</span></li>
+              <li class="anim-stagger" style="--stagger: 4;"><img src="assets/crumb-gold.svg" alt="" /><span>Directions you can trust</span></li>
+            </ol>
           </section>
         </div>
 
@@ -1366,7 +1274,7 @@
     </div>
   </main>
 
-  <script src="app.js?v=21"></script>
+  <script src="app.js?v=22"></script>
 </body>
 
 </html>

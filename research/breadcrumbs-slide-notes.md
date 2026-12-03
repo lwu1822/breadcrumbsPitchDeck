@@ -1,21 +1,47 @@
 # Breadcrumbs: Presenter Notes
 
-New main slides: 14-16. Backups: 17-18. Source IDs resolve in
-`breadcrumbs-evidence.md`. These additions do not modify Lexi's demo.
-Target total for new main section: 2 minutes; rehearse rather than assume timing.
+Current deck: main slides 35-37 (originally 14-16); backups 38-39
+(originally 17-18). Teammates added product and athlete-journey slides before
+this section. Source IDs resolve in `breadcrumbs-evidence.md`.
+Target total: about two minutes; timing requires rehearsal. The existing demo
+and all teammate content are unchanged.
 
-## 14. Competitive Analysis & Differentiation (35 seconds)
+## 35. Competitive Analysis & Differentiation (40 seconds)
 
-Message: existing products have real strengths; our proposed value is workflow fit.
-Visual: three documented competitors beside a gold Breadcrumbs proposed-focus card.
-Sources: S1, S3, S5; broader comparison S2, S4, S6-S8.
+Headline: **Made for the Village.**
+Message: our proposed differentiation is the Olympic/Paralympic Village experience
+and organizer/community workflow, not exclusive navigation technology.
+Visual: seven-row comparison table with a gold Breadcrumbs column. "Our design"
+means intended scope, not implemented production features. Checkmarks in competitor
+columns mean documented support; X means different primary product focus, not
+technical inability; a dash means not verified, not unavailable.
+Sources: S1-S8, S13-S15 and the team's prior-assignment summary.
 
-Script: "Our research shows that indoor navigation, photo directions, and
-accessible routes already exist. Google Maps supports indoor maps at selected
-venues; Eyedog uses photo-landmark directions; and Mappedin supports step-free and
-access-aware routing. Our proposed focus is the Village workflow: keeping temporary
-amenities discoverable through organizer-verified updates. We're testing that fit,
-not claiming we invented these features or proved superiority."
+Script: "Breadcrumbs brings these design choices together around the Olympic
+and Paralympic Village. Other platforms already offer valuable visual,
+accessibility, and language features. Our focus is the whole Village experience:
+changing amenities, shared directions checked by organizers, and information
+matched to Games credentials. The gold column shows our design scope. A dash
+means we could not verify the same workflow in the sources, not that a competitor
+cannot provide it."
+
+Comparison detail: Eyedog has established hospital deployments, photo sequences,
+barrier-free configurations, and managed updates (S3-S4). QR entry is reported in
+the team's prior assignment; it is not an exclusive feature or a newly tested
+claim. Mappedin's B2B buyers are venue operators; its end users include visitors.
+Mappedin also documents visual previews, temporary locations, and editing (S5-S6).
+Google's broad outdoor use and free individual access come from the team's summary;
+this slide does not make a price comparison. Public contributions are documented
+by Google (S2). Photographs, accessibility, temporary updates, and permission-aware
+navigation are not claimed to be unique to Breadcrumbs.
+
+Cell-level definitions and sources are in the evidence matrix. Google has
+accessibility information and multilingual support: keep its checks. Eyedog and
+Mappedin support changing routes; Mappedin also documents pop-up locations.
+Photo/landmark guidance groups related approaches without equating Eyedog's photo
+sequence with Mappedin's RealView/landmarks. Accreditation here means Games
+credential integration, not generic access-aware routing. Do not present dashes
+as proven missing features, or the gold checks as completed implementation.
 
 - **Why not buy an existing platform?** A real pilot should compare adapting
   one with an independent implementation. The prototype tests workflow/experience;
@@ -27,20 +53,41 @@ not claiming we invented these features or proved superiority."
 
 Rubric: Innovation & Real-World Feasibility; Overall Presentation.
 
-## 15. Underlying Data, Technology & Privacy (45 seconds)
+## 36. Underlying Data, Technology & Privacy (40 seconds)
 
-Message: content review and permission checks are separate trust boundaries.
-Visual follows organizer/community inputs -> review -> versioned data -> access
-check -> athlete navigation -> bounded on-device storage. Read the lower row
-right to left, following the arrows. Sources: S6, S11-S12.
+Headline: **Helpful data. Handled with care.**
+Message: use useful place information, review shared contributions, minimize
+personal information, and respect accessibility and access permissions.
+Visual: familiar map/photo/directions imagery beside four plain-language
+principles, without a technical process diagram or backend terminology.
+Sources: S6, S10-S12.
 
-Script: "Lexi's demo shows the experience. This diagram explains the proposed
-operating model behind it. Organizer changes and community reports enter review
-rather than publishing directly. Approved maps, photographs, and route steps are
-versioned. Requests for restricted information would be checked against operator-issued
-permissions. On-device storage would be limited to settings and an optional
-non-sensitive public cache, not credentials. This is a proposed architecture,
-not a claim that we deployed the backend."
+Script: "We want data to make the Village easier to navigate, not make athletes
+feel watched. Maps and familiar photographs help people recognize where to go.
+Shared directions become more useful when organizers check them. Our design
+minimizes personal information and matches map visibility to each person's access,
+while supporting accessible journeys and venue security. These are responsible
+design choices behind the experience, not a claim of a deployed or audited backend."
+
+Assignment 7 was referenced but no attachment or original data inventory was
+accessible in this thread/workspace. This wording uses the existing documented
+project inventory/privacy principles; do not claim it quotes or independently
+checks that unavailable assignment.
+
+Technical explanation for Q&A: authorized digital floor plans and photo/route
+contributions enter review, not direct publication. Approved venue data would
+carry versions, owners, review dates, and recheck/expiry conditions. Production
+requests need trusted issuer permissions and server-side venue/zone/expiry checks
+before restricted geometry, images, or instructions are returned. Organizer/
+administrator publishing authority is distinct from athlete/coach/volunteer views.
+Physical entry rules remain authoritative; hiding a pin is not access enforcement.
+
+Privacy: minimize athlete identity data and routine movement histories. Keep
+credentials/session identifiers out of browser local storage; optional storage
+is for non-sensitive settings and a bounded public cache only. Restricted data
+stays online-only in the proposed pilot model. These are design safeguards to
+reconcile with the team's privacy plan, not audited guarantees. Accessibility
+requires venue validation as well as readable/usable interface design.
 
 - **Is it implemented?** The interactive demo exists; infrastructure and controls
   here are proposed. Do not imply production deployment.
@@ -53,18 +100,37 @@ not a claim that we deployed the backend."
 
 Rubric: Technical Execution & MVP Prototype; Innovation & Real-World Feasibility.
 
-## 16. Measuring Social Impact (40 seconds)
+## 37. Measuring Social Impact (35 seconds)
 
-Message: define community outcomes before claiming improvement.
-Visual: five labeled evaluation dimensions, not fabricated result charts.
-Sources: S9-S10. Exact definitions, denominators, and limitations are in evidence notes.
+Headline: **More confidence. More independence.**
+Message: the intended benefit is an athlete who can explore on their own terms.
+Visual: reuse the preceding journey's illustrative athlete persona and portrait
+crop, alongside five breadcrumb-linked aspirations. This is not a new participant
+photograph, testimonial, or evidence of a completed pilot.
+Sources: S9-S10. Exact denominators and methods remain in evidence notes.
 
-Script: "Our intended impact is greater independence, not just more app usage.
-A future pilot would measure task time, completion without wayfinding help,
-verified step-free completion, confidence, and information accuracy. We would
-also track how quickly confirmed changes reach users. These are proposed measures,
-not completed results. Our demo can help evaluate interaction and comprehension;
-real navigation and accessibility outcomes would need a later permissioned field pilot."
+Script: "We want athletes to spend less time searching and more time feeling at
+home in the Village: finding their own way, completing accessible journeys,
+feeling ready to explore, and trusting the directions they receive. Those five
+benefits shape our proposed pilot measures. We would track journey time, independent
+and accessible completion, confidence, and information accuracy and update speed.
+These are goals to evaluate, not improvements we have already measured."
+
+| On-slide aspiration | Proposed operational measure |
+| --- | --- |
+| Less time searching | Comparable-task completion time, with failures reported separately. |
+| Find your own way | Completed tasks without unplanned wayfinding assistance / attempts. |
+| Complete an accessible journey | Completion of appropriately verified accessible tasks; step-free tasks are one defined subset, not a universal certification. |
+| Feel ready to explore | Consistent before/after confidence question; not proof of safety. |
+| Directions you can trust | Correct/current audited instructions plus change-to-publication time, pending count, and oldest unresolved issue. |
+
+No results or improvement percentages are claimed. Physical travel and accessibility
+outcomes need a later permissioned field pilot; a screen prototype can inform
+interaction and comprehension. Agree targets/baselines with intended users and the
+operator before collecting data. Preserve normal assistive devices/agreed support.
+The visible pilot/status footer has been removed at the team's request. The five
+benefits remain aspirations; no measurements, participant results, or effect sizes
+are represented by the portrait or slide language.
 
 - **Have outcomes improved?** Not quantitatively established here. Interviews
   support the need; the demo explores the experience; this is an evaluation plan.
@@ -75,10 +141,10 @@ real navigation and accessibility outcomes would need a later permissioned field
   evidence distinct from physical route performance.
 
 Rubric: Problem Discovery & Social Impact; Innovation & Real-World Feasibility.
-Normal pitch progression ends here in the currently available local deck.
+Normal pitch progression ends at slide 37 in the current local deck.
 Press G to choose a backup. Coordinate the handoff to the team's other sections.
 
-## 17. Real-World Implementation & Operational Feasibility (Backup)
+## 38. Real-World Implementation & Operational Feasibility (Backup)
 
 Message: after adoption, someone must authorize, capture, validate, publish, and
 maintain the content. Roles are responsibilities, not headcount estimates.
@@ -100,7 +166,7 @@ and a staff fallback, not assumed floor-plan or accreditation access."
 
 Rubric: Innovation & Real-World Feasibility; thoughtful Q&A.
 
-## 18. Key Risks & Mitigation Strategies (Backup)
+## 39. Key Risks & Mitigation Strategies (Backup)
 
 Message: named owners and residual risks are more useful than a "secure" label.
 Visual groups eight risks into content trust, access/privacy, continuity/inclusion,
@@ -125,9 +191,9 @@ Rubric: Innovation & Real-World Feasibility; Overall Presentation.
 ## Delivery and Navigation
 
 - Main additions: ~2:00. Backups have no allotted main-pitch time.
-- Arrow/Space navigation stops at slide 16; G opens all slides, including backups.
+- Arrow/Space navigation stops at slide 37; G opens all slides, including backups.
 - End returns to the last main slide; Home returns to the cover.
-- Direct links: #slide-14 through #slide-18. Backups are visibly labeled.
+- Direct links: #slide-35 through #slide-39. Backups are visibly labeled.
 - Use actual existing business/progress/closing material; no replacement was
   invented for externally held teammate content.
 - Suggested full pitch: introduction/discovery 2:15; demo 2:30; new section 2:00;

@@ -105,3 +105,57 @@
 .overview-card-section { display: block; margin-bottom: 6px; color: var(--gold); font-size: 9px; letter-spacing: 1px; font-weight: 700; }
 .overview-card.is-backup.is-current { border-color: var(--gold); }
 .presenter-hud:focus-within { opacity: 1; pointer-events: auto; }
+
+/* Main-slide storytelling follows the existing feature and athlete scenes.
+   Scope every override to the main slides so Q&A styling remains unchanged. */
+.research-main { padding: 0; background: var(--bg-slide); }
+/* Preserve the fixed stage width before scaling on narrow viewports. */
+.stage-shell:has(.research-main.is-active) { flex-shrink: 0; }
+.slide-stage:has(.research-main.is-active) .footer-course,
+.slide-stage:has(.research-main.is-active) .footer-date { display: none; }
+.research-main h2 {
+  position: absolute;
+  left: 66px;
+  top: 49px;
+  margin: 0;
+  font: 400 36px/1.15 var(--font-display);
+  letter-spacing: 0;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, .25);
+}
+.research-main h3, .research-main p { margin: 0; }
+.research-positioning h2 { left: 0; width: 100%; text-align: center; }
+.village-fit { position: absolute; left: 56px; right: 56px; top: 125px; }
+.village-fit table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.fit-feature { width: 35%; }
+.fit-ours { background: rgba(255, 195, 85, .085); }
+.village-fit thead th { height: 57px; padding: 0 5px 10px; color: #e5e5e5; font: 400 18px/1.15 var(--font-display); vertical-align: middle; }
+.village-fit thead th:nth-child(2) { color: var(--gold); font-size: 18px; font-weight: 600; }
+.village-fit thead small { display: block; margin-top: 5px; color: #c5c5c5; font: 400 11px/1.2 var(--font-body); }
+.village-fit tbody tr { height: 35px; border-top: 1px solid #4c4c4c; }
+.village-fit tbody th { padding: 5px 12px 5px 0; color: #e5e5e5; font-size: 16px; line-height: 1.2; font-weight: 400; text-align: left; }
+.village-fit td { text-align: center; vertical-align: middle; }
+.fit-symbol { color: #dedede; font-size: 23px; line-height: 1; }
+.village-fit td:first-of-type .fit-symbol { color: var(--gold); font-weight: 700; }
+.fit-different, .fit-unknown { color: #aaa; font-size: 22px; }
+.research-main .village-fit-key { position: absolute; left: 66px; right: 56px; bottom: 54px; display: flex; justify-content: space-between; color: #bdbdbd; font-size: 11px; line-height: 1.3; }
+
+.data-illustration { position: absolute; left: 66px; top: 156px; width: 292px; height: 254px; }
+.data-art-map { position: absolute; left: 9px; top: 12px; width: 174px; height: 122px; transform: rotate(-7deg); }
+.data-art-photo { position: absolute; left: 106px; top: 112px; width: 157px; height: 112px; object-fit: cover; border: 4px solid #e5e5e5; border-radius: 4px; transform: rotate(6deg); }
+.data-art-shield { position: absolute; right: 12px; top: 0; width: 62px; height: 62px; }
+.data-art-tip { position: absolute; left: 2px; bottom: 0; display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #737373; border-radius: 9px 9px 9px 0; background: var(--bg-slide); color: #e5e5e5; font-size: 17px; }
+.data-art-tip svg { width: 21px; height: 21px; color: var(--gold); }
+.data-art-crumb { position: absolute; right: -5px; bottom: 11px; width: 17px; height: 17px; transform: rotate(12deg); }
+.data-principles { position: absolute; left: 405px; right: 50px; top: 145px; list-style: none; display: flex; flex-direction: column; gap: 22px; }
+.data-principles h3 { font: 400 23px/1.2 var(--font-display); }
+.data-principles h3 span { color: var(--gold); }
+.data-principles p { margin-top: 7px; color: #c5c5c5; font-size: 16px; line-height: 1.35; }
+
+.research-journeys h2 { top: 42px; }
+.impact-athlete { position: absolute; left: 81px; top: 156px; width: 260px; margin: 0; }
+.impact-portrait { position: relative; width: 235px; height: 235px; margin: 0 auto; border-radius: 21px; overflow: hidden; }
+.impact-athlete figcaption { margin-top: 18px; text-align: center; color: var(--gold); font-size: 22px; }
+.impact-trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.impact-benefits { position: absolute; left: 417px; top: 157px; right: 44px; list-style: none; display: flex; flex-direction: column; gap: 28px; }
+.impact-benefits li { display: flex; align-items: center; gap: 19px; min-height: 26px; font: 400 22px/1.2 var(--font-body); }
+.impact-benefits img { width: 18px; height: 18px; flex: none; transform: rotate(12deg); }

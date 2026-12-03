@@ -39,9 +39,9 @@
     { title: 'Use Breadcrumbs for Ramp', note: 'Following indoor visual breadcrumbs', section: 'User Journey' },
     { title: 'Enjoy Your Meal', note: 'Phone slides away in dining hall', section: 'User Journey' },
     { title: 'Send Breadcrumbs to Friends', note: 'Placeholder for sharing flow', section: 'User Journey' },
-    { title: 'Competitive Analysis & Differentiation', note: 'Documented strengths; proposed Village workflow', section: 'Evidence' },
-    { title: 'Underlying Data, Technology & Privacy', note: 'Proposed architecture, verification and access boundaries', section: 'Evidence' },
-    { title: 'Measuring Social Impact', note: 'Proposed pilot metrics, not measured outcomes', section: 'Evidence' },
+    { title: 'Competitive Analysis & Differentiation', note: 'Village fit; design scope and documented support', section: 'Evidence' },
+    { title: 'Underlying Data, Technology & Privacy', note: 'Responsible data, privacy and appropriate access', section: 'Evidence' },
+    { title: 'Measuring Social Impact', note: 'Independence, confidence and accessible journeys', section: 'Evidence' },
     { title: 'Real-World Implementation & Operational Feasibility', note: 'Permissions, content ownership and maintenance', section: 'Q&A', backup: true },
     { title: 'Key Risks & Mitigation Strategies', note: 'Safeguards, accountable owners and residual risks', section: 'Q&A', backup: true },
   ];

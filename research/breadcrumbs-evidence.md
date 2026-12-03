@@ -20,8 +20,19 @@ not hands-on competitor testing, user research, or procurement due diligence.
 | S10 | U.S. Access Board, Accessible Routes: https://www.access-board.gov/ada/chapter/ch04/ | Physical accessibility includes surfaces, slopes, clearances, doors, ramps, and lifts. | Step-free is not a complete accessibility determination or certification. |
 | S11 | OWASP, Authorization: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html | Least privilege, deny by default, validate every request. | Recommended production controls, not implemented or audited controls in the demo. |
 | S12 | OWASP, HTML5 Security: https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html | Avoid sensitive information and session identifiers in browser local storage. | On-device storage is not inherently private, trusted, or inaccessible to scripts. |
+| S13 | Mappedin, Accessibility: https://www.mappedin.com/accessibility/ | Describes step-free routes, RealView, and search/place names in multiple languages. | Vendor-described support, not identical feature availability in every deployment. |
+| S14 | Google, Accessibility: https://support.google.com/maps/answer/6396990?hl=en | Accessible-place information, accessible-transit options, and assistive-technology support. | Not proof of an independently verified accessible indoor Village route. |
+| S15 | Google, Languages: https://support.google.com/maps/answer/63471?hl=en | Map/navigation language can be changed. | Not proof that every temporary venue's content is translated. |
 
 ## Competitive Interpretation
+
+Team-provided context (December 2, 2026): the previous assignment describes
+Eyedog QR entry in permanent facilities, Mappedin's B2B venue focus, Google's
+general-purpose outdoor use/free individual access, and Breadcrumbs' Village-specific
+experience. The original assignment is not linked here; QR entry is attributed to
+that summary rather than represented as newly tested. Reconciled slide copy
+retains documented competitor strengths and does not treat accessibility,
+visual navigation, temporary updates, or access-aware routing as exclusive.
 
 | Product | Documented strength | What this review does not establish |
 | --- | --- | --- |
@@ -35,6 +46,28 @@ Positioning: **organizer-verified updates for temporary Village amenities**.
 This is a workflow-fit hypothesis, not a feature-uniqueness claim. "Not established"
 must not become a "No" cell. A photo, 360 preview, and guided photo sequence are
 different capabilities. A map permission does not grant physical entry.
+
+### Comparison Table Definitions
+
+The Breadcrumbs column is explicitly labeled **Our design**: checks describe
+intended scope, not a production capability audit. Competitor checks indicate
+documented support. X is used only for a different published product focus;
+it does not mean technically impossible. Dash means the particular feature/
+workflow was not established, never a proven absence.
+
+| Row | Breadcrumbs design | Eyedog | Mappedin | Google Maps |
+| --- | --- | --- | --- | --- |
+| Village-first experience | In scope | Different focus: hospitals (S3-S4) | Different focus: cross-sector venues (S5-S6) | Different focus: general-purpose maps (S1) |
+| Temporary venue updates | In scope | Temporary reroutes/closures (S4) | Short-term locations and closures (S6) | Private indoor event workflow not verified; public place edits exist (S2) |
+| Photo / landmark guidance | In scope | Photo sequences (S3) | Landmarks and RealView (S5, S13) | Indoor guided-photo workflow not verified; photos exist (S1) |
+| Community + organizer review | In scope | Combined workflow not verified | Combined workflow not verified | Public contributions exist (S2); venue-owned review of private route directions not verified |
+| Accessibility support | In scope | Barrier-free configuration (S4) | Step-free features (S5, S13) | Accessibility info/features (S14), not equivalent indoor field validation |
+| Multiple languages | In scope | Language-based route configuration (S4) | Multilingual content (S13) | Language settings (S15) |
+| Accreditation-aware access | In scope | Games credential integration not verified | Generic access-aware routing exists (S5); Games credential integration not verified | Games credential integration not verified |
+
+S13-S15 were checked in a focused December 2 accuracy pass so known competitor
+accessibility/language support was not selectively omitted. The team's Assignment 7
+attachment was unavailable; no claim of reviewing that original document is made.
 
 ## Proposed Impact Evaluation (No Results)
 
