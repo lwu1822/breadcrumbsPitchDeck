@@ -50,7 +50,7 @@
     { title: 'Path to Profitability at 20 Venues.', note: 'Animated Revenue vs. Costs growth chart', section: 'Financials' },
     { title: 'Beyond the Games', note: 'LA28 wave in + advancing perspective breadcrumb path', section: 'Beyond the Games' },
     { title: 'Thank You!', note: 'Colorful LA28 wave masked inside THANK YOU!', section: 'Closing' },
-    { title: 'Breadcrumbs — Closing Cover', note: 'Full-circle animated cover trail', section: 'Closing' },
+    { title: 'Breadcrumbs — Closing Loop', note: '10s cover -> upward app phone carousel loop for Q&A', section: 'Closing' },
     { title: 'Real-World Implementation & Operational Feasibility', note: 'Permissions, content ownership and maintenance', section: 'Q&A', backup: true },
     { title: 'Key Risks & Mitigation Strategies', note: 'Safeguards, accountable owners and residual risks', section: 'Q&A', backup: true },
   ];
@@ -78,6 +78,7 @@
 
   const DARK_FOOTER_SLIDES = new Set([12, 13, 14, 17, 27, 34, 43]);
   const MINIMAL_FOOTER_SLIDES = new Set([29, 30, 31, 32, 33]);
+  const HIDE_FOOTER_SLIDES = new Set([45]);
 
   const SCENE_ANIM_CLASSES = [
     'is-entering',
@@ -202,6 +203,11 @@
     document.getElementById('beyondCrumb2'),
   ];
 
+  // Slide 46: Closing Q&A ambient loop (10s cover <-> upward phone carousel)
+  const slideCoverOutro = document.getElementById('slideCoverOutro');
+  const outroCarouselTrack = document.getElementById('outroCarouselTrack');
+  const outroCarouselVideos = Array.from(document.querySelectorAll('.outro-carousel-video'));
+
   // Embedded Phone & Story Videos (auto-played on active slide, paused off-screen)
   const PHONE_VIDEOS = [
     { el: document.getElementById('videoMapOverview'), slides: [15], scene: 7 },
@@ -243,6 +249,8 @@
   let footerThemeTimerId = null;
   let washRafId = null;
   let coverRafId = null;
+  let outroLoopTimerId = null;
+  let outroCarouselRafId = null;
   let beyondRafId = null;
   let followRafId = null;
   let counterRafId = null;
@@ -617,6 +625,142 @@
     beyondRafId = requestAnimationFrame(tick);
   }
 
+  /* ========================================================================
+     3d. Slide 46 — Closing Q&A Ambient Loop (Figma 140:1974 <-> 141:2017)
+         - Starts in Cover Hero mode for 10 seconds with animated breadcrumb trail
+         - Magic Moves logo left & starts calm upward carousel of 6 Breadcrumbs phones
+         - Once all 6 phones finish gliding upward off-screen, Magic Moves back to Cover & repeats
+     ======================================================================== */
+  function pauseOutroCarouselVideos() {
+    outroCarouselVideos.forEach((vid) => {
+      if (!vid.paused) vid.pause();
+    });
+  }
+
+  function stopOutroLoop() {
+    if (outroLoopTimerId !== null) {
+      clearTimeout(outroLoopTimerId);
+      outroLoopTimerId = null;
+    }
+    if (outroCarouselRafId !== null) {
+      cancelAnimationFrame(outroCarouselRafId);
+      outroCarouselRafId = null;
+    }
+    pauseOutroCarouselVideos();
+    if (slideCoverOutro) {
+      slideCoverOutro.classList.remove('mode-carousel');
+      slideCoverOutro.classList.add('mode-cover');
+    }
+    if (outroCarouselTrack) {
+      outroCarouselTrack.style.transform = 'translate3d(0, 530px, 0)';
+    }
+  }
+
+  function startOutroLoop() {
+    stopOutroLoop();
+    if (!slideCoverOutro || !outroCarouselTrack) return;
+
+    const COVER_HOLD_MS = 10000; // 10 seconds on Cover hero before shifting left
+    const PHONE_H = 424;
+    const PHONE_GAP = 48;
+    const PHONE_PITCH = PHONE_H + PHONE_GAP; // 472px per phone
+    const NUM_PHONES = outroCarouselVideos.length;
+    const START_Y = 530; // Just below bottom of 510px stage
+    const TOTAL_STACK_H = NUM_PHONES * PHONE_H + (NUM_PHONES - 1) * PHONE_GAP;
+    const END_Y = -(TOTAL_STACK_H + 36); // Last phone cleanly clears top edge
+    const TRAVEL_PX = START_Y - END_Y;
+    const SPEED_PX_PER_SEC = 86; // Calm, smooth ~5.5s per phone (not distracting, never boring)
+    const CAROUSEL_DURATION_MS = (TRAVEL_PX / SPEED_PX_PER_SEC) * 1000;
+
+    function runCoverPhase() {
+      if (currentIndex !== 45) return;
+      pauseOutroCarouselVideos();
+      slideCoverOutro.classList.remove('mode-carousel');
+      slideCoverOutro.classList.add('mode-cover');
+      outroCarouselTrack.style.transform = `translate3d(0, ${START_Y}px, 0)`;
+      startCoverAnimation(45);
+
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+
+      outroLoopTimerId = setTimeout(() => {
+        if (currentIndex !== 45) return;
+        runCarouselPhase();
+      }, COVER_HOLD_MS);
+    }
+
+    function runCarouselPhase() {
+      if (currentIndex !== 45) return;
+      stopCoverAnimation();
+      slideCoverOutro.classList.remove('mode-cover');
+      slideCoverOutro.classList.add('mode-carousel');
+
+      // Reset all carousel videos to 0:00 before they scroll into view
+      outroCarouselVideos.forEach((vid) => {
+        if (vid.readyState >= 1) {
+          try {
+            vid.currentTime = 0;
+          } catch (_) {}
+        }
+      });
+
+      // Wait ~420ms as the logo begins gliding left, then roll the phones smoothly upward
+      outroLoopTimerId = setTimeout(() => {
+        if (currentIndex !== 45) return;
+        const startTime = performance.now();
+        const startedSet = new Set();
+
+        function tick(now) {
+          if (currentIndex !== 45) return;
+          const elapsed = now - startTime;
+          const raw = Math.min(1, elapsed / CAROUSEL_DURATION_MS);
+
+          const y = START_Y - TRAVEL_PX * raw;
+          outroCarouselTrack.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+
+          // Smart playback: play each phone video while visible on stage, pause once off-screen
+          outroCarouselVideos.forEach((vid, idx) => {
+            const phoneTop = y + idx * PHONE_PITCH;
+            const phoneBottom = phoneTop + PHONE_H;
+            const isVisible = phoneBottom > -20 && phoneTop < 530;
+            if (isVisible) {
+              if (!startedSet.has(idx)) {
+                startedSet.add(idx);
+                if (vid.readyState >= 1) {
+                  try {
+                    vid.currentTime = 0;
+                  } catch (_) {}
+                }
+              }
+              if (vid.paused) {
+                const p = vid.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+              }
+            } else if (!vid.paused) {
+              vid.pause();
+            }
+          });
+
+          if (raw < 1) {
+            outroCarouselRafId = requestAnimationFrame(tick);
+          } else {
+            outroCarouselRafId = null;
+            pauseOutroCarouselVideos();
+            // Briefly settle, then Magic Move back to Cover hero and repeat!
+            outroLoopTimerId = setTimeout(() => {
+              if (currentIndex === 45) runCoverPhase();
+            }, 350);
+          }
+        }
+
+        outroCarouselRafId = requestAnimationFrame(tick);
+      }, 420);
+    }
+
+    runCoverPhase();
+  }
+
   function startBreakEvenCounter(extraDelay = 0) {
     stopBizCounters();
     if (!breakEvenCounter) return;
@@ -756,6 +900,142 @@
     }
 
     beyondRafId = requestAnimationFrame(tick);
+  }
+
+  /* ========================================================================
+     3d. Slide 46 — Closing Q&A Ambient Loop (Figma 140:1974 <-> 141:2017)
+         - Starts in Cover Hero mode for 10 seconds with animated breadcrumb trail
+         - Magic Moves logo left & starts calm upward carousel of 6 Breadcrumbs phones
+         - Once all 6 phones finish gliding upward off-screen, Magic Moves back to Cover & repeats
+     ======================================================================== */
+  function pauseOutroCarouselVideos() {
+    outroCarouselVideos.forEach((vid) => {
+      if (!vid.paused) vid.pause();
+    });
+  }
+
+  function stopOutroLoop() {
+    if (outroLoopTimerId !== null) {
+      clearTimeout(outroLoopTimerId);
+      outroLoopTimerId = null;
+    }
+    if (outroCarouselRafId !== null) {
+      cancelAnimationFrame(outroCarouselRafId);
+      outroCarouselRafId = null;
+    }
+    pauseOutroCarouselVideos();
+    if (slideCoverOutro) {
+      slideCoverOutro.classList.remove('mode-carousel');
+      slideCoverOutro.classList.add('mode-cover');
+    }
+    if (outroCarouselTrack) {
+      outroCarouselTrack.style.transform = 'translate3d(0, 530px, 0)';
+    }
+  }
+
+  function startOutroLoop() {
+    stopOutroLoop();
+    if (!slideCoverOutro || !outroCarouselTrack) return;
+
+    const COVER_HOLD_MS = 10000; // 10 seconds on Cover hero before shifting left
+    const PHONE_H = 424;
+    const PHONE_GAP = 48;
+    const PHONE_PITCH = PHONE_H + PHONE_GAP; // 472px per phone
+    const NUM_PHONES = outroCarouselVideos.length;
+    const START_Y = 530; // Just below bottom of 510px stage
+    const TOTAL_STACK_H = NUM_PHONES * PHONE_H + (NUM_PHONES - 1) * PHONE_GAP;
+    const END_Y = -(TOTAL_STACK_H + 36); // Last phone cleanly clears top edge
+    const TRAVEL_PX = START_Y - END_Y;
+    const SPEED_PX_PER_SEC = 86; // Calm, smooth ~5.5s per phone (not distracting, never boring)
+    const CAROUSEL_DURATION_MS = (TRAVEL_PX / SPEED_PX_PER_SEC) * 1000;
+
+    function runCoverPhase() {
+      if (currentIndex !== 45) return;
+      pauseOutroCarouselVideos();
+      slideCoverOutro.classList.remove('mode-carousel');
+      slideCoverOutro.classList.add('mode-cover');
+      outroCarouselTrack.style.transform = `translate3d(0, ${START_Y}px, 0)`;
+      startCoverAnimation(45);
+
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+
+      outroLoopTimerId = setTimeout(() => {
+        if (currentIndex !== 45) return;
+        runCarouselPhase();
+      }, COVER_HOLD_MS);
+    }
+
+    function runCarouselPhase() {
+      if (currentIndex !== 45) return;
+      stopCoverAnimation();
+      slideCoverOutro.classList.remove('mode-cover');
+      slideCoverOutro.classList.add('mode-carousel');
+
+      // Reset all carousel videos to 0:00 before they scroll into view
+      outroCarouselVideos.forEach((vid) => {
+        if (vid.readyState >= 1) {
+          try {
+            vid.currentTime = 0;
+          } catch (_) {}
+        }
+      });
+
+      // Wait ~420ms as the logo begins gliding left, then roll the phones smoothly upward
+      outroLoopTimerId = setTimeout(() => {
+        if (currentIndex !== 45) return;
+        const startTime = performance.now();
+        const startedSet = new Set();
+
+        function tick(now) {
+          if (currentIndex !== 45) return;
+          const elapsed = now - startTime;
+          const raw = Math.min(1, elapsed / CAROUSEL_DURATION_MS);
+
+          const y = START_Y - TRAVEL_PX * raw;
+          outroCarouselTrack.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+
+          // Smart playback: play each phone video while visible on stage, pause once off-screen
+          outroCarouselVideos.forEach((vid, idx) => {
+            const phoneTop = y + idx * PHONE_PITCH;
+            const phoneBottom = phoneTop + PHONE_H;
+            const isVisible = phoneBottom > -20 && phoneTop < 530;
+            if (isVisible) {
+              if (!startedSet.has(idx)) {
+                startedSet.add(idx);
+                if (vid.readyState >= 1) {
+                  try {
+                    vid.currentTime = 0;
+                  } catch (_) {}
+                }
+              }
+              if (vid.paused) {
+                const p = vid.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+              }
+            } else if (!vid.paused) {
+              vid.pause();
+            }
+          });
+
+          if (raw < 1) {
+            outroCarouselRafId = requestAnimationFrame(tick);
+          } else {
+            outroCarouselRafId = null;
+            pauseOutroCarouselVideos();
+            // Briefly settle, then Magic Move back to Cover hero and repeat!
+            outroLoopTimerId = setTimeout(() => {
+              if (currentIndex === 45) runCoverPhase();
+            }, 350);
+          }
+        }
+
+        outroCarouselRafId = requestAnimationFrame(tick);
+      }, 420);
+    }
+
+    runCoverPhase();
   }
 
   /* ========================================================================
@@ -1544,6 +1824,7 @@
 
     // Stop previous slide-specific JS animations
     stopCoverAnimation();
+    stopOutroLoop();
     stopBeyondAnimation();
     clearCrumbsGlideClasses();
     stopFollowAnimation({ resetSteps: !isSceneChange && !isCrumbsGlide && prevIndex === 25 && clamped !== 25 });
@@ -1685,8 +1966,10 @@
         ? 620
         : 260
       : 0;
-    if (currentIndex === 0 || currentIndex === 45) {
-      startCoverAnimation(currentIndex);
+    if (currentIndex === 0) {
+      startCoverAnimation(0);
+    } else if (currentIndex === 45) {
+      startOutroLoop();
     } else if (currentIndex === 3) {
       startAthletesAnimation(entryDelay);
     } else if (currentIndex === 22) {
@@ -1722,6 +2005,7 @@
     const isDarkFooter = DARK_FOOTER_SLIDES.has(currentIndex);
     const wasDarkFooter = DARK_FOOTER_SLIDES.has(prevIndex);
     slideFooter.classList.toggle('is-minimal', MINIMAL_FOOTER_SLIDES.has(currentIndex));
+    slideFooter.classList.toggle('is-hidden', HIDE_FOOTER_SLIDES.has(currentIndex));
     if (isSceneChange && isDarkFooter !== wasDarkFooter) {
       const flipDelay =
         prevSceneIdx < 6 && nextSceneIdx === 6

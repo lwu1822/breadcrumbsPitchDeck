@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=31" />
   <link rel="stylesheet" href="research-slides.css?v=3" />
 </head>
 
@@ -1457,33 +1457,37 @@
         </div>
 
         <!-- =========================================================
-             SCENE 23: CLOSING COVER REPEAT (Slide 46)
-             Full-circle return to the animated Breadcrumbs title screen
+             SCENE 23: CLOSING Q&A AMBIENT LOOP (Slide 46, Figma 140:1974 <-> 141:2017)
+             10s Cover hero -> Magic Move logo left + slow upward phone carousel -> repeat
         ========================================================== -->
         <div class="scene scene-cover-outro" data-scene="23">
-          <section class="slide slide-cover slide-cover-outro" data-slide="45" data-title="Breadcrumbs — Closing Cover">
-            <div class="cover-brand">
-              <div class="cover-brand-bread">
-                <div class="rot-12">
-                  <img src="assets/logo-bread-gold.svg" alt="" />
+          <section class="slide slide-cover slide-cover-outro mode-cover" id="slideCoverOutro" data-slide="45"
+            data-title="Breadcrumbs — Closing Loop">
+            <!-- Magic Move Brand Group: exact 140:1974 center <-> exact 141:2017 left (77, 224, scale 0.6336) -->
+            <div class="outro-brand-anchor" id="outroBrandAnchor">
+              <div class="cover-brand outro-cover-brand">
+                <div class="cover-brand-bread">
+                  <div class="rot-12">
+                    <img src="assets/logo-bread-gold.svg" alt="" />
+                  </div>
                 </div>
-              </div>
-              <div class="cover-brand-crumb cover-brand-crumb-1">
-                <div class="rot-12">
-                  <img src="assets/crumb-gold.svg" alt="" />
+                <div class="cover-brand-crumb cover-brand-crumb-1">
+                  <div class="rot-12">
+                    <img src="assets/crumb-gold.svg" alt="" />
+                  </div>
                 </div>
-              </div>
-              <div class="cover-brand-crumb cover-brand-crumb-2">
-                <div class="rot-12">
-                  <img src="assets/crumb-gold.svg" alt="" />
+                <div class="cover-brand-crumb cover-brand-crumb-2">
+                  <div class="rot-12">
+                    <img src="assets/crumb-gold.svg" alt="" />
+                  </div>
                 </div>
+                <span class="cover-brand-text">BREADCRUMBS</span>
               </div>
-              <span class="cover-brand-text">BREADCRUMBS</span>
             </div>
 
-            <h1 class="cover-title">Navigating&nbsp;&nbsp;the Olympic Village</h1>
+            <h1 class="cover-title outro-cover-title">Navigating&nbsp;&nbsp;the Olympic Village</h1>
 
-            <div class="cover-trail-layer" aria-hidden="true">
+            <div class="cover-trail-layer outro-trail-layer" aria-hidden="true">
               <div class="cover-trail-line"></div>
 
               <div class="cover-marker-wrap" id="outroCoverMarkerWrap">
@@ -1535,6 +1539,65 @@
                     <path class="crumb-path"
                       d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
                   </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slow Upward-Moving Phone Carousel on the Right (exact Figma 141:2017 column x=558.5px) -->
+            <div class="outro-carousel-viewport" aria-hidden="true">
+              <div class="outro-carousel-track" id="outroCarouselTrack">
+                <div class="phone-mockup outro-carousel-phone">
+                  <div class="phone-screen-slot">
+                    <video class="phone-screen-video outro-carousel-video" muted loop playsinline preload="metadata">
+                      <source src="assets/video-story-onboarding.mp4" type="video/mp4" />
+                    </video>
+                  </div>
+                  <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
+                </div>
+
+                <div class="phone-mockup outro-carousel-phone">
+                  <div class="phone-screen-slot">
+                    <video class="phone-screen-video outro-carousel-video" muted loop playsinline preload="metadata">
+                      <source src="assets/video-map-overview.mp4" type="video/mp4" />
+                    </video>
+                  </div>
+                  <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
+                </div>
+
+                <div class="phone-mockup outro-carousel-phone">
+                  <div class="phone-screen-slot">
+                    <video class="phone-screen-video outro-carousel-video" muted loop playsinline preload="metadata">
+                      <source src="assets/video-story-navigation.mp4" type="video/mp4" />
+                    </video>
+                  </div>
+                  <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
+                </div>
+
+                <div class="phone-mockup outro-carousel-phone">
+                  <div class="phone-screen-slot">
+                    <video class="phone-screen-video outro-carousel-video" muted loop playsinline preload="metadata">
+                      <source src="assets/video-story-breadcrumbs.mp4" type="video/mp4" />
+                    </video>
+                  </div>
+                  <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
+                </div>
+
+                <div class="phone-mockup outro-carousel-phone">
+                  <div class="phone-screen-slot">
+                    <video class="phone-screen-video outro-carousel-video" muted loop playsinline preload="metadata">
+                      <source src="assets/video-story-send-friends.mp4" type="video/mp4" />
+                    </video>
+                  </div>
+                  <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
+                </div>
+
+                <div class="phone-mockup outro-carousel-phone">
+                  <div class="phone-screen-slot">
+                    <video class="phone-screen-video outro-carousel-video" muted loop playsinline preload="metadata">
+                      <source src="assets/video-pin-locations.mp4" type="video/mp4" />
+                    </video>
+                  </div>
+                  <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
                 </div>
               </div>
             </div>
@@ -1745,7 +1808,7 @@
     </div>
   </main>
 
-  <script src="app.js?v=30"></script>
+  <script src="app.js?v=31"></script>
 </body>
 
 </html>

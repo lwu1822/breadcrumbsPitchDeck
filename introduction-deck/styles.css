@@ -902,6 +902,11 @@ body {
   opacity: 0;
 }
 
+.slide-footer.is-hidden {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
 .footer-brand {
   position: absolute;
   left: 0;
@@ -4373,6 +4378,82 @@ body {
   font-weight: 700;
   font-size: 70px;
   letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   SCENE 23: CLOSING Q&A AMBIENT LOOP (Slide 46, Figma 140:1974 <-> 141:2017)
+   10s Cover hero -> Magic Move logo left + slow upward phone carousel -> repeat
+   ========================================================================== */
+
+.outro-brand-anchor {
+  position: absolute;
+  inset: 0;
+  transform-origin: 159.03px 156.98px;
+  will-change: transform;
+  transition: transform 1.05s var(--ease-out-expo);
+  z-index: 4;
+}
+
+/* Exact Figma 141:2017 position: (77, 224) at scale 37.37 / 58.982 = 0.63358 */
+.slide-cover-outro.mode-carousel .outro-brand-anchor {
+  transform: translate3d(-82.03px, 67.02px, 0) scale(0.63358);
+}
+
+.slide-cover-outro .outro-cover-title {
+  transition:
+    opacity 0.58s var(--ease-out-expo),
+    transform 0.58s var(--ease-out-expo);
+}
+
+.slide-cover-outro.mode-carousel .outro-cover-title {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.slide-cover-outro .outro-trail-layer {
+  opacity: 1;
+  transition: opacity 0.58s var(--ease-out-expo);
+}
+
+.slide-cover-outro.mode-carousel .outro-trail-layer {
+  opacity: 0;
+}
+
+/* Upward-moving phone carousel column on the right (exact Figma 141:2017 center x=665.5px -> left=558.5px) */
+.outro-carousel-viewport {
+  position: absolute;
+  left: 558.5px;
+  top: 0;
+  width: 214px;
+  height: 510px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.65s var(--ease-out-expo);
+}
+
+.slide-cover-outro.mode-carousel .outro-carousel-viewport {
+  opacity: 1;
+}
+
+.outro-carousel-track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 214px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  will-change: transform;
+  transform: translate3d(0, 530px, 0);
+}
+
+.outro-carousel-phone {
+  position: relative;
+  left: auto;
+  top: auto;
+  flex: none;
 }
 
 /* ==========================================================================
