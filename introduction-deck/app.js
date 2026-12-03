@@ -516,251 +516,6 @@
     bizCounterRafId = requestAnimationFrame(tick);
   }
 
-  /* ========================================================================
-     3c. Slide 44 — Beyond the Games Perspective Breadcrumb Path Walker
-         Matches the Cover slide rhythm (1500ms chunked step + 520ms hold):
-         - Highlights the farther breadcrumb with the black outline as we step toward it
-         - Old near breadcrumb grows larger & moves off the bottom of the screen
-         - Farther breadcrumb grows larger & moves into the near slot
-         - A fresh distant breadcrumb emerges from the horizon into the far slot
-     ======================================================================== */
-  function stopBeyondAnimation() {
-    if (beyondRafId !== null) {
-      cancelAnimationFrame(beyondRafId);
-      beyondRafId = null;
-    }
-  }
-
-  function renderBeyondCrumb(el, scale, yInStage, opacity, strokeOpacity) {
-    if (!el) return;
-    // Element base height is 38.6626px (half = 19.3313px); stage top starts at y=307px
-    const ty = yInStage - 307 - 19.3313;
-    el.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-    el.style.opacity = opacity.toFixed(3);
-    const strokePath = el.querySelector('.beyond-crumb-stroke');
-    if (strokePath) {
-      strokePath.style.opacity = strokeOpacity.toFixed(3);
-    }
-  }
-
-  function startBeyondAnimation(extraDelay = 0) {
-    stopBeyondAnimation();
-    if (!beyondCrumbs[0]) return;
-
-    // Exact Figma 29:422 geometry (centers in 906.67x510 stage coordinates):
-    // Near slot: top=401, h=38.66 -> cy=420.33, scale=1.0
-    // Far slot:  top=325, h=14.33 -> cy=332.17, scale=0.3707
-    // Perspective vanishing point derived from those 2 exact Figma trapezoids: y_vp = 280.26
-    const Y_VP = 280.26;
-    const S_FAR = 0.3707;
-    const S_NEAR = 1.0;
-    const S_HORIZON = S_FAR * S_FAR; // ~0.1374 (one perspective chunk behind Far)
-    const S_EXIT = S_NEAR / S_FAR; // ~2.6976 (one perspective chunk past Near -> off bottom!)
-    const Y_NEAR_OFFSET = 420.33 - Y_VP; // 140.07px at scale=1
-
-    function perspectiveY(scale) {
-      return Y_VP + Y_NEAR_OFFSET * scale;
-    }
-
-    function lerpPerspectiveScale(s0, s1, p) {
-      return s0 * Math.pow(s1 / s0, p);
-    }
-
-    // Match the exact Cover slide breadcrumb cadence
-    const INITIAL_HOLD = 520 + extraDelay;
-    const STEP_MOVE_MS = 1500;
-    const STEP_HOLD_MS = 520;
-    const STEP_CYCLE = STEP_MOVE_MS + STEP_HOLD_MS;
-
-    // Render resting Figma state immediately
-    renderBeyondCrumb(beyondCrumbs[0], S_NEAR, perspectiveY(S_NEAR), 1, 1);
-    renderBeyondCrumb(beyondCrumbs[1], S_FAR, perspectiveY(S_FAR), 1, 0);
-    renderBeyondCrumb(beyondCrumbs[2], S_HORIZON, perspectiveY(S_HORIZON), 0, 0);
-
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-
-    const startTime = performance.now();
-
-    function tick(now) {
-      if (currentIndex !== 43) return;
-
-      const elapsed = now - startTime;
-      if (elapsed < INITIAL_HOLD) {
-        renderBeyondCrumb(beyondCrumbs[0], S_NEAR, perspectiveY(S_NEAR), 1, 1);
-        renderBeyondCrumb(beyondCrumbs[1], S_FAR, perspectiveY(S_FAR), 1, 0);
-        renderBeyondCrumb(beyondCrumbs[2], S_HORIZON, perspectiveY(S_HORIZON), 0, 0);
-      } else {
-        const t = (elapsed - INITIAL_HOLD) % STEP_CYCLE;
-        const moving = t < STEP_MOVE_MS;
-        const raw = moving ? t / STEP_MOVE_MS : 1;
-        const p = easeInOutCubic(raw);
-
-        // 1. Old near crumb: outline fades off, grows closer and exits smoothly off the bottom
-        const sOld = lerpPerspectiveScale(S_NEAR, S_EXIT, p);
-        const yOld = perspectiveY(sOld);
-        const oldStroke = raw < 0.18 ? 1 - raw / 0.18 : 0;
-        const oldOp = yOld > 520 ? Math.max(0, 1 - (yOld - 520) / 55) : 1;
-
-        // 2. Farther crumb (our target!): highlights with black outline right as we start moving,
-        //    grows larger & glides smoothly into the near slot
-        const sTarget = lerpPerspectiveScale(S_FAR, S_NEAR, p);
-        const yTarget = perspectiveY(sTarget);
-        const targetStroke = Math.min(1, raw / 0.22);
-
-        // 3. New horizon crumb: emerges cleanly from the horizon into the far slot (no outline)
-        const sNew = lerpPerspectiveScale(S_HORIZON, S_FAR, p);
-        const yNew = perspectiveY(sNew);
-        const newOp = Math.min(1, raw / 0.35);
-
-        renderBeyondCrumb(beyondCrumbs[0], sOld, yOld, oldOp, oldStroke);
-        renderBeyondCrumb(beyondCrumbs[1], sTarget, yTarget, 1, targetStroke);
-        renderBeyondCrumb(beyondCrumbs[2], sNew, yNew, newOp, 0);
-      }
-
-      beyondRafId = requestAnimationFrame(tick);
-    }
-
-    beyondRafId = requestAnimationFrame(tick);
-  }
-
-  /* ========================================================================
-     3d. Slide 46 — Closing Q&A Ambient Loop (Figma 140:1974 <-> 141:2017)
-         - Starts in Cover Hero mode for 10 seconds with animated breadcrumb trail
-         - Magic Moves logo left & starts calm upward carousel of 6 Breadcrumbs phones
-         - Once all 6 phones finish gliding upward off-screen, Magic Moves back to Cover & repeats
-     ======================================================================== */
-  function pauseOutroCarouselVideos() {
-    outroCarouselVideos.forEach((vid) => {
-      if (!vid.paused) vid.pause();
-    });
-  }
-
-  function stopOutroLoop() {
-    if (outroLoopTimerId !== null) {
-      clearTimeout(outroLoopTimerId);
-      outroLoopTimerId = null;
-    }
-    if (outroCarouselRafId !== null) {
-      cancelAnimationFrame(outroCarouselRafId);
-      outroCarouselRafId = null;
-    }
-    pauseOutroCarouselVideos();
-    if (slideCoverOutro) {
-      slideCoverOutro.classList.remove('mode-carousel');
-      slideCoverOutro.classList.add('mode-cover');
-    }
-    if (outroCarouselTrack) {
-      outroCarouselTrack.style.transform = 'translate3d(0, 530px, 0)';
-    }
-  }
-
-  function startOutroLoop() {
-    stopOutroLoop();
-    if (!slideCoverOutro || !outroCarouselTrack) return;
-
-    const COVER_HOLD_MS = 10000; // 10 seconds on Cover hero before shifting left
-    const PHONE_H = 424;
-    const PHONE_GAP = 48;
-    const PHONE_PITCH = PHONE_H + PHONE_GAP; // 472px per phone
-    const NUM_PHONES = outroCarouselVideos.length;
-    const START_Y = 530; // Just below bottom of 510px stage
-    const TOTAL_STACK_H = NUM_PHONES * PHONE_H + (NUM_PHONES - 1) * PHONE_GAP;
-    const END_Y = -(TOTAL_STACK_H + 36); // Last phone cleanly clears top edge
-    const TRAVEL_PX = START_Y - END_Y;
-    const SPEED_PX_PER_SEC = 86; // Calm, smooth ~5.5s per phone (not distracting, never boring)
-    const CAROUSEL_DURATION_MS = (TRAVEL_PX / SPEED_PX_PER_SEC) * 1000;
-
-    function runCoverPhase() {
-      if (currentIndex !== 45) return;
-      pauseOutroCarouselVideos();
-      slideCoverOutro.classList.remove('mode-carousel');
-      slideCoverOutro.classList.add('mode-cover');
-      outroCarouselTrack.style.transform = `translate3d(0, ${START_Y}px, 0)`;
-      startCoverAnimation(45);
-
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        return;
-      }
-
-      outroLoopTimerId = setTimeout(() => {
-        if (currentIndex !== 45) return;
-        runCarouselPhase();
-      }, COVER_HOLD_MS);
-    }
-
-    function runCarouselPhase() {
-      if (currentIndex !== 45) return;
-      stopCoverAnimation();
-      slideCoverOutro.classList.remove('mode-cover');
-      slideCoverOutro.classList.add('mode-carousel');
-
-      // Reset all carousel videos to 0:00 before they scroll into view
-      outroCarouselVideos.forEach((vid) => {
-        if (vid.readyState >= 1) {
-          try {
-            vid.currentTime = 0;
-          } catch (_) {}
-        }
-      });
-
-      // Wait ~420ms as the logo begins gliding left, then roll the phones smoothly upward
-      outroLoopTimerId = setTimeout(() => {
-        if (currentIndex !== 45) return;
-        const startTime = performance.now();
-        const startedSet = new Set();
-
-        function tick(now) {
-          if (currentIndex !== 45) return;
-          const elapsed = now - startTime;
-          const raw = Math.min(1, elapsed / CAROUSEL_DURATION_MS);
-
-          const y = START_Y - TRAVEL_PX * raw;
-          outroCarouselTrack.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
-
-          // Smart playback: play each phone video while visible on stage, pause once off-screen
-          outroCarouselVideos.forEach((vid, idx) => {
-            const phoneTop = y + idx * PHONE_PITCH;
-            const phoneBottom = phoneTop + PHONE_H;
-            const isVisible = phoneBottom > -20 && phoneTop < 530;
-            if (isVisible) {
-              if (!startedSet.has(idx)) {
-                startedSet.add(idx);
-                if (vid.readyState >= 1) {
-                  try {
-                    vid.currentTime = 0;
-                  } catch (_) {}
-                }
-              }
-              if (vid.paused) {
-                const p = vid.play();
-                if (p && typeof p.catch === 'function') p.catch(() => {});
-              }
-            } else if (!vid.paused) {
-              vid.pause();
-            }
-          });
-
-          if (raw < 1) {
-            outroCarouselRafId = requestAnimationFrame(tick);
-          } else {
-            outroCarouselRafId = null;
-            pauseOutroCarouselVideos();
-            // Briefly settle, then Magic Move back to Cover hero and repeat!
-            outroLoopTimerId = setTimeout(() => {
-              if (currentIndex === 45) runCoverPhase();
-            }, 350);
-          }
-        }
-
-        outroCarouselRafId = requestAnimationFrame(tick);
-      }, 420);
-    }
-
-    runCoverPhase();
-  }
-
   function startBreakEvenCounter(extraDelay = 0) {
     stopBizCounters();
     if (!breakEvenCounter) return;
@@ -929,7 +684,7 @@
       slideCoverOutro.classList.add('mode-cover');
     }
     if (outroCarouselTrack) {
-      outroCarouselTrack.style.transform = 'translate3d(0, 530px, 0)';
+      outroCarouselTrack.style.transform = 'translate3d(0, 230px, 0)';
     }
   }
 
@@ -942,19 +697,20 @@
     const PHONE_GAP = 48;
     const PHONE_PITCH = PHONE_H + PHONE_GAP; // 472px per phone
     const NUM_PHONES = outroCarouselVideos.length;
-    const START_Y = 530; // Just below bottom of 510px stage
-    const TOTAL_STACK_H = NUM_PHONES * PHONE_H + (NUM_PHONES - 1) * PHONE_GAP;
-    const END_Y = -(TOTAL_STACK_H + 36); // Last phone cleanly clears top edge
-    const TRAVEL_PX = START_Y - END_Y;
-    const SPEED_PX_PER_SEC = 86; // Calm, smooth ~5.5s per phone (not distracting, never boring)
-    const CAROUSEL_DURATION_MS = (TRAVEL_PX / SPEED_PX_PER_SEC) * 1000;
+    const START_Y = 230; // Onboarding phone starts already peeking nicely onscreen (exact Figma 141:2017!)
+    // Trigger smooth return to Cover when the last phone is still ~85% onscreen (top at -65px)
+    const RETURN_TRIGGER_Y = -((NUM_PHONES - 1) * PHONE_PITCH + 65);
+    const SPEED_PX_PER_SEC = 52; // Calm, unhurried ambient Q&A glide (~9s per phone)
+    const FADE_OUT_MS = 1550; // Matches 1.5s CSS fade-out while phone keeps gently drifting upward
 
-    function runCoverPhase() {
+    function runCoverPhase({ initial = false } = {}) {
       if (currentIndex !== 45) return;
-      pauseOutroCarouselVideos();
       slideCoverOutro.classList.remove('mode-carousel');
       slideCoverOutro.classList.add('mode-cover');
-      outroCarouselTrack.style.transform = `translate3d(0, ${START_Y}px, 0)`;
+      if (initial) {
+        pauseOutroCarouselVideos();
+        outroCarouselTrack.style.transform = `translate3d(0, ${START_Y}px, 0)`;
+      }
       startCoverAnimation(45);
 
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -970,10 +726,9 @@
     function runCarouselPhase() {
       if (currentIndex !== 45) return;
       stopCoverAnimation();
-      slideCoverOutro.classList.remove('mode-cover');
-      slideCoverOutro.classList.add('mode-carousel');
 
-      // Reset all carousel videos to 0:00 before they scroll into view
+      // Park Onboarding phone at START_Y (already peeking onscreen) & reset videos to 0:00
+      outroCarouselTrack.style.transform = `translate3d(0, ${START_Y}px, 0)`;
       outroCarouselVideos.forEach((vid) => {
         if (vid.readyState >= 1) {
           try {
@@ -982,60 +737,62 @@
         }
       });
 
-      // Wait ~420ms as the logo begins gliding left, then roll the phones smoothly upward
-      outroLoopTimerId = setTimeout(() => {
+      slideCoverOutro.classList.remove('mode-cover');
+      slideCoverOutro.classList.add('mode-carousel');
+
+      const startTime = performance.now();
+      const startedSet = new Set();
+      let returnStartedAt = null;
+
+      function tick(now) {
         if (currentIndex !== 45) return;
-        const startTime = performance.now();
-        const startedSet = new Set();
+        const elapsedSec = (now - startTime) / 1000;
+        const y = START_Y - SPEED_PX_PER_SEC * elapsedSec;
+        outroCarouselTrack.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
 
-        function tick(now) {
-          if (currentIndex !== 45) return;
-          const elapsed = now - startTime;
-          const raw = Math.min(1, elapsed / CAROUSEL_DURATION_MS);
-
-          const y = START_Y - TRAVEL_PX * raw;
-          outroCarouselTrack.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
-
-          // Smart playback: play each phone video while visible on stage, pause once off-screen
-          outroCarouselVideos.forEach((vid, idx) => {
-            const phoneTop = y + idx * PHONE_PITCH;
-            const phoneBottom = phoneTop + PHONE_H;
-            const isVisible = phoneBottom > -20 && phoneTop < 530;
-            if (isVisible) {
-              if (!startedSet.has(idx)) {
-                startedSet.add(idx);
-                if (vid.readyState >= 1) {
-                  try {
-                    vid.currentTime = 0;
-                  } catch (_) {}
-                }
+        // Smart playback: play each phone video while visible on stage, pause once off-screen
+        outroCarouselVideos.forEach((vid, idx) => {
+          const phoneTop = y + idx * PHONE_PITCH;
+          const phoneBottom = phoneTop + PHONE_H;
+          const isVisible = phoneBottom > -20 && phoneTop < 530;
+          if (isVisible) {
+            if (!startedSet.has(idx)) {
+              startedSet.add(idx);
+              if (vid.readyState >= 1) {
+                try {
+                  vid.currentTime = 0;
+                } catch (_) {}
               }
-              if (vid.paused) {
-                const p = vid.play();
-                if (p && typeof p.catch === 'function') p.catch(() => {});
-              }
-            } else if (!vid.paused) {
-              vid.pause();
             }
-          });
-
-          if (raw < 1) {
-            outroCarouselRafId = requestAnimationFrame(tick);
-          } else {
-            outroCarouselRafId = null;
-            pauseOutroCarouselVideos();
-            // Briefly settle, then Magic Move back to Cover hero and repeat!
-            outroLoopTimerId = setTimeout(() => {
-              if (currentIndex === 45) runCoverPhase();
-            }, 350);
+            if (vid.paused) {
+              const p = vid.play();
+              if (p && typeof p.catch === 'function') p.catch(() => {});
+            }
+          } else if (!vid.paused) {
+            vid.pause();
           }
+        });
+
+        // Once the last phone is still ~85% onscreen, smoothly glide logo back to Cover while phone fades out
+        if (returnStartedAt === null && y <= RETURN_TRIGGER_Y) {
+          returnStartedAt = now;
+          runCoverPhase({ initial: false });
+        }
+
+        if (returnStartedAt !== null && now - returnStartedAt >= FADE_OUT_MS) {
+          outroCarouselRafId = null;
+          pauseOutroCarouselVideos();
+          outroCarouselTrack.style.transform = `translate3d(0, ${START_Y}px, 0)`;
+          return;
         }
 
         outroCarouselRafId = requestAnimationFrame(tick);
-      }, 420);
+      }
+
+      outroCarouselRafId = requestAnimationFrame(tick);
     }
 
-    runCoverPhase();
+    runCoverPhase({ initial: true });
   }
 
   /* ========================================================================

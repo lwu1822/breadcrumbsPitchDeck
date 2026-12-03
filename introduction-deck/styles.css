@@ -4390,7 +4390,7 @@ body {
   inset: 0;
   transform-origin: 159.03px 156.98px;
   will-change: transform;
-  transition: transform 1.05s var(--ease-out-expo);
+  transition: transform 2.0s cubic-bezier(0.37, 0, 0.25, 1);
   z-index: 4;
 }
 
@@ -4401,8 +4401,8 @@ body {
 
 .slide-cover-outro .outro-cover-title {
   transition:
-    opacity 0.58s var(--ease-out-expo),
-    transform 0.58s var(--ease-out-expo);
+    opacity 1.25s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 1.35s cubic-bezier(0.37, 0, 0.25, 1);
 }
 
 .slide-cover-outro.mode-carousel .outro-cover-title {
@@ -4412,7 +4412,7 @@ body {
 
 .slide-cover-outro .outro-trail-layer {
   opacity: 1;
-  transition: opacity 0.58s var(--ease-out-expo);
+  transition: opacity 1.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .slide-cover-outro.mode-carousel .outro-trail-layer {
@@ -4430,7 +4430,7 @@ body {
   pointer-events: none;
   z-index: 5;
   opacity: 0;
-  transition: opacity 0.65s var(--ease-out-expo);
+  transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .slide-cover-outro.mode-carousel .outro-carousel-viewport {
@@ -4446,7 +4446,7 @@ body {
   flex-direction: column;
   gap: 48px;
   will-change: transform;
-  transform: translate3d(0, 530px, 0);
+  transform: translate3d(0, 230px, 0);
 }
 
 .outro-carousel-phone {
