@@ -2079,6 +2079,35 @@ body {
 }
 
 /* Slide 15: What's so special? */
+.special-qmarks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out-expo) 0.15s;
+}
+
+.slide-special.is-active .special-qmarks {
+  opacity: 1;
+}
+
+.slide-special.is-leaving-slide .special-qmarks {
+  opacity: 1;
+  transition: none;
+}
+
+.special-qmark {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bg-slide);
+  opacity: var(--q-op, 0.15);
+  user-select: none;
+  will-change: transform;
+  animation: qmarkFloat var(--dur, 6s) ease-in-out var(--del, 0s) infinite;
+}
+
 .special-heading {
   position: absolute;
   left: 50%;
