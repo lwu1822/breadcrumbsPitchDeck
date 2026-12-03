@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=25" />
+  <link rel="stylesheet" href="styles.css?v=26" />
   <link rel="stylesheet" href="research-slides.css?v=3" />
 </head>
 
@@ -1028,10 +1028,22 @@
         </div>
 
         <!-- =========================================================
-             SCENE 17: EVIDENCE — COMPETITION, ARCHITECTURE & IMPACT (Slides 35–37)
+             SCENE 17: LET'S GO BEHIND THE SCENES! (Slide 35, Figma 29:404)
+             Pixelated Breadcrumbs wash in -> fast cinematic zoom into center letter -> grey Evidence slides
         ========================================================== -->
-        <div class="scene scene-research" data-scene="17">
-          <section class="slide research-slide research-main research-positioning" data-slide="34"
+        <div class="scene scene-behind-scenes" id="sceneBehindScenes" data-scene="17">
+          <section class="slide slide-behind-scenes" data-slide="34" data-title="Let’s go behind the scenes!">
+            <h2 class="bts-heading anim-rise" id="btsHeading">
+              Let’s go behi<span class="bts-center-letter" id="btsCenterLetter">n</span>d the scenes!
+            </h2>
+          </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 18: EVIDENCE — COMPETITION, ARCHITECTURE & IMPACT (Slides 36–38)
+        ========================================================== -->
+        <div class="scene scene-research" data-scene="18">
+          <section class="slide research-slide research-main research-positioning" data-slide="35"
             data-title="Competitive Analysis &amp; Differentiation" aria-labelledby="research-competition-title">
             <h2 id="research-competition-title" class="anim-rise">Made for the <span>Village.</span></h2>
             <div class="village-fit anim-rise-soft">
@@ -1053,7 +1065,7 @@
             <p id="village-fit-key" class="village-fit-key"><span>&#10003; Design scope / documented support</span><span>&#215; Different focus</span><span>&mdash; Not verified</span></p>
           </section>
 
-          <section class="slide research-slide research-main research-magic" data-slide="35"
+          <section class="slide research-slide research-main research-magic" data-slide="36"
             data-title="Underlying Data, Technology &amp; Privacy" aria-labelledby="research-data-title">
             <h2 id="research-data-title" class="anim-rise">Helpful data. <span>Handled with care.</span></h2>
             <div class="data-illustration anim-pop" aria-hidden="true">
@@ -1071,7 +1083,7 @@
             </ul>
           </section>
 
-          <section class="slide research-slide research-main research-journeys" data-slide="36"
+          <section class="slide research-slide research-main research-journeys" data-slide="37"
             data-title="Measuring Social Impact" aria-labelledby="research-impact-title">
             <h2 id="research-impact-title" class="anim-rise">More confidence.<br><span>More independence.</span></h2>
             <figure class="impact-athlete anim-pop"><div class="impact-portrait"><img class="imagine-portrait-img" src="assets/story-alex.png" alt="The athlete persona from the preceding Village journey" /></div><figcaption>Your Village. Your way.</figcaption></figure>
@@ -1087,10 +1099,10 @@
         </div>
 
         <!-- =========================================================
-             SCENE 18: Q&A BACKUPS (Slides 38–39, reachable via G / hash)
+             SCENE 19: Q&A BACKUPS (Slides 39–40, reachable via G / hash)
         ========================================================== -->
-        <div class="scene scene-research-backup" data-scene="18">
-          <section class="slide research-slide" data-slide="37" data-backup="true"
+        <div class="scene scene-research-backup" data-scene="19">
+          <section class="slide research-slide" data-slide="38" data-backup="true"
             data-title="Real-World Implementation &amp; Operational Feasibility"
             aria-labelledby="research-operations-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1131,7 +1143,7 @@
                   rel="noopener noreferrer">S11</a></span></div>
           </section>
 
-          <section class="slide research-slide" data-slide="38" data-backup="true"
+          <section class="slide research-slide" data-slide="39" data-backup="true"
             data-title="Key Risks &amp; Mitigation Strategies" aria-labelledby="research-risks-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
               RISKS &amp; MITIGATION <span class="research-status research-status-backup">Q&amp;A BACKUP / 02</span>
@@ -1290,7 +1302,7 @@
     </div>
   </main>
 
-  <script src="app.js?v=25"></script>
+  <script src="app.js?v=26"></script>
 </body>
 
 </html>

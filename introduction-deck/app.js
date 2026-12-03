@@ -39,6 +39,7 @@
     { title: 'Use Breadcrumbs for Ramp', note: 'Following indoor visual breadcrumbs', section: 'User Journey' },
     { title: 'Enjoy Your Meal', note: 'Phone slides away in dining hall', section: 'User Journey' },
     { title: 'Send Breadcrumbs to Friends', note: 'Sharing custom breadcrumbs with friends', section: 'User Journey' },
+    { title: 'Let’s go behind the scenes!', note: 'Pixel wash in + cinematic letter zoom to Evidence', section: 'Behind the Scenes' },
     { title: 'Competitive Analysis & Differentiation', note: 'Village fit; design scope and documented support', section: 'Evidence' },
     { title: 'Underlying Data, Technology & Privacy', note: 'Responsible data, privacy and appropriate access', section: 'Evidence' },
     { title: 'Measuring Social Impact', note: 'Independence, confidence and accessible journeys', section: 'Evidence' },
@@ -50,15 +51,17 @@
   // 0: Cover | 1: People | 2: Scale | 3: Village Video | 4: GPS Fail | 5: Quotes
   // 6: Our Solution (Orange) | 7: Key Features | 8: How It Works (Orange)
   // 9: Pinning | 10: GMaps Compare | 11: 50% Gap | 12: Breadcrumbs Story | 13: Why Breadcrumbs
-  // 14: Let's Imagine (Pink) | 15: Split Arrival | 16: Alex's Journey | 17: Evidence | 18: Q&A Backups
+  // 14: Let's Imagine (Pink) | 15: Split Arrival | 16: Alex's Journey
+  // 17: Behind the Scenes (Blue) | 18: Evidence | 19: Q&A Backups
   const SLIDE_TO_SCENE = [
     0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 5,
     6, 6, 6, 7, 7, 8, 9, 9, 10, 10, 11, 12, 12, 12, 13,
     14, 15, 16, 16, 16, 16, 16,
-    17, 17, 17, 18, 18,
+    17,
+    18, 18, 18, 19, 19,
   ];
 
-  const DARK_FOOTER_SLIDES = new Set([12, 13, 14, 17, 27]);
+  const DARK_FOOTER_SLIDES = new Set([12, 13, 14, 17, 27, 34]);
   const MINIMAL_FOOTER_SLIDES = new Set([29, 30, 31, 32, 33]);
 
   const SCENE_ANIM_CLASSES = [
@@ -90,6 +93,10 @@
     'anim-leave-square-collapse',
     'anim-enter-dreamy-fade',
     'anim-leave-dreamy-fade',
+    'anim-enter-letter-zoom-in',
+    'anim-leave-letter-zoom-in',
+    'anim-enter-letter-zoom-out',
+    'anim-leave-letter-zoom-out',
   ];
 
   // DOM References
@@ -102,6 +109,8 @@
   const slideWashCtx = slideWashCanvas.getContext('2d');
   const la28WaveOverlay = document.getElementById('la28WaveOverlay');
   const la28WaveVideo = document.getElementById('la28WaveVideo');
+  const sceneBehindScenes = document.getElementById('sceneBehindScenes');
+  const btsCenterLetter = document.getElementById('btsCenterLetter');
   const totalSlides = slides.length;
   const mainSlideIndices = slides.flatMap((slide, index) => (slide.dataset.backup === 'true' ? [] : [index]));
   const backupSlideIndices = slides.flatMap((slide, index) => (slide.dataset.backup === 'true' ? [index] : []));
@@ -1074,8 +1083,24 @@
       // Split Arrival <-> Alex's Village Journey: Vertical Push
       return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
     }
-    if (prevScene >= 17 || nextScene >= 17) {
-      // User Journey <-> Evidence <-> Q&A Backups: Horizontal Push
+    if (lo === 16 && hi === 17) {
+      // Alex's Village Journey <-> Let's go behind the scenes!: Full Pixelated Breadcrumbs Wash Sweep
+      return {
+        kind: forward ? 'wash-left' : 'wash-right',
+        duration: 880,
+        wash: { direction: dir, mode: 'wash', duration: 860 },
+      };
+    }
+    if (prevScene === 17 && nextScene === 18) {
+      // Let's go behind the scenes! -> Lily's Evidence Slides: Fast Cinematic Zoom Into Center Letter
+      return { kind: 'letter-zoom-in', duration: 840, wash: null };
+    }
+    if (prevScene === 18 && nextScene === 17) {
+      // Lily's Evidence Slides -> Let's go behind the scenes!: Fast Cinematic Zoom Out From Center Letter
+      return { kind: 'letter-zoom-out', duration: 780, wash: null };
+    }
+    if (prevScene >= 18 || nextScene >= 18) {
+      // Evidence <-> Q&A Backups: Horizontal Push
       return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
     }
 
@@ -1113,6 +1138,18 @@
     }
     void la28WaveOverlay.offsetWidth;
     la28WaveOverlay.classList.add(direction === 'left' ? 'is-sweeping-left' : 'is-sweeping-right');
+  }
+
+  function syncBtsZoomOrigin() {
+    if (!sceneBehindScenes || !btsCenterLetter) return;
+    const sceneRect = sceneBehindScenes.getBoundingClientRect();
+    const letterRect = btsCenterLetter.getBoundingClientRect();
+    if (!sceneRect.width || !sceneRect.height || !letterRect.width) return;
+    // Target the solid left vertical stem of bold 'n' so scaling fills 100% of the stage with #2d2d2d grey
+    const ox = (((letterRect.left - sceneRect.left) + letterRect.width * 0.22) / sceneRect.width) * 100;
+    const oy = (((letterRect.top - sceneRect.top) + letterRect.height * 0.58) / sceneRect.height) * 100;
+    sceneBehindScenes.style.setProperty('--bts-ox', `${ox.toFixed(3)}%`);
+    sceneBehindScenes.style.setProperty('--bts-oy', `${oy.toFixed(3)}%`);
   }
 
   function clearSceneTransitionClasses() {
@@ -1182,6 +1219,10 @@
       scenes.forEach((scene, sIdx) => {
         scene.classList.toggle('is-active', sIdx === nextSceneIdx);
       });
+
+      if (kind === 'letter-zoom-in' || kind === 'letter-zoom-out') {
+        syncBtsZoomOrigin();
+      }
 
       prevSceneEl.classList.add('is-leaving', `anim-leave-${kind}`);
       nextSceneEl.classList.add('is-entering', `anim-enter-${kind}`);
@@ -1325,7 +1366,11 @@
             ? 120
             : prevSceneIdx === 13 && nextSceneIdx === 14
               ? 720
-              : 260;
+              : prevSceneIdx === 17 && nextSceneIdx === 18
+                ? 480
+                : prevSceneIdx === 18 && nextSceneIdx === 17
+                  ? 340
+                  : 260;
       footerThemeTimerId = setTimeout(() => {
         slideFooter.classList.toggle('is-dark', DARK_FOOTER_SLIDES.has(currentIndex));
       }, flipDelay);

@@ -126,6 +126,11 @@ body {
   background-color: #c84d91;
 }
 
+.scene-behind-scenes {
+  background-color: #3fc6f7;
+  transform-origin: var(--bts-ox, 49.4%) var(--bts-oy, 50.8%);
+}
+
 .scene.is-active {
   opacity: 1;
   visibility: visible;
@@ -652,6 +657,132 @@ body {
   }
 
   52%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 8. Fast Cinematic Zoom Into Center Letter (Behind the Scenes -> Grey Evidence Slides) */
+.scene.anim-leave-letter-zoom-in {
+  z-index: 28;
+  transform-origin: var(--bts-ox, 49.4%) var(--bts-oy, 50.8%);
+  will-change: transform, opacity;
+  animation: sceneLeaveLetterZoomIn 0.82s linear both;
+}
+
+.scene.anim-enter-letter-zoom-in {
+  z-index: 20;
+  will-change: transform, opacity;
+  animation: sceneEnterFromLetterZoom 0.82s var(--ease-out-expo) both;
+}
+
+.scene.anim-enter-letter-zoom-out {
+  z-index: 28;
+  transform-origin: var(--bts-ox, 49.4%) var(--bts-oy, 50.8%);
+  will-change: transform, opacity;
+  animation: sceneEnterLetterZoomOut 0.76s linear both;
+}
+
+.scene.anim-leave-letter-zoom-out {
+  z-index: 18;
+  will-change: opacity;
+  animation: sceneLeaveToLetterZoom 0.76s ease both;
+}
+
+.scene.anim-enter-letter-zoom-out .bts-heading {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+@keyframes sceneLeaveLetterZoomIn {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  18% {
+    transform: scale(2.8);
+    opacity: 1;
+  }
+
+  36% {
+    transform: scale(12);
+    opacity: 1;
+  }
+
+  52% {
+    transform: scale(65);
+    opacity: 1;
+  }
+
+  66% {
+    transform: scale(280);
+    opacity: 1;
+  }
+
+  82% {
+    transform: scale(300);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(300);
+    opacity: 0;
+  }
+}
+
+@keyframes sceneEnterFromLetterZoom {
+  0%,
+  60% {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sceneEnterLetterZoomOut {
+  0% {
+    transform: scale(280);
+    opacity: 0;
+  }
+
+  16% {
+    transform: scale(280);
+    opacity: 1;
+  }
+
+  32% {
+    transform: scale(65);
+    opacity: 1;
+  }
+
+  52% {
+    transform: scale(12);
+    opacity: 1;
+  }
+
+  74% {
+    transform: scale(2.6);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sceneLeaveToLetterZoom {
+  0% {
+    opacity: 1;
+  }
+
+  35%,
   100% {
     opacity: 0;
   }
@@ -3393,6 +3524,28 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: 8;
+}
+
+/* ==========================================================================
+   SCENE 17: LET'S GO BEHIND THE SCENES! (Slide 35, Figma 29:404)
+   ========================================================================== */
+
+.bts-heading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-left: -258.33px;
+  margin-top: -22px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+  color: var(--bg-slide);
+  white-space: nowrap;
+}
+
+.bts-center-letter {
+  display: inline-block;
 }
 
 /* ==========================================================================
