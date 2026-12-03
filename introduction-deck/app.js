@@ -109,6 +109,7 @@
   const featuresPhoneStage = document.getElementById('featuresPhoneStage');
   const pinningSharedLayer = document.getElementById('pinningSharedLayer');
   const gmapsSharedLayer = document.getElementById('gmapsSharedLayer');
+  const crumbsPhoneLayer = document.getElementById('crumbsPhoneLayer');
 
   // Slide 27: Athletes follow breadcrumbs trail
   const followMarkerWrap = document.getElementById('followMarkerWrap');
@@ -153,8 +154,10 @@
   const PHONE_VIDEOS = [
     { el: document.getElementById('videoMapOverview'), slides: [15], scene: 7 },
     { el: document.getElementById('videoLandmarkNav'), slides: [16], scene: 7 },
+    { el: document.getElementById('videoPinningLocations'), slides: [18], scene: 9 },
     { el: document.getElementById('videoPinningNav'), slides: [19], scene: 9 },
     { el: document.getElementById('videoGmapsNav'), slides: [20, 21], scene: 10 },
+    { el: document.getElementById('videoStaffBreadcrumbs'), slides: [24], scene: 12 },
     { el: document.getElementById('videoAthletesFollow'), slides: [25], scene: 12 },
     { el: document.getElementById('videoPlaneLanding'), slides: [28], scene: 15 },
     { el: document.getElementById('videoYummyFood'), slides: [28], scene: 15 },
@@ -181,6 +184,8 @@
   let currentIndex = 0;
   let hasInitialized = false;
   let sceneTransitionTimerId = null;
+  let crumbsGlideTimerId = null;
+  let followResetTimerId = null;
   let footerThemeTimerId = null;
   let washRafId = null;
   let coverRafId = null;
@@ -725,6 +730,41 @@
     }
   }
 
+  function updateCrumbsPhoneLayer(index, { instant = false } = {}) {
+    if (index !== 23 && index !== 24 && index !== 25) return;
+
+    if (instant) {
+      crumbsPhoneLayer.classList.add('is-instant');
+    }
+
+    crumbsPhoneLayer.classList.remove('mode-hidden', 'mode-staff', 'mode-follow');
+    if (index === 23) {
+      crumbsPhoneLayer.classList.add('mode-hidden');
+    } else if (index === 24) {
+      crumbsPhoneLayer.classList.add('mode-staff');
+    } else {
+      crumbsPhoneLayer.classList.add('mode-follow');
+    }
+
+    if (instant) {
+      void crumbsPhoneLayer.offsetWidth;
+      crumbsPhoneLayer.classList.remove('is-instant');
+    }
+  }
+
+  function clearCrumbsGlideClasses() {
+    if (crumbsGlideTimerId !== null) {
+      clearTimeout(crumbsGlideTimerId);
+      crumbsGlideTimerId = null;
+    }
+    if (followResetTimerId !== null) {
+      clearTimeout(followResetTimerId);
+      followResetTimerId = null;
+    }
+    slides[24].classList.remove('from-phone-glide', 'is-glide-leaving');
+    slides[25].classList.remove('from-phone-glide', 'is-glide-leaving');
+  }
+
   function setFiftyQuestions(revealed) {
     fiftyQuestionsRevealed = revealed;
     fiftyBody.classList.toggle('is-revealed', revealed);
@@ -1062,9 +1102,16 @@
     const wasInitialized = hasInitialized;
     const isSceneChange = wasInitialized && !forceReplay && prevSceneIdx !== nextSceneIdx;
 
+    const isCrumbsGlide =
+      wasInitialized &&
+      !isSceneChange &&
+      !forceReplay &&
+      ((prevIndex === 24 && clamped === 25) || (prevIndex === 25 && clamped === 24));
+
     // Stop previous slide-specific JS animations
     stopCoverAnimation();
-    stopFollowAnimation({ resetSteps: !isSceneChange && prevIndex === 25 && clamped !== 25 });
+    clearCrumbsGlideClasses();
+    stopFollowAnimation({ resetSteps: !isSceneChange && !isCrumbsGlide && prevIndex === 25 && clamped !== 25 });
     stopAthletesAnimation();
     stopMealConfetti();
     stopGpsTimer();
@@ -1110,6 +1157,7 @@
       updateFeaturesPhoneStage(currentIndex, { instant: true });
       updatePinningLayer(currentIndex);
       updateGmapsLayer(currentIndex);
+      updateCrumbsPhoneLayer(currentIndex, { instant: true });
 
       sceneTransitionTimerId = setTimeout(() => {
         clearSceneTransitionClasses();
@@ -1139,18 +1187,28 @@
 
       slides.forEach((slide, i) => {
         if (i === currentIndex) {
+          if (isCrumbsGlide) {
+            slide.classList.add('from-phone-glide');
+          }
           if (forceReplay) {
             slide.classList.remove('is-active');
             void slide.offsetWidth; // Force reflow to replay CSS transitions
           }
           slide.classList.add('is-active');
         } else {
+          if (isCrumbsGlide && i === prevIndex) {
+            slide.classList.add('is-glide-leaving');
+          }
           slide.classList.remove('is-active');
         }
       });
 
       updateDroneScene(currentIndex);
-      syncPhoneVideos(currentIndex, { prevIndex, forceReplay });
+      syncPhoneVideos(currentIndex, {
+        keepScene: isCrumbsGlide ? 12 : -1,
+        prevIndex,
+        forceReplay,
+      });
       updateMagicNeedHeader(currentIndex);
       updateSolutionBrandLayer(currentIndex);
       if (forceReplay && currentIndex === 16) {
@@ -1163,6 +1221,23 @@
       }
       updatePinningLayer(currentIndex);
       updateGmapsLayer(currentIndex);
+      updateCrumbsPhoneLayer(currentIndex, {
+        instant: !wasInitialized || (prevIndex === 23 && currentIndex === 25) || (prevIndex === 25 && currentIndex === 23),
+      });
+
+      if (isCrumbsGlide) {
+        if (prevIndex === 25) {
+          followResetTimerId = setTimeout(() => {
+            if (currentIndex !== 25) {
+              stopFollowAnimation({ resetSteps: true });
+            }
+          }, 340);
+        }
+        crumbsGlideTimerId = setTimeout(() => {
+          clearCrumbsGlideClasses();
+          syncPhoneVideos(currentIndex, { prevIndex: currentIndex });
+        }, 1250);
+      }
     }
 
     // Kick off slide-specific animations (slight delay when arriving via a physical scene transition)

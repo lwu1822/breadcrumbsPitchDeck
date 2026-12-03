@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=22" />
   <link rel="stylesheet" href="research-slides.css?v=3" />
 </head>
 
@@ -548,13 +548,15 @@
         <div class="scene scene-pinning" data-scene="9">
           <div class="pinning-shared-layer mode-row" id="pinningSharedLayer" aria-hidden="true">
             <div class="phone-mockup pinning-phone" data-video-slot="slide-19-20-pinning">
-              <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Village pinning preview" />
-              <div class="phone-screen-slot pinning-video-slot">
-                <video class="phone-screen-video" id="videoPinningNav" muted loop playsinline preload="auto">
+              <div class="phone-screen-slot">
+                <video class="phone-screen-video pinning-video-pin" id="videoPinningLocations" muted loop playsinline preload="auto">
+                  <source src="assets/video-pin-locations.mp4" type="video/mp4" />
+                </video>
+                <video class="phone-screen-video pinning-video-nav" id="videoPinningNav" muted loop playsinline preload="auto">
                   <source src="assets/video-how-navigation.mp4" type="video/mp4" />
                 </video>
               </div>
-              <img class="phone-bezel-overlay pinning-bezel-overlay" src="assets/phone-bezel.png" alt="" />
+              <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
             </div>
 
             <h2 class="pinning-heading">Verified staff pin key village locations</h2>
@@ -726,6 +728,21 @@
              Same purpose: The Breadcrumbs -> Verified Staff -> Athletes Follow
         ========================================================== -->
         <div class="scene scene-crumbs-solution" data-scene="12">
+          <!-- Shared Magic Move phone layer: glides smoothly across screen between Slide 25 (left) <-> Slide 26 (right) -->
+          <div class="crumbs-phone-layer mode-hidden" id="crumbsPhoneLayer" aria-hidden="true">
+            <div class="phone-mockup crumbs-shared-phone" data-video-slot="slide-25-26-breadcrumbs">
+              <div class="phone-screen-slot">
+                <video class="phone-screen-video crumbs-video-staff" id="videoStaffBreadcrumbs" muted loop playsinline preload="auto">
+                  <source src="assets/video-staff-breadcrumbs.mp4" type="video/mp4" />
+                </video>
+                <video class="phone-screen-video crumbs-video-follow" id="videoAthletesFollow" muted loop playsinline preload="auto">
+                  <source src="assets/video-athletes-follow.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
+            </div>
+          </div>
+
           <!-- SLIDE 25: OUR SOLUTION — THE BREADCRUMBS (Figma 49:198) -->
           <section class="slide slide-crumbs-overview" data-slide="23" data-title="The Breadcrumbs">
             <h2 class="crumbs-ov-title anim-rise">Our Solution</h2>
@@ -769,11 +786,6 @@
 
           <!-- SLIDE 26: VERIFIED STAFF LEAVE BREADCRUMBS (Figma 49:232) -->
           <section class="slide slide-staff-crumbs" data-slide="24" data-title="Verified Staff Leave Breadcrumbs">
-            <div class="phone-mockup staff-phone anim-phone-in" data-video-slot="slide-26-staff-crumbs">
-              <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Staff leaving breadcrumbs preview" />
-              <div class="phone-screen-slot" aria-hidden="true"></div>
-            </div>
-
             <h2 class="staff-heading anim-rise">
               Verified Staff Leave <span class="accent-gold">Breadcrumbs</span>
             </h2>
@@ -875,15 +887,6 @@
                 </div>
               </div>
               <p class="landmark-caption landmark-caption-3">Go to Room 213</p>
-            </div>
-
-            <div class="phone-mockup follow-phone anim-phone-in" data-video-slot="slide-27-athletes-follow">
-              <div class="phone-screen-slot">
-                <video class="phone-screen-video" id="videoAthletesFollow" muted loop playsinline preload="auto">
-                  <source src="assets/video-athletes-follow.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
             </div>
           </section>
         </div>

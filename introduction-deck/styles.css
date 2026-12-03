@@ -2236,14 +2236,26 @@ body {
   top: 37px;
 }
 
-.pinning-video-slot,
-.pinning-bezel-overlay {
-  opacity: 0;
+.pinning-video-pin,
+.pinning-video-nav {
+  position: absolute;
+  inset: 0;
   transition: opacity 0.45s var(--ease-out-expo);
 }
 
-.pinning-shared-layer.mode-navigate .pinning-video-slot,
-.pinning-shared-layer.mode-navigate .pinning-bezel-overlay {
+.pinning-shared-layer.mode-row .pinning-video-pin {
+  opacity: 1;
+}
+
+.pinning-shared-layer.mode-row .pinning-video-nav {
+  opacity: 0;
+}
+
+.pinning-shared-layer.mode-navigate .pinning-video-pin {
+  opacity: 0;
+}
+
+.pinning-shared-layer.mode-navigate .pinning-video-nav {
   opacity: 1;
 }
 
@@ -2739,12 +2751,101 @@ body {
   transform: scale(1) translateY(0);
 }
 
-/* Slide 26: Verified Staff Leave Breadcrumbs (Figma 49:232) */
-.staff-phone {
-  left: 114px;
-  top: 37px;
+/* Shared Magic Move phone gliding across screen between Slide 25 (left) <-> Slide 26 (right) */
+.crumbs-phone-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 26;
 }
 
+.crumbs-shared-phone {
+  left: 114px;
+  top: 37px;
+  will-change: transform, opacity;
+  transition:
+    transform 0.92s var(--ease-out-expo),
+    opacity 0.42s var(--ease-out-expo);
+}
+
+.crumbs-video-staff,
+.crumbs-video-follow {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.42s ease 0.26s;
+}
+
+.crumbs-phone-layer.is-instant .crumbs-shared-phone,
+.crumbs-phone-layer.is-instant .crumbs-video-staff,
+.crumbs-phone-layer.is-instant .crumbs-video-follow {
+  transition: none !important;
+}
+
+.crumbs-phone-layer.mode-hidden .crumbs-shared-phone {
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+}
+
+.crumbs-phone-layer.mode-hidden .crumbs-video-staff {
+  opacity: 1;
+}
+
+.crumbs-phone-layer.mode-hidden .crumbs-video-follow {
+  opacity: 0;
+}
+
+.crumbs-phone-layer.mode-staff .crumbs-shared-phone {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.crumbs-phone-layer.mode-staff .crumbs-video-staff {
+  opacity: 1;
+}
+
+.crumbs-phone-layer.mode-staff .crumbs-video-follow {
+  opacity: 0;
+}
+
+.crumbs-phone-layer.mode-follow .crumbs-shared-phone {
+  opacity: 1;
+  transform: translate3d(476px, 6px, 0);
+}
+
+.crumbs-phone-layer.mode-follow .crumbs-video-staff {
+  opacity: 0;
+}
+
+.crumbs-phone-layer.mode-follow .crumbs-video-follow {
+  opacity: 1;
+}
+
+/* During the Slide 25 <-> Slide 26 phone glide:
+   old text disappears right away, and new text/trail wait until the phone reaches the other side */
+.slide.is-glide-leaving {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.28s ease-out,
+    visibility 0s linear 0.28s;
+}
+
+.slide.from-phone-glide.is-active {
+  transition:
+    opacity 0.52s var(--ease-out-expo) 0.64s,
+    visibility 0s linear 0s;
+}
+
+.slide-athletes-follow.from-phone-glide .follow-heading,
+.slide-staff-crumbs.from-phone-glide .staff-heading {
+  transition-delay: 0.68s;
+}
+
+.slide-staff-crumbs.from-phone-glide .staff-crumb {
+  transition-delay: calc(0.76s + var(--c-idx, 0) * 0.16s);
+}
+
+/* Slide 26: Verified Staff Leave Breadcrumbs (Figma 49:232) */
 .staff-heading {
   position: absolute;
   left: 371px;
