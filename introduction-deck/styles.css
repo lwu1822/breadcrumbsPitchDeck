@@ -122,6 +122,10 @@ body {
   background-color: var(--gold);
 }
 
+.scene-imagine {
+  background-color: #c84d91;
+}
+
 .scene.is-active {
   opacity: 1;
   visibility: visible;
@@ -472,6 +476,59 @@ body {
   100% {
     transform: scale(1);
     filter: brightness(1);
+  }
+}
+
+/* 6. Slow Dreamy Fade (Why Breadcrumbs? <-> Let's Imagine!) */
+.scene.anim-enter-dreamy-fade {
+  z-index: 26;
+  will-change: opacity, transform, filter;
+  animation: sceneEnterDreamyFade 1.65s cubic-bezier(0.37, 0, 0.63, 1) both;
+}
+
+.scene.anim-leave-dreamy-fade {
+  z-index: 18;
+  will-change: opacity, transform, filter;
+  animation: sceneLeaveDreamyFade 1.65s cubic-bezier(0.37, 0, 0.63, 1) both;
+}
+
+@keyframes sceneEnterDreamyFade {
+  0% {
+    opacity: 0;
+    transform: scale(1.045);
+    filter: blur(14px) brightness(1.08);
+  }
+
+  45% {
+    opacity: 0.48;
+    transform: scale(1.018);
+    filter: blur(6px) brightness(1.03);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px) brightness(1);
+  }
+}
+
+@keyframes sceneLeaveDreamyFade {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px) brightness(1);
+  }
+
+  55% {
+    opacity: 0.55;
+    transform: scale(0.985);
+    filter: blur(5px) brightness(0.92);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.97);
+    filter: blur(12px) brightness(0.82);
   }
 }
 
@@ -2914,6 +2971,9 @@ body {
   line-height: 1.1;
   color: var(--white);
   white-space: nowrap;
+  transition:
+    opacity 1.1s cubic-bezier(0.37, 0, 0.63, 1) 0.25s,
+    transform 1.1s cubic-bezier(0.37, 0, 0.63, 1) 0.25s;
 }
 
 .imagine-portrait-frame {
@@ -2925,6 +2985,9 @@ body {
   border-radius: 21.407px;
   overflow: hidden;
   background: #d9d9d9;
+  transition:
+    opacity 1.15s cubic-bezier(0.37, 0, 0.63, 1) 0.45s,
+    transform 1.15s cubic-bezier(0.37, 0, 0.63, 1) 0.45s;
 }
 
 /* Exact Figma portrait crop inside the 211.4x211.4 rounded square */
@@ -2948,6 +3011,9 @@ body {
   line-height: 1.15;
   color: var(--white);
   white-space: nowrap;
+  transition:
+    opacity 1.05s cubic-bezier(0.37, 0, 0.63, 1) 0.62s,
+    transform 1.05s cubic-bezier(0.37, 0, 0.63, 1) 0.62s;
 }
 
 .imagine-role {
@@ -2960,6 +3026,9 @@ body {
   line-height: 1.15;
   color: var(--gold);
   white-space: nowrap;
+  transition:
+    opacity 1.05s cubic-bezier(0.37, 0, 0.63, 1) 0.74s,
+    transform 1.05s cubic-bezier(0.37, 0, 0.63, 1) 0.74s;
 }
 
 /* ==========================================================================

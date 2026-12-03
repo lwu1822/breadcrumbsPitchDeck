@@ -843,7 +843,7 @@
     }
     if (lo === 13 && hi === 14) {
       // Why Breadcrumbs? <-> Let's Imagine!: Slow Dreamy Fade
-      return { kind: 'dreamy-fade', duration: 1480, wash: null };
+      return { kind: 'dreamy-fade', duration: 1700, wash: null };
     }
     if (lo === 14 && hi === 15) {
       // Let's Imagine! <-> Split Arrival Video: Horizontal Push
@@ -1033,7 +1033,7 @@
           : prevSceneIdx === 6 && nextSceneIdx < 6
             ? 120
             : prevSceneIdx === 13 && nextSceneIdx === 14
-              ? 620
+              ? 720
               : 260;
       footerThemeTimerId = setTimeout(() => {
         slideFooter.classList.toggle('is-dark', DARK_FOOTER_SLIDES.has(currentIndex));
