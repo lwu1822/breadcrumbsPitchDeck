@@ -4328,7 +4328,323 @@ body {
 }
 
 /* ==========================================================================
-   SCENE 22: THANK YOU! (Slide 45, Figma 29:424)
+   SCENE 22: BEYOND THE GAMES — CAMPUS EVENTS & 3 BENEFITS (Slides 45–46)
+   Figma 70:85 (bg -> click reveals centered IG) -> 141:2066 (IG left + 3 benefits)
+   ========================================================================== */
+
+.beyond-events-shared {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.beyond-campus-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.beyond-events-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.65s var(--ease-out-expo);
+}
+
+.beyond-events-shared.mode-left .beyond-events-scrim {
+  opacity: 1;
+}
+
+.beyond-ig-card {
+  position: absolute;
+  left: 0;
+  top: 56px;
+  width: 225px;
+  height: 398px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #141414;
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translate3d(340px, 16px, 0) scale(0.92);
+  transition:
+    transform 0.78s var(--ease-out-expo),
+    opacity 0.52s var(--ease-out-expo);
+}
+
+.beyond-events-shared.is-instant .beyond-ig-card,
+.beyond-events-shared.is-instant .beyond-events-scrim {
+  transition: none !important;
+}
+
+.beyond-events-shared.mode-bg .beyond-ig-card {
+  opacity: 0;
+  transform: translate3d(340px, 16px, 0) scale(0.92);
+}
+
+.beyond-events-shared.mode-center .beyond-ig-card {
+  opacity: 1;
+  transform: translate3d(340px, 0, 0) scale(1);
+}
+
+.beyond-events-shared.mode-left .beyond-ig-card {
+  opacity: 1;
+  transform: translate3d(96px, 0, 0) scale(1);
+}
+
+.beyond-ig-poster,
+.beyond-ig-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Slide 46: 3 Click-through Benefits (exact Figma 141:2066 coords & typography) */
+.beyond-benefit {
+  position: absolute;
+  left: 345px;
+  width: 515px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--white);
+  text-shadow: 0 4px 31.7px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s var(--ease-out-expo),
+    transform 0.65s var(--ease-out-expo);
+}
+
+.beyond-benefit.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-beyond-benefits.is-leaving-slide .beyond-benefit.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: none;
+}
+
+.beyond-benefit-1 {
+  top: 74px;
+  font-size: 36px;
+  white-space: nowrap;
+}
+
+.beyond-benefit-2 {
+  top: 198px;
+  font-size: 40px;
+}
+
+.beyond-benefit-small {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.beyond-benefit-3 {
+  top: 366px;
+  font-size: 40px;
+}
+
+/* ==========================================================================
+   SCENE 23: BEYOND THE GAMES — REAL-WORLD VENUES (Slides 47–50)
+   Full-bleed airport, convention hall, shopping mall, and music festival
+   ========================================================================== */
+
+.beyond-venue-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.035);
+  transition: transform 6.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.slide-beyond-venue.is-active .beyond-venue-photo {
+  transform: scale(1);
+}
+
+.slide-beyond-venue.is-leaving-slide .beyond-venue-photo {
+  transition: none;
+}
+
+.beyond-venue-festival {
+  object-position: center 75%;
+}
+
+/* ==========================================================================
+   SCENE 24: TAGLINE EVOLUTION (Slide 51, Figma 141:2082 -> 141:2102)
+   Orange slash crosses out "Navigating the Olympic Village" -> new tagline replaces it
+   ========================================================================== */
+
+.tagline-brand {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tagline-brand-bread {
+  position: absolute;
+  left: 155px;
+  top: 183px;
+  width: 109.59px;
+  height: 102.12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tagline-brand-bread .rot-12 {
+  width: 94.08px;
+  height: 84.33px;
+}
+
+.tagline-brand-crumb {
+  position: absolute;
+  top: 187.65px;
+  width: 32.19px;
+  height: 32.24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tagline-brand-crumb .rot-12 {
+  width: 27.11px;
+  height: 27.16px;
+}
+
+.tagline-brand-crumb-1 {
+  left: 224.06px;
+}
+
+.tagline-brand-crumb-2 {
+  left: 256.08px;
+}
+
+.tagline-brand-text {
+  position: absolute;
+  left: 256.58px;
+  top: 216.86px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 61.193px;
+  line-height: 1;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.tagline-swap-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 284px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tagline-text {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tagline-old-wrap {
+  position: relative;
+  display: inline-block;
+  transition:
+    opacity 0.48s var(--ease-out-expo) 0.56s,
+    transform 0.52s var(--ease-out-expo) 0.56s;
+}
+
+.tagline-strike-svg {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 50%;
+  width: calc(100% + 16px);
+  height: 16px;
+  transform: translateY(-48%);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.tagline-strike-path {
+  stroke-dasharray: 370;
+  stroke-dashoffset: 370;
+  transition: stroke-dashoffset 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+}
+
+.tagline-new-text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 12px));
+  transition:
+    opacity 0.58s var(--ease-out-expo) 0.72s,
+    transform 0.65s var(--ease-out-expo) 0.72s;
+}
+
+/* Triggered on Click 1 of Slide 51: orange line slashes across, then new tagline replaces it */
+.slide-tagline-shift.is-shifted .tagline-strike-path {
+  stroke-dashoffset: 0;
+}
+
+.slide-tagline-shift.is-shifted .tagline-old-wrap {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.slide-tagline-shift.is-shifted .tagline-new-text {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+/* Instant reverse when stepping back from shifted -> unshifted */
+.slide-tagline-shift:not(.is-shifted) .tagline-old-wrap {
+  transition:
+    opacity 0.35s ease 0.08s,
+    transform 0.35s ease 0.08s;
+}
+
+.slide-tagline-shift:not(.is-shifted) .tagline-new-text {
+  transition:
+    opacity 0.25s ease 0s,
+    transform 0.25s ease 0s;
+}
+
+.slide-tagline-shift.is-leaving-slide.is-shifted .tagline-old-wrap {
+  opacity: 0;
+  transition: none;
+}
+
+.slide-tagline-shift.is-leaving-slide.is-shifted .tagline-new-text {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  transition: none;
+}
+
+/* ==========================================================================
+   SCENE 25: THANK YOU! (Slide 52, Figma 29:424)
    Live looping LA28 colorful wave video masked cleanly inside "THANK YOU!"
    ========================================================================== */
 

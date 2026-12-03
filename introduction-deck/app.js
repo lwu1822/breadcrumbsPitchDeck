@@ -49,6 +49,13 @@
     { title: 'Lean Operating Costs', note: 'Maps API, encrypted storage & core ops', section: 'Financials' },
     { title: 'Path to Profitability at 20 Venues.', note: 'Animated Revenue vs. Costs growth chart', section: 'Financials' },
     { title: 'Beyond the Games', note: 'LA28 wave in + advancing perspective breadcrumb path', section: 'Beyond the Games' },
+    { title: 'Campus Events — Instagram Story', note: 'Campus bg -> click reveals Instagram directions video', section: 'Beyond the Games' },
+    { title: 'Campus Events — Key Benefits', note: 'Video shifts left + click through 3 benefits', section: 'Beyond the Games' },
+    { title: 'Beyond — Airports', note: 'Navigating sprawling terminals & gates', section: 'Beyond the Games' },
+    { title: 'Beyond — Conferences', note: 'Navigating convention halls & sessions', section: 'Beyond the Games' },
+    { title: 'Beyond — Shopping Malls', note: 'Navigating multi-level retail complexes', section: 'Beyond the Games' },
+    { title: 'Beyond — Music Festivals', note: 'Navigating outdoor stages & temporary setups', section: 'Beyond the Games' },
+    { title: 'Breadcrumbs — Any Space or Event', note: 'Click crosses out Village tagline -> universal tagline', section: 'Beyond the Games' },
     { title: 'Thank You!', note: 'Colorful LA28 wave masked inside THANK YOU!', section: 'Closing' },
     { title: 'Breadcrumbs — Closing Loop', note: '10s cover -> upward app phone carousel loop for Q&A', section: 'Closing' },
     { title: 'Real-World Implementation & Operational Feasibility', note: 'Permissions, content ownership and maintenance', section: 'Q&A', backup: true },
@@ -61,7 +68,8 @@
   // 9: Pinning | 10: GMaps Compare | 11: 50% Gap | 12: Breadcrumbs Story | 13: Why Breadcrumbs
   // 14: Let's Imagine (Pink) | 15: Split Arrival | 16: Alex's Journey
   // 17: Behind the Scenes (Blue) | 18: Evidence | 19: Market & Business | 20: Financials
-  // 21: Beyond the Games (White) | 22: Thank You (Masked Wave) | 23: Closing Cover | 24: Q&A Backups
+  // 21: Beyond the Games (White) | 22: Campus Events & Benefits | 23: Real-World Venues
+  // 24: Tagline Evolution | 25: Thank You (Masked Wave) | 26: Closing Q&A Loop | 27: Q&A Backups
   const SLIDE_TO_SCENE = [
     0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 5,
     6, 6, 6, 7, 7, 8, 9, 9, 10, 10, 11, 12, 12, 12, 13,
@@ -71,14 +79,17 @@
     19, 19, 19,
     20, 20,
     21,
-    22,
-    23,
-    24, 24,
+    22, 22,
+    23, 23, 23, 23,
+    24,
+    25,
+    26,
+    27, 27,
   ];
 
   const DARK_FOOTER_SLIDES = new Set([12, 13, 14, 17, 27, 34, 43]);
   const MINIMAL_FOOTER_SLIDES = new Set([29, 30, 31, 32, 33]);
-  const HIDE_FOOTER_SLIDES = new Set([45]);
+  const HIDE_FOOTER_SLIDES = new Set([44, 45, 46, 47, 48, 49, 52]);
 
   const SCENE_ANIM_CLASSES = [
     'is-entering',
@@ -163,7 +174,7 @@
         document.getElementById('coverCrumb2'),
       ],
     },
-    45: {
+    52: {
       markerWrap: document.getElementById('outroCoverMarkerWrap'),
       crumbs: [
         document.getElementById('outroCoverCrumb0'),
@@ -203,7 +214,18 @@
     document.getElementById('beyondCrumb2'),
   ];
 
-  // Slide 46: Closing Q&A ambient loop (10s cover <-> upward phone carousel)
+  // Slides 45–46: Beyond the Games Campus Events (IG reveal + 3 click-through benefits)
+  const beyondEventsShared = document.getElementById('beyondEventsShared');
+  const beyondBenefits = [
+    document.getElementById('beyondBenefit0'),
+    document.getElementById('beyondBenefit1'),
+    document.getElementById('beyondBenefit2'),
+  ];
+
+  // Slide 51: Tagline cross-out & replacement (141:2082 -> 141:2102)
+  const slideTaglineShift = document.getElementById('slideTaglineShift');
+
+  // Slide 53: Closing Q&A ambient loop (10s cover <-> upward phone carousel)
   const slideCoverOutro = document.getElementById('slideCoverOutro');
   const outroCarouselTrack = document.getElementById('outroCarouselTrack');
   const outroCarouselVideos = Array.from(document.querySelectorAll('.outro-carousel-video'));
@@ -223,7 +245,7 @@
     { el: document.getElementById('videoStoryNavigation'), slides: [30], scene: 16 },
     { el: document.getElementById('videoStoryBreadcrumbs'), slides: [31], scene: 16 },
     { el: document.getElementById('videoStorySendFriends'), slides: [33], scene: 16 },
-    { el: document.getElementById('videoThankYouWave'), slides: [44], scene: 22 },
+    { el: document.getElementById('videoThankYouWave'), slides: [51], scene: 25 },
   ];
 
   // HUD & Overview
@@ -262,6 +284,9 @@
   let gpsPoint2Revealed = false;
   let fiftyQuestionsRevealed = false;
   let whyPoint2Revealed = false;
+  let beyondIgRevealed = false;
+  let beyondBenefitStep = 0;
+  let taglineShifted = false;
   let followStepIndex = 0;
   let followCurrentTx = 0;
   let hudIdleTimerId = null;
@@ -704,27 +729,27 @@
     const FADE_OUT_MS = 1550; // Matches 1.5s CSS fade-out while phone keeps gently drifting upward
 
     function runCoverPhase({ initial = false } = {}) {
-      if (currentIndex !== 45) return;
+      if (currentIndex !== 52) return;
       slideCoverOutro.classList.remove('mode-carousel');
       slideCoverOutro.classList.add('mode-cover');
       if (initial) {
         pauseOutroCarouselVideos();
         outroCarouselTrack.style.transform = `translate3d(0, ${START_Y}px, 0)`;
       }
-      startCoverAnimation(45);
+      startCoverAnimation(52);
 
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
       }
 
       outroLoopTimerId = setTimeout(() => {
-        if (currentIndex !== 45) return;
+        if (currentIndex !== 52) return;
         runCarouselPhase();
       }, COVER_HOLD_MS);
     }
 
     function runCarouselPhase() {
-      if (currentIndex !== 45) return;
+      if (currentIndex !== 52) return;
       stopCoverAnimation();
 
       // Park Onboarding phone at START_Y (already peeking onscreen) & reset videos to 0:00
@@ -745,7 +770,7 @@
       let returnStartedAt = null;
 
       function tick(now) {
-        if (currentIndex !== 45) return;
+        if (currentIndex !== 52) return;
         const elapsedSec = (now - startTime) / 1000;
         const y = START_Y - SPEED_PX_PER_SEC * elapsedSec;
         outroCarouselTrack.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
@@ -1167,6 +1192,38 @@
     whyPoint2.classList.toggle('is-revealed', revealed);
   }
 
+  function updateBeyondEventsLayer(mode, { instant = false } = {}) {
+    if (!beyondEventsShared) return;
+    if (instant) {
+      beyondEventsShared.classList.add('is-instant');
+    }
+    beyondEventsShared.classList.remove('mode-bg', 'mode-center', 'mode-left');
+    beyondEventsShared.classList.add(mode);
+    if (instant) {
+      void beyondEventsShared.offsetWidth;
+      beyondEventsShared.classList.remove('is-instant');
+    }
+  }
+
+  function setBeyondIgRevealed(revealed, { instant = false } = {}) {
+    beyondIgRevealed = revealed;
+    updateBeyondEventsLayer(revealed ? 'mode-center' : 'mode-bg', { instant });
+  }
+
+  function setBeyondBenefitStep(step) {
+    beyondBenefitStep = Math.max(0, Math.min(3, step));
+    beyondBenefits.forEach((el, idx) => {
+      if (el) el.classList.toggle('is-revealed', idx < beyondBenefitStep);
+    });
+  }
+
+  function setTaglineShifted(shifted) {
+    taglineShifted = shifted;
+    if (slideTaglineShift) {
+      slideTaglineShift.classList.toggle('is-shifted', shifted);
+    }
+  }
+
   // Marker circle starts centered at x=-3.38px (left: -70px, tx: 0).
   // Breadcrumb centers: 172.01, 285.01, 398.01 => tx: 175.4, 288.4, 401.4
   const FOLLOW_TX = [0, 175.4, 288.4, 401.4];
@@ -1493,11 +1550,27 @@
       };
     }
     if (lo === 21 && hi === 22) {
-      // Beyond the Games <-> Thank You!: Vertical Push
-      return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
+      // Beyond the Games <-> Campus Events: Horizontal Push
+      return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
     }
     if (lo === 22 && hi === 23) {
-      // Thank You! <-> Closing Cover Repeat: Full Pixelated Breadcrumbs Wash Sweep
+      // Campus Events <-> Real-World Venues: Horizontal Push
+      return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
+    }
+    if (lo === 23 && hi === 24) {
+      // Real-World Venues <-> Tagline Evolution: Full Pixelated Breadcrumbs Wash Sweep
+      return {
+        kind: forward ? 'wash-left' : 'wash-right',
+        duration: 880,
+        wash: { direction: dir, mode: 'wash', duration: 860 },
+      };
+    }
+    if (lo === 24 && hi === 25) {
+      // Tagline Evolution <-> Thank You!: Vertical Push
+      return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
+    }
+    if (lo === 25 && hi === 26) {
+      // Thank You! <-> Closing Q&A Loop: Full Pixelated Breadcrumbs Wash Sweep
       return {
         kind: forward ? 'wash-left' : 'wash-right',
         duration: 880,
@@ -1655,6 +1728,13 @@
         if (currentIndex !== 26) {
           setWhyPoint2(false);
         }
+        if (SLIDE_TO_SCENE[currentIndex] !== 22) {
+          setBeyondIgRevealed(false, { instant: true });
+          setBeyondBenefitStep(0);
+        }
+        if (currentIndex !== 50) {
+          setTaglineShifted(false);
+        }
       }, duration);
     } else {
       // Same-purpose scene (or initial load / replay): NO full-slide movement
@@ -1725,7 +1805,7 @@
       : 0;
     if (currentIndex === 0) {
       startCoverAnimation(0);
-    } else if (currentIndex === 45) {
+    } else if (currentIndex === 52) {
       startOutroLoop();
     } else if (currentIndex === 3) {
       startAthletesAnimation(entryDelay);
@@ -1743,6 +1823,14 @@
       startBreakEvenCounter(entryDelay);
     } else if (currentIndex === 43) {
       startBeyondAnimation(entryDelay);
+    } else if (currentIndex === 44) {
+      setBeyondIgRevealed(Boolean(revealBuild), { instant: isSceneChange || !wasInitialized });
+      setBeyondBenefitStep(0);
+    } else if (currentIndex === 45) {
+      updateBeyondEventsLayer('mode-left', { instant: isSceneChange || !wasInitialized });
+      setBeyondBenefitStep(revealBuild ? 3 : 0);
+    } else if (currentIndex === 50) {
+      setTaglineShifted(Boolean(revealBuild));
     } else if (currentIndex === 6 || currentIndex === 7) {
       // Force fresh color->grey run when arriving onto Slide 7 from another scene or via replay
       const replayGps = forceReplay || (currentIndex === 6 && prevIndex !== 7);
@@ -1838,6 +1926,21 @@
       setWhyPoint2(true);
       return;
     }
+    // Slide 45 build step: first click displays the centered Instagram Story video
+    if (currentIndex === 44 && !beyondIgRevealed) {
+      setBeyondIgRevealed(true);
+      return;
+    }
+    // Slide 46 build steps: click through the 3 benefits one-by-one (1 -> 2 -> 3)
+    if (currentIndex === 45 && beyondBenefitStep < 3) {
+      setBeyondBenefitStep(beyondBenefitStep + 1);
+      return;
+    }
+    // Slide 51 build step: click crosses out Olympic Village tagline & reveals universal tagline
+    if (currentIndex === 50 && !taglineShifted) {
+      setTaglineShifted(true);
+      return;
+    }
     const sequence = slides[currentIndex].dataset.backup === 'true' ? backupSlideIndices : mainSlideIndices;
     const nextIndex = sequence[sequence.indexOf(currentIndex) + 1];
     if (nextIndex !== undefined) {
@@ -1866,10 +1969,34 @@
       setWhyPoint2(false);
       return;
     }
+    // Slide 45 build step: going back hides Instagram video first before returning to Beyond the Games
+    if (currentIndex === 44 && beyondIgRevealed) {
+      setBeyondIgRevealed(false);
+      return;
+    }
+    // Slide 46 build steps: going back steps through benefits (3 -> 2 -> 1 -> 0) before returning to Slide 45
+    if (currentIndex === 45 && beyondBenefitStep > 0) {
+      setBeyondBenefitStep(beyondBenefitStep - 1);
+      return;
+    }
+    // Slide 51 build step: going back un-crosses tagline before returning to Slide 50
+    if (currentIndex === 50 && taglineShifted) {
+      setTaglineShifted(false);
+      return;
+    }
     if (currentIndex > 0) {
       const target = currentIndex - 1;
       // Stepping backward into a build slide shows its revealed state
-      goToSlide(target, { revealBuild: target === 7 || target === 22 || target === 25 || target === 26 });
+      goToSlide(target, {
+        revealBuild:
+          target === 7 ||
+          target === 22 ||
+          target === 25 ||
+          target === 26 ||
+          target === 44 ||
+          target === 45 ||
+          target === 50,
+      });
     }
   }
 

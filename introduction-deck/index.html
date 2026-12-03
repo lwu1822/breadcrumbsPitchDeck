@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=32" />
+  <link rel="stylesheet" href="styles.css?v=33" />
   <link rel="stylesheet" href="research-slides.css?v=3" />
 </head>
 
@@ -1432,11 +1432,109 @@
         </div>
 
         <!-- =========================================================
-             SCENE 22: THANK YOU! (Slide 45, Figma 29:424)
+             SCENE 22: BEYOND THE GAMES — CAMPUS EVENTS & 3 BENEFITS (Slides 45–46)
+             Figma 70:85 (clean campus bg -> click reveals centered IG story)
+             -> Figma 141:2066 (IG story Magic Moves left + dark scrim + click through 3 benefits)
+        ========================================================== -->
+        <div class="scene scene-beyond-events" data-scene="22">
+          <div class="beyond-events-shared mode-bg" id="beyondEventsShared" aria-hidden="true">
+            <img class="beyond-campus-bg" src="assets/beyond-campus.png" alt="" />
+            <div class="beyond-events-scrim"></div>
+
+            <!-- Instagram Story video/poster slot (Magic Moves from center x=340 -> left x=96) -->
+            <div class="beyond-ig-card" data-video-slot="beyond-ig-story">
+              <img class="beyond-ig-poster" src="assets/beyond-ig-poster.png" alt="Instagram story directions example" />
+            </div>
+          </div>
+
+          <!-- SLIDE 45: CAMPUS EVENT — CLEAN BG -> CLICK DISPLAYS IG VIDEO (Figma 70:85) -->
+          <section class="slide slide-beyond-ig" data-slide="44" data-title="Campus Events — Instagram Story"
+            aria-label="Campus Events — Instagram Story"></section>
+
+          <!-- SLIDE 46: CAMPUS EVENT — 3 CLICK-THROUGH BENEFITS (Figma 141:2066) -->
+          <section class="slide slide-beyond-benefits" data-slide="45" data-title="Campus Events — Key Benefits">
+            <p class="beyond-benefit beyond-benefit-1" id="beyondBenefit0">
+              Not Everyone checks Instagram
+            </p>
+            <p class="beyond-benefit beyond-benefit-2" id="beyondBenefit1">
+              <span>Send Breadcrumb link with event registration! </span><span class="beyond-benefit-small">Luma, Eventbrite</span>
+            </p>
+            <p class="beyond-benefit beyond-benefit-3" id="beyondBenefit2">
+              Everyone has easy access to directions!
+            </p>
+          </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 23: BEYOND THE GAMES — REAL-WORLD VENUES (Slides 47–50)
+             Figma 70:94 (Airport) -> 70:103 (Conference) -> 70:111 (Mall) -> 70:122 (Festival)
+        ========================================================== -->
+        <div class="scene scene-beyond-venues" data-scene="23">
+          <section class="slide slide-beyond-venue" data-slide="46" data-title="Beyond — Airports">
+            <img class="beyond-venue-photo" src="assets/beyond-airport.png" alt="Airport terminal walkway" />
+          </section>
+
+          <section class="slide slide-beyond-venue" data-slide="47" data-title="Beyond — Conferences">
+            <img class="beyond-venue-photo" src="assets/beyond-conference.png" alt="Crowded convention hall" />
+          </section>
+
+          <section class="slide slide-beyond-venue" data-slide="48" data-title="Beyond — Shopping Malls">
+            <img class="beyond-venue-photo" src="assets/beyond-mall.png" alt="Multi-level shopping mall" />
+          </section>
+
+          <section class="slide slide-beyond-venue" data-slide="49" data-title="Beyond — Music Festivals">
+            <img class="beyond-venue-photo beyond-venue-festival" src="assets/beyond-festival.png" alt="Outdoor music festival" />
+          </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 24: TAGLINE EVOLUTION (Slide 51, Figma 141:2082 -> 141:2102)
+             Click strikes through "Navigating the Olympic Village" in orange
+             and replaces it with "Instant custom mapping for any space or event."
+        ========================================================== -->
+        <div class="scene scene-tagline-shift" data-scene="24">
+          <section class="slide slide-tagline-shift" id="slideTaglineShift" data-slide="50"
+            data-title="Breadcrumbs — Any Space or Event">
+            <div class="tagline-brand anim-rise">
+              <div class="tagline-brand-bread">
+                <div class="rot-12">
+                  <img src="assets/logo-bread-gold.svg" alt="" />
+                </div>
+              </div>
+              <div class="tagline-brand-crumb tagline-brand-crumb-1">
+                <div class="rot-12">
+                  <img src="assets/crumb-gold.svg" alt="" />
+                </div>
+              </div>
+              <div class="tagline-brand-crumb tagline-brand-crumb-2">
+                <div class="rot-12">
+                  <img src="assets/crumb-gold.svg" alt="" />
+                </div>
+              </div>
+              <span class="tagline-brand-text">BREADCRUMBS</span>
+            </div>
+
+            <div class="tagline-swap-stage anim-rise-soft">
+              <div class="tagline-old-wrap" id="taglineOldWrap">
+                <span class="tagline-text tagline-old-text">Navigating the Olympic Village</span>
+                <svg class="tagline-strike-svg" viewBox="0 0 360 16" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="tagline-strike-path" d="M 2 9.5 Q 180 6.5 358 8.5" stroke="#FFC355" stroke-width="3.6"
+                    stroke-linecap="round" fill="none" />
+                </svg>
+              </div>
+              <p class="tagline-text tagline-new-text" id="taglineNewText">
+                Instant custom mapping for any space or event.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 25: THANK YOU! (Slide 52, Figma 29:424)
              Colorful LA28 wave video masked cleanly inside "THANK YOU!"
         ========================================================== -->
-        <div class="scene scene-thankyou" data-scene="22">
-          <section class="slide slide-thankyou" data-slide="44" data-title="Thank You!">
+        <div class="scene scene-thankyou" data-scene="25">
+          <section class="slide slide-thankyou" data-slide="51" data-title="Thank You!">
             <div class="thankyou-video-wrap" aria-hidden="true">
               <video class="thankyou-video" id="videoThankYouWave" muted loop playsinline preload="auto">
                 <source src="assets/transition-la28-wave.mp4" type="video/mp4" />
@@ -1457,11 +1555,11 @@
         </div>
 
         <!-- =========================================================
-             SCENE 23: CLOSING Q&A AMBIENT LOOP (Slide 46, Figma 140:1974 <-> 141:2017)
+             SCENE 26: CLOSING Q&A AMBIENT LOOP (Slide 53, Figma 140:1974 <-> 141:2017)
              10s Cover hero -> Magic Move logo left + slow upward phone carousel -> repeat
         ========================================================== -->
-        <div class="scene scene-cover-outro" data-scene="23">
-          <section class="slide slide-cover slide-cover-outro mode-cover" id="slideCoverOutro" data-slide="45"
+        <div class="scene scene-cover-outro" data-scene="26">
+          <section class="slide slide-cover slide-cover-outro mode-cover" id="slideCoverOutro" data-slide="52"
             data-title="Breadcrumbs — Closing Loop">
             <!-- Magic Move Brand Group: exact 140:1974 center <-> exact 141:2017 left (77, 224, scale 0.6336) -->
             <div class="outro-brand-anchor" id="outroBrandAnchor">
@@ -1605,10 +1703,10 @@
         </div>
 
         <!-- =========================================================
-             SCENE 24: Q&A BACKUPS (Slides 47–48, reachable via G / hash)
+             SCENE 27: Q&A BACKUPS (Slides 54–55, reachable via G / hash)
         ========================================================== -->
-        <div class="scene scene-research-backup" data-scene="24">
-          <section class="slide research-slide" data-slide="46" data-backup="true"
+        <div class="scene scene-research-backup" data-scene="27">
+          <section class="slide research-slide" data-slide="53" data-backup="true"
             data-title="Real-World Implementation &amp; Operational Feasibility"
             aria-labelledby="research-operations-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1649,7 +1747,7 @@
                   rel="noopener noreferrer">S11</a></span></div>
           </section>
 
-          <section class="slide research-slide" data-slide="47" data-backup="true"
+          <section class="slide research-slide" data-slide="54" data-backup="true"
             data-title="Key Risks &amp; Mitigation Strategies" aria-labelledby="research-risks-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
               RISKS &amp; MITIGATION <span class="research-status research-status-backup">Q&amp;A BACKUP / 02</span>
@@ -1808,7 +1906,7 @@
     </div>
   </main>
 
-  <script src="app.js?v=32"></script>
+  <script src="app.js?v=33"></script>
 </body>
 
 </html>
