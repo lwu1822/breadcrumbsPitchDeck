@@ -216,6 +216,7 @@
 
   // Slides 45–46: Beyond the Games Campus Events (IG reveal + 3 click-through benefits)
   const beyondEventsShared = document.getElementById('beyondEventsShared');
+  const videoBeyondIg = document.getElementById('videoBeyondIg');
   const beyondBenefits = [
     document.getElementById('beyondBenefit0'),
     document.getElementById('beyondBenefit1'),
@@ -1208,6 +1209,21 @@
   function setBeyondIgRevealed(revealed, { instant = false } = {}) {
     beyondIgRevealed = revealed;
     updateBeyondEventsLayer(revealed ? 'mode-center' : 'mode-bg', { instant });
+    if (videoBeyondIg) {
+      if (revealed) {
+        if (videoBeyondIg.readyState >= 1) {
+          try {
+            videoBeyondIg.currentTime = 0;
+          } catch (_) {}
+        }
+        if (videoBeyondIg.paused) {
+          const p = videoBeyondIg.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } else if (!videoBeyondIg.paused) {
+        videoBeyondIg.pause();
+      }
+    }
   }
 
   function setBeyondBenefitStep(step) {
@@ -1829,6 +1845,15 @@
     } else if (currentIndex === 45) {
       updateBeyondEventsLayer('mode-left', { instant: isSceneChange || !wasInitialized });
       setBeyondBenefitStep(revealBuild ? 3 : 0);
+      if (videoBeyondIg && videoBeyondIg.paused) {
+        if (prevIndex !== 44 && videoBeyondIg.readyState >= 1) {
+          try {
+            videoBeyondIg.currentTime = 0;
+          } catch (_) {}
+        }
+        const p = videoBeyondIg.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
     } else if (currentIndex === 50) {
       setTaglineShifted(Boolean(revealBuild));
     } else if (currentIndex === 6 || currentIndex === 7) {
