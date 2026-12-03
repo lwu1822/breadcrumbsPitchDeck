@@ -43,6 +43,11 @@
     { title: 'Competitive Analysis & Differentiation', note: 'Village fit; design scope and documented support', section: 'Evidence' },
     { title: 'Underlying Data, Technology & Privacy', note: 'Responsible data, privacy and appropriate access', section: 'Evidence' },
     { title: 'Measuring Social Impact', note: 'Independence, confidence and accessible journeys', section: 'Evidence' },
+    { title: 'Start Specific. Then Scale.', note: 'Animated TAM / SAM / SOM market rings', section: 'Market & Business' },
+    { title: 'Free for Users. Paid for by Venues.', note: 'B2B2C institutional subscription flow', section: 'Market & Business' },
+    { title: 'Simple Annual Pricing', note: 'Essential, Professional & Enterprise tiers', section: 'Market & Business' },
+    { title: 'Lean Operating Costs', note: 'Maps API, encrypted storage & core ops', section: 'Financials' },
+    { title: 'Path to Profitability at 20 Venues.', note: 'Animated Revenue vs. Costs growth chart', section: 'Financials' },
     { title: 'Real-World Implementation & Operational Feasibility', note: 'Permissions, content ownership and maintenance', section: 'Q&A', backup: true },
     { title: 'Key Risks & Mitigation Strategies', note: 'Safeguards, accountable owners and residual risks', section: 'Q&A', backup: true },
   ];
@@ -52,13 +57,16 @@
   // 6: Our Solution (Orange) | 7: Key Features | 8: How It Works (Orange)
   // 9: Pinning | 10: GMaps Compare | 11: 50% Gap | 12: Breadcrumbs Story | 13: Why Breadcrumbs
   // 14: Let's Imagine (Pink) | 15: Split Arrival | 16: Alex's Journey
-  // 17: Behind the Scenes (Blue) | 18: Evidence | 19: Q&A Backups
+  // 17: Behind the Scenes (Blue) | 18: Evidence | 19: Market & Business | 20: Financials | 21: Q&A Backups
   const SLIDE_TO_SCENE = [
     0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 5,
     6, 6, 6, 7, 7, 8, 9, 9, 10, 10, 11, 12, 12, 12, 13,
     14, 15, 16, 16, 16, 16, 16,
     17,
-    18, 18, 18, 19, 19,
+    18, 18, 18,
+    19, 19, 19,
+    20, 20,
+    21, 21,
   ];
 
   const DARK_FOOTER_SLIDES = new Set([12, 13, 14, 17, 27, 34]);
@@ -163,6 +171,11 @@
   const mealConfettiCanvas = document.getElementById('mealConfettiCanvas');
   const mealConfettiCtx = mealConfettiCanvas ? mealConfettiCanvas.getContext('2d') : null;
 
+  // Slides 39 & 43: Market & Break-Even animated counters
+  const marketTamVal = document.getElementById('marketTamVal');
+  const marketSomVal = document.getElementById('marketSomVal');
+  const breakEvenCounter = document.getElementById('breakEvenCounter');
+
   // Embedded Phone & Story Videos (auto-played on active slide, paused off-screen)
   const PHONE_VIDEOS = [
     { el: document.getElementById('videoMapOverview'), slides: [15], scene: 7 },
@@ -206,6 +219,7 @@
   let followRafId = null;
   let counterRafId = null;
   let strokeTimerId = null;
+  let bizCounterRafId = null;
   let mealConfettiRafId = null;
   let mealConfettiTimers = [];
   let gpsTimerId = null;
@@ -415,6 +429,84 @@
     }
 
     counterRafId = requestAnimationFrame(tick);
+  }
+
+  /* ========================================================================
+     3a. Slides 39 & 43 — Market TAM/SOM & Break-Even Animated Counters
+     ======================================================================== */
+  function stopBizCounters() {
+    if (bizCounterRafId !== null) {
+      cancelAnimationFrame(bizCounterRafId);
+      bizCounterRafId = null;
+    }
+  }
+
+  function startMarketCounters(extraDelay = 0) {
+    stopBizCounters();
+    if (!marketTamVal || !marketSomVal) return;
+
+    const DURATION_MS = 1350;
+    const DELAY_MS = 180 + extraDelay;
+    const startTime = performance.now() + DELAY_MS;
+
+    marketTamVal.textContent = '~$0M/yr';
+    marketSomVal.textContent = '0';
+
+    function tick(now) {
+      if (currentIndex !== 38) return;
+      if (now < startTime) {
+        bizCounterRafId = requestAnimationFrame(tick);
+        return;
+      }
+
+      const p = Math.min(1, (now - startTime) / DURATION_MS);
+      const eased = 1 - Math.pow(1 - p, 4);
+      const tam = p >= 1 ? 100 : Math.round(eased * 100);
+      const som = p >= 1 ? 15678 : Math.round(eased * 15678);
+
+      marketTamVal.textContent = `~$${tam}M/yr`;
+      marketSomVal.textContent = som.toLocaleString('en-US');
+
+      if (p < 1) {
+        bizCounterRafId = requestAnimationFrame(tick);
+      } else {
+        bizCounterRafId = null;
+      }
+    }
+
+    bizCounterRafId = requestAnimationFrame(tick);
+  }
+
+  function startBreakEvenCounter(extraDelay = 0) {
+    stopBizCounters();
+    if (!breakEvenCounter) return;
+
+    const DURATION_MS = 1100;
+    const DELAY_MS = 320 + extraDelay;
+    const startTime = performance.now() + DELAY_MS;
+
+    breakEvenCounter.textContent = '~0';
+
+    function tick(now) {
+      if (currentIndex !== 42) return;
+      if (now < startTime) {
+        bizCounterRafId = requestAnimationFrame(tick);
+        return;
+      }
+
+      const p = Math.min(1, (now - startTime) / DURATION_MS);
+      const eased = 1 - Math.pow(1 - p, 4);
+      const val = p >= 1 ? 20 : Math.round(eased * 20);
+      breakEvenCounter.textContent = `~${val}`;
+
+      if (p < 1) {
+        bizCounterRafId = requestAnimationFrame(tick);
+      } else {
+        bizCounterRafId = null;
+      }
+    }
+
+    bizCounterRafId = requestAnimationFrame(tick);
   }
 
   /* ========================================================================
@@ -1097,8 +1189,16 @@
       // Lily's Evidence Slides -> Let's go behind the scenes!: Curtain drops back down!
       return { kind: 'curtain-down', duration: 800, wash: null };
     }
+    if (lo === 18 && hi === 19) {
+      // Evidence <-> Market & Business: Horizontal Push
+      return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
+    }
+    if (lo === 19 && hi === 20) {
+      // Market & Business <-> Financials: Vertical Push
+      return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
+    }
     if (prevScene >= 18 || nextScene >= 18) {
-      // Evidence <-> Q&A Backups: Horizontal Push
+      // Other jumps among Evidence / Business / Financials / Q&A Backups: Horizontal Push
       return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
     }
 
@@ -1177,6 +1277,7 @@
     clearCrumbsGlideClasses();
     stopFollowAnimation({ resetSteps: !isSceneChange && !isCrumbsGlide && prevIndex === 25 && clamped !== 25 });
     stopAthletesAnimation();
+    stopBizCounters();
     stopMealConfetti();
     stopGpsTimer();
     clearSceneTransitionClasses();
@@ -1321,6 +1422,10 @@
       setWhyPoint2(Boolean(revealBuild));
     } else if (currentIndex === 32) {
       startMealConfetti(entryDelay);
+    } else if (currentIndex === 38) {
+      startMarketCounters(entryDelay);
+    } else if (currentIndex === 42) {
+      startBreakEvenCounter(entryDelay);
     } else if (currentIndex === 6 || currentIndex === 7) {
       // Force fresh color->grey run when arriving onto Slide 7 from another scene or via replay
       const replayGps = forceReplay || (currentIndex === 6 && prevIndex !== 7);

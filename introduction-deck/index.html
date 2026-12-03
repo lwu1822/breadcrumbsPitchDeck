@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=27" />
+  <link rel="stylesheet" href="styles.css?v=28" />
   <link rel="stylesheet" href="research-slides.css?v=3" />
 </head>
 
@@ -1097,10 +1097,312 @@
         </div>
 
         <!-- =========================================================
-             SCENE 19: Q&A BACKUPS (Slides 39–40, reachable via G / hash)
+             SCENE 19: MARKET & BUSINESS MODEL (Slides 39–41)
+             Start Specific -> Free for Users -> Simple Annual Pricing
         ========================================================== -->
-        <div class="scene scene-research-backup" data-scene="19">
-          <section class="slide research-slide" data-slide="38" data-backup="true"
+        <div class="scene scene-business" data-scene="19">
+          <!-- SLIDE 39: MARKET ANALYSIS — START SPECIFIC. THEN SCALE. -->
+          <section class="slide slide-market" data-slide="38" data-title="Start Specific. Then Scale.">
+            <h2 class="biz-heading anim-rise">Start Specific. <span class="accent-gold">Then Scale.</span></h2>
+
+            <!-- Animated Concentric Market Circles (SOM -> SAM -> TAM) -->
+            <div class="market-circles" aria-hidden="true">
+              <div class="market-ring market-ring-tam">
+                <span class="market-ring-label">TAM</span>
+              </div>
+              <div class="market-ring market-ring-sam">
+                <span class="market-ring-label">SAM</span>
+              </div>
+              <div class="market-ring market-ring-som">
+                <span class="market-ring-label">SOM</span>
+              </div>
+            </div>
+
+            <!-- 3 Clean Market Metrics -->
+            <div class="market-metrics">
+              <div class="market-metric anim-stagger" style="--stagger: 0;">
+                <span class="market-tag market-tag-tam">TAM</span>
+                <div class="market-metric-body">
+                  <div class="market-val" id="marketTamVal">~$100M/yr</div>
+                  <p class="market-desc">~10,000 U.S. universities &amp; hospitals at $10K/yr</p>
+                </div>
+              </div>
+
+              <div class="market-metric anim-stagger" style="--stagger: 1;">
+                <span class="market-tag market-tag-sam">SAM</span>
+                <div class="market-metric-body">
+                  <div class="market-val market-val-blue">25–30K</div>
+                  <p class="market-desc">LA28 Village residents, staff &amp; volunteers — free</p>
+                </div>
+              </div>
+
+              <div class="market-metric anim-stagger" style="--stagger: 2;">
+                <span class="market-tag market-tag-som">SOM</span>
+                <div class="market-metric-body">
+                  <div class="market-val market-val-gold" id="marketSomVal">15,678</div>
+                  <p class="market-desc">LA28 Olympic &amp; Paralympic athletes — free</p>
+                </div>
+              </div>
+            </div>
+
+            <p class="market-bottom-note anim-rise-soft">
+              <span class="market-note-dot" aria-hidden="true"></span>
+              Starting with LA28 — scaling to 3,931 U.S. colleges &amp; 6,100 hospitals.
+            </p>
+          </section>
+
+          <!-- SLIDE 40: BUSINESS MODEL — FREE FOR USERS. PAID FOR BY VENUES. -->
+          <section class="slide slide-bizmodel" data-slide="39" data-title="Free for Users. Paid for by Venues.">
+            <h2 class="biz-heading biz-heading-center anim-rise">
+              Free for Users. <span class="accent-gold">Paid for by Venues.</span>
+            </h2>
+
+            <div class="biz-flow-row">
+              <div class="biz-flow-card anim-stagger" style="--stagger: 0;">
+                <h3 class="biz-flow-title">Venue Budget</h3>
+                <p class="biz-flow-sub">Facilities · Accessibility · Events</p>
+              </div>
+
+              <svg class="biz-flow-arrow biz-arrow-1" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                <path class="biz-arrow-line" d="M4 12H54" stroke="#ffc355" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6" />
+                <path class="biz-arrow-head" d="M48 6L58 12L48 18" stroke="#ffc355" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+
+              <div class="biz-flow-card biz-flow-card-hero anim-stagger" style="--stagger: 1;">
+                <h3 class="biz-flow-title">Breadcrumbs</h3>
+                <p class="biz-flow-sub">Annual Institutional Subscription</p>
+              </div>
+
+              <svg class="biz-flow-arrow biz-arrow-2" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+                <path class="biz-arrow-line" d="M4 12H54" stroke="#ffc355" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6" />
+                <path class="biz-arrow-head" d="M48 6L58 12L48 18" stroke="#ffc355" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+
+              <div class="biz-flow-card anim-stagger" style="--stagger: 2;">
+                <h3 class="biz-flow-title">Free for Every User</h3>
+                <p class="biz-flow-sub">Athletes · Visitors · Staff</p>
+              </div>
+            </div>
+
+            <div class="biz-pillars">
+              <span class="biz-pillar anim-stagger" style="--stagger: 3;">Accessible</span>
+              <span class="biz-pillar anim-stagger" style="--stagger: 4;">Role-based</span>
+              <span class="biz-pillar anim-stagger" style="--stagger: 5;">Zero ads</span>
+            </div>
+          </section>
+
+          <!-- SLIDE 41: SIMPLE ANNUAL PRICING -->
+          <section class="slide slide-pricing" data-slide="40" data-title="Simple Annual Pricing">
+            <h2 class="biz-heading biz-heading-center anim-rise">
+              Simple Annual <span class="accent-gold">Pricing</span>
+            </h2>
+
+            <div class="pricing-grid">
+              <article class="pricing-card anim-stagger" style="--stagger: 0;">
+                <span class="pricing-tier pricing-tier-ess">Essential</span>
+                <div class="pricing-price">$5,000<span>/yr</span></div>
+                <p class="pricing-org">Small venues &amp; nonprofits</p>
+                <div class="pricing-meta">
+                  <span>1–2 buildings</span>
+                  <span>$500 onboarding</span>
+                </div>
+              </article>
+
+              <article class="pricing-card pricing-card-featured anim-stagger" style="--stagger: 1;">
+                <span class="pricing-tier pricing-tier-pro">Professional</span>
+                <div class="pricing-price">$10,000<span>/yr</span></div>
+                <p class="pricing-org">Universities &amp; hospitals</p>
+                <div class="pricing-meta">
+                  <span>3–10 buildings</span>
+                  <span>$750 onboarding</span>
+                </div>
+              </article>
+
+              <article class="pricing-card anim-stagger" style="--stagger: 2;">
+                <span class="pricing-tier pricing-tier-ent">Enterprise</span>
+                <div class="pricing-price">$20,000<span>/yr</span></div>
+                <p class="pricing-org">Airports &amp; major events</p>
+                <div class="pricing-meta">
+                  <span>11+ buildings</span>
+                  <span>$1,000 onboarding</span>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 20: FINANCIALS & PATH TO PROFITABILITY (Slides 42–43)
+             Lean Operating Costs -> Animated Revenue vs. Costs Bar Chart
+        ========================================================== -->
+        <div class="scene scene-financials" data-scene="20">
+          <!-- SLIDE 42: LEAN OPERATING COSTS -->
+          <section class="slide slide-costs" data-slide="41" data-title="Lean Operating Costs">
+            <h2 class="biz-heading anim-rise">Lean Operating <span class="accent-gold">Costs</span></h2>
+
+            <div class="costs-grid">
+              <article class="cost-card anim-stagger" style="--stagger: 0;">
+                <div class="cost-icon cost-icon-blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M3.6 9H20.4M3.6 15H20.4M12 3C9.6 6.2 9.6 17.8 12 21M12 3C14.4 6.2 14.4 17.8 12 21" stroke="currentColor" stroke-width="1.6" />
+                  </svg>
+                </div>
+                <div class="cost-info">
+                  <h3>Google Maps API</h3>
+                  <p>Maps Platform plans</p>
+                </div>
+                <div class="cost-amount">from $100/mo</div>
+              </article>
+
+              <article class="cost-card anim-stagger" style="--stagger: 1;">
+                <div class="cost-icon cost-icon-gold" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="5" y="11" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M8 11V7.5a4 4 0 0 1 8 0V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="cost-info">
+                  <h3>Breadcrumb Data Storage</h3>
+                  <p>Encrypted database &amp; backups</p>
+                </div>
+                <div class="cost-amount">~$170/mo</div>
+              </article>
+
+              <article class="cost-card anim-stagger" style="--stagger: 2;">
+                <div class="cost-icon cost-icon-green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3L19 6.5V12C19 16.5 15.8 19.7 12 21C8.2 19.7 5 16.5 5 12V6.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    <path d="M8.8 12.2L11 14.4L15.4 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="cost-info">
+                  <h3>Testing, Insurance &amp; Ops</h3>
+                  <p>Route audits, upkeep &amp; security</p>
+                </div>
+                <div class="cost-amount">~$14K/yr</div>
+              </article>
+
+              <article class="cost-card anim-stagger" style="--stagger: 3;">
+                <div class="cost-icon cost-icon-pink" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="9.5" cy="8.5" r="3.2" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M3.5 19c.6-3.2 2.9-5 6-5s5.4 1.8 6 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <circle cx="16.8" cy="9.5" r="2.3" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M16.8 14.2c2 .3 3.4 1.6 3.8 3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="cost-info">
+                  <h3>Internal Management</h3>
+                  <p>Core operations &amp; support</p>
+                </div>
+                <div class="cost-amount">~$118K/yr</div>
+              </article>
+            </div>
+
+            <div class="costs-pilot-bar anim-rise-soft">
+              <span>LA28 PILOT</span>
+              <p>2027–28 build &amp; pilot funded separately via grants &amp; pilot contracts</p>
+            </div>
+          </section>
+
+          <!-- SLIDE 43: PATH TO PROFITABILITY AT 20 VENUES (ANIMATED BAR CHART) -->
+          <section class="slide slide-profitability" data-slide="42" data-title="Path to Profitability at 20 Venues.">
+            <h2 class="biz-heading anim-rise">Path to Profitability <span class="accent-gold">at 20 Venues.</span></h2>
+
+            <div class="profit-chart-panel">
+              <div class="profit-chart-head">
+                <span class="profit-chart-kicker">REVENUE VS. COSTS</span>
+                <div class="profit-legend">
+                  <span><i class="legend-dot legend-rev"></i>Revenue</span>
+                  <span><i class="legend-dot legend-cost"></i>Costs</span>
+                </div>
+              </div>
+
+              <div class="profit-plot">
+                <div class="profit-gridlines" aria-hidden="true">
+                  <div class="profit-gridline"><span>$600K</span></div>
+                  <div class="profit-gridline"><span>$300K</span></div>
+                  <div class="profit-gridline profit-gridline-base"><span>$0</span></div>
+                </div>
+
+                <div class="profit-groups">
+                  <!-- 2029 -->
+                  <div class="profit-group">
+                    <div class="profit-bars">
+                      <div class="profit-bar-col">
+                        <span class="profit-bar-val" style="--bar-delay: 0.42s;">$80.5K</span>
+                        <div class="profit-bar profit-bar-rev" style="--bar-h: 27px; --bar-delay: 0.16s;"></div>
+                      </div>
+                      <div class="profit-bar-col">
+                        <span class="profit-bar-val profit-bar-val-muted" style="--bar-delay: 0.50s;">$140K</span>
+                        <div class="profit-bar profit-bar-cost" style="--bar-h: 48px; --bar-delay: 0.24s;"></div>
+                      </div>
+                    </div>
+                    <div class="profit-xlabel">
+                      <strong>2029</strong>
+                      <span class="profit-net profit-net-neg">Net −$59.5K</span>
+                      <small>8 venues</small>
+                    </div>
+                  </div>
+
+                  <!-- 2030 (Break-Even!) -->
+                  <div class="profit-group profit-group-breakeven">
+                    <div class="profit-bars">
+                      <div class="profit-bar-col">
+                        <span class="profit-bar-val profit-bar-val-gold" style="--bar-delay: 0.62s;">$203.5K</span>
+                        <div class="profit-bar profit-bar-rev" style="--bar-h: 69px; --bar-delay: 0.36s;"></div>
+                      </div>
+                      <div class="profit-bar-col">
+                        <span class="profit-bar-val profit-bar-val-muted" style="--bar-delay: 0.70s;">$190K</span>
+                        <div class="profit-bar profit-bar-cost" style="--bar-h: 65px; --bar-delay: 0.44s;"></div>
+                      </div>
+                    </div>
+                    <div class="profit-xlabel">
+                      <strong>2030</strong>
+                      <span class="profit-net profit-net-pos">Net +$13.5K</span>
+                      <small>20 venues</small>
+                    </div>
+                  </div>
+
+                  <!-- 2031 -->
+                  <div class="profit-group">
+                    <div class="profit-bars">
+                      <div class="profit-bar-col">
+                        <span class="profit-bar-val profit-bar-val-gold" style="--bar-delay: 0.84s;">$547.3K</span>
+                        <div class="profit-bar profit-bar-rev" style="--bar-h: 186px; --bar-delay: 0.56s;"></div>
+                      </div>
+                      <div class="profit-bar-col">
+                        <span class="profit-bar-val profit-bar-val-muted" style="--bar-delay: 0.92s;">$350K</span>
+                        <div class="profit-bar profit-bar-cost" style="--bar-h: 119px; --bar-delay: 0.64s;"></div>
+                      </div>
+                    </div>
+                    <div class="profit-xlabel">
+                      <strong>2031</strong>
+                      <span class="profit-net profit-net-pos">Net +$197.3K</span>
+                      <small>50 venues</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="profit-callout anim-pop">
+              <span class="profit-callout-kicker">BREAK-EVEN</span>
+              <div class="profit-callout-num" id="breakEvenCounter">~20</div>
+              <div class="profit-callout-unit">institutions</div>
+              <div class="profit-callout-divider" aria-hidden="true"></div>
+              <p class="profit-callout-sub">Profitable in <strong>Year 2</strong></p>
+              <p class="profit-callout-sub"><strong>+$197.3K</strong> net by 2031</p>
+            </aside>
+          </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 21: Q&A BACKUPS (Slides 44–45, reachable via G / hash)
+        ========================================================== -->
+        <div class="scene scene-research-backup" data-scene="21">
+          <section class="slide research-slide" data-slide="43" data-backup="true"
             data-title="Real-World Implementation &amp; Operational Feasibility"
             aria-labelledby="research-operations-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1141,7 +1443,7 @@
                   rel="noopener noreferrer">S11</a></span></div>
           </section>
 
-          <section class="slide research-slide" data-slide="39" data-backup="true"
+          <section class="slide research-slide" data-slide="44" data-backup="true"
             data-title="Key Risks &amp; Mitigation Strategies" aria-labelledby="research-risks-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
               RISKS &amp; MITIGATION <span class="research-status research-status-backup">Q&amp;A BACKUP / 02</span>
@@ -1300,7 +1602,7 @@
     </div>
   </main>
 
-  <script src="app.js?v=27"></script>
+  <script src="app.js?v=28"></script>
 </body>
 
 </html>

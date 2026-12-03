@@ -790,7 +790,11 @@ body {
 .slide.is-leaving-slide .gmaps-curve-wrap,
 .slide.is-leaving-slide .gmaps-pin-weight,
 .slide.is-leaving-slide .gmaps-pin-medical,
-.slide.is-leaving-slide .gmaps-pin-food {
+.slide.is-leaving-slide .gmaps-pin-food,
+.slide.is-leaving-slide .market-ring,
+.slide.is-leaving-slide .biz-flow-arrow,
+.slide.is-leaving-slide .profit-bar,
+.slide.is-leaving-slide .profit-bar-val {
   opacity: 1;
   transform: none;
   transition: none;
@@ -3486,6 +3490,776 @@ body {
   line-height: 1.1;
   color: var(--bg-slide);
   white-space: nowrap;
+}
+
+/* ==========================================================================
+   SCENES 19 & 20: MARKET, BUSINESS MODEL & FINANCIALS (Slides 39–43)
+   Clean dark-stage storytelling matching the Breadcrumbs deck aesthetic
+   ========================================================================== */
+
+.biz-heading {
+  position: absolute;
+  left: 66px;
+  top: 46px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.15;
+  color: var(--white);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+.biz-heading-center {
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+
+/* --- Slide 39: Market Analysis (Animated Concentric Rings + Metrics) --- */
+.market-circles {
+  position: absolute;
+  left: 72px;
+  top: 126px;
+  width: 280px;
+  height: 274px;
+}
+
+.market-ring {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.55);
+  transition:
+    opacity 0.72s var(--ease-out-expo),
+    transform 0.85s var(--ease-out-expo);
+}
+
+.market-ring-tam {
+  width: 268px;
+  height: 268px;
+  background: rgba(84, 187, 225, 0.12);
+  border: 1.5px solid rgba(84, 187, 225, 0.36);
+  padding-top: 28px;
+  color: rgba(255, 255, 255, 0.86);
+  transition-delay: 0.44s;
+}
+
+.market-ring-sam {
+  width: 180px;
+  height: 180px;
+  background: rgba(63, 198, 247, 0.2);
+  border: 1.5px solid rgba(63, 198, 247, 0.56);
+  padding-top: 26px;
+  color: var(--white);
+  transition-delay: 0.26s;
+}
+
+.market-ring-som {
+  width: 96px;
+  height: 96px;
+  background: var(--gold);
+  align-items: center;
+  color: var(--bg-slide);
+  transition-delay: 0.08s;
+}
+
+.slide-market.is-active .market-ring {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.slide-market.is-leaving-slide .market-ring {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  transition: none;
+}
+
+.market-ring-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.09em;
+}
+
+.market-metrics {
+  position: absolute;
+  left: 406px;
+  top: 132px;
+  width: 444px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.market-metric {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.market-tag {
+  flex: none;
+  width: 52px;
+  padding: 5px 0;
+  margin-top: 7px;
+  border-radius: 6px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.market-tag-tam {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+
+.market-tag-sam {
+  background: rgba(84, 187, 225, 0.18);
+  color: #7cd5f5;
+}
+
+.market-tag-som {
+  background: rgba(255, 195, 85, 0.2);
+  color: var(--gold);
+}
+
+.market-val {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.05;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+
+.market-val-blue {
+  color: #54bbe1;
+}
+
+.market-val-gold {
+  color: var(--gold);
+}
+
+.market-desc {
+  margin-top: 5px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.35;
+  color: #c8c8c8;
+}
+
+.market-bottom-note {
+  position: absolute;
+  left: 66px;
+  top: 424px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: #d8d8d8;
+}
+
+.market-note-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex: none;
+}
+
+/* --- Slide 40: Business Model Flow --- */
+.biz-flow-row {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  top: 176px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.biz-flow-card {
+  flex: 1;
+  min-width: 0;
+  height: 126px;
+  padding: 22px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.biz-flow-card-hero {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg-slide);
+}
+
+.biz-flow-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.biz-flow-card-hero .biz-flow-title {
+  color: var(--bg-slide);
+}
+
+.biz-flow-sub {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: #c8c8c8;
+}
+
+.biz-flow-card-hero .biz-flow-sub {
+  color: #3a311e;
+  font-weight: 500;
+}
+
+.biz-flow-arrow {
+  width: 58px;
+  height: 24px;
+  flex: none;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 0.55s var(--ease-out-expo),
+    transform 0.65s var(--ease-out-expo);
+}
+
+.biz-arrow-1 {
+  transition-delay: 0.28s;
+}
+
+.biz-arrow-2 {
+  transition-delay: 0.44s;
+}
+
+.slide-bizmodel.is-active .biz-flow-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.biz-pillars {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 344px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.biz-pillar {
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(255, 195, 85, 0.12);
+  border: 1px solid rgba(255, 195, 85, 0.38);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--gold);
+}
+
+/* --- Slide 41: Simple Annual Pricing --- */
+.pricing-grid {
+  position: absolute;
+  left: 62px;
+  right: 62px;
+  top: 136px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.pricing-card {
+  height: 274px;
+  padding: 26px 24px 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-card-featured {
+  background: rgba(255, 195, 85, 0.09);
+  border-color: var(--gold);
+}
+
+.pricing-tier {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.pricing-tier-ess {
+  background: rgba(106, 203, 120, 0.18);
+  color: #7ee08c;
+}
+
+.pricing-tier-pro {
+  background: var(--gold);
+  color: var(--bg-slide);
+}
+
+.pricing-tier-ent {
+  background: rgba(200, 77, 145, 0.24);
+  color: #f08cc4;
+}
+
+.pricing-price {
+  margin-top: 22px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 38px;
+  line-height: 1;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+
+.pricing-card-featured .pricing-price {
+  color: var(--gold);
+}
+
+.pricing-price span {
+  font-size: 16px;
+  font-weight: 400;
+  color: #b8b8b8;
+  margin-left: 2px;
+}
+
+.pricing-org {
+  margin-top: 14px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.35;
+  color: #e4e4e4;
+}
+
+.pricing-meta {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: #b4b4b4;
+}
+
+/* --- Slide 42: Lean Operating Costs --- */
+.costs-grid {
+  position: absolute;
+  left: 66px;
+  right: 66px;
+  top: 126px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cost-card {
+  height: 106px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cost-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.cost-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.cost-icon-blue {
+  background: rgba(84, 187, 225, 0.16);
+  color: #54bbe1;
+}
+
+.cost-icon-gold {
+  background: rgba(255, 195, 85, 0.16);
+  color: var(--gold);
+}
+
+.cost-icon-green {
+  background: rgba(106, 203, 120, 0.16);
+  color: #7ee08c;
+}
+
+.cost-icon-pink {
+  background: rgba(200, 77, 145, 0.2);
+  color: #f08cc4;
+}
+
+.cost-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.cost-info h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.cost-info p {
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.3;
+  color: #bdbdbd;
+}
+
+.cost-amount {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--gold);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.costs-pilot-bar {
+  position: absolute;
+  left: 66px;
+  right: 66px;
+  top: 378px;
+  padding: 15px 20px;
+  border-radius: 10px;
+  border-left: 3px solid var(--gold);
+  background: rgba(255, 195, 85, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.costs-pilot-bar span {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.costs-pilot-bar p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: #e6e6e6;
+}
+
+/* --- Slide 43: Path to Profitability (Animated Bar Chart + Break-Even Card) --- */
+.profit-chart-panel {
+  position: absolute;
+  left: 66px;
+  top: 114px;
+  width: 526px;
+  height: 326px;
+}
+
+.profit-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.profit-chart-kicker {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: #b8b8b8;
+}
+
+.profit-legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: #d4d4d4;
+}
+
+.profit-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.legend-rev {
+  background: var(--gold);
+}
+
+.legend-cost {
+  background: #54bbe1;
+}
+
+.profit-plot {
+  position: relative;
+  height: 288px;
+}
+
+.profit-gridlines {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 16px;
+  height: 204px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.profit-gridline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profit-gridline span {
+  width: 38px;
+  text-align: right;
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1;
+  color: #9e9e9e;
+  font-variant-numeric: tabular-nums;
+}
+
+.profit-gridline::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.13);
+}
+
+.profit-gridline-base::after {
+  border-top: 1.5px solid rgba(255, 255, 255, 0.34);
+}
+
+.profit-groups {
+  position: absolute;
+  left: 52px;
+  right: 8px;
+  top: 16px;
+  height: 272px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.profit-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profit-bars {
+  width: 100%;
+  height: 199px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+}
+
+.profit-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.profit-bar-val {
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.45s var(--ease-out-expo) var(--bar-delay, 0.4s),
+    transform 0.45s var(--ease-out-expo) var(--bar-delay, 0.4s);
+}
+
+.profit-bar-val-gold {
+  color: var(--gold);
+}
+
+.profit-bar-val-muted {
+  color: #8fd8f2;
+}
+
+.slide-profitability.is-active .profit-bar-val {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.profit-bar {
+  width: 44px;
+  height: var(--bar-h, 60px);
+  border-radius: 6px 6px 0 0;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  transition: transform 0.85s var(--ease-out-expo) var(--bar-delay, 0.2s);
+  will-change: transform;
+}
+
+.profit-bar-rev {
+  background: linear-gradient(180deg, #ffd176 0%, #ffc355 100%);
+}
+
+.profit-bar-cost {
+  background: linear-gradient(180deg, rgba(84, 187, 225, 0.68) 0%, rgba(84, 187, 225, 0.36) 100%);
+}
+
+.slide-profitability.is-active .profit-bar {
+  transform: scaleY(1);
+}
+
+.profit-xlabel {
+  margin-top: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profit-xlabel strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--white);
+}
+
+.profit-net {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.profit-net-neg {
+  color: #b4b4b4;
+}
+
+.profit-net-pos {
+  color: #7ee08c;
+}
+
+.profit-xlabel small {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: #9e9e9e;
+}
+
+/* Right-side Break-Even Hero Card */
+.profit-callout {
+  position: absolute;
+  left: 626px;
+  top: 138px;
+  width: 218px;
+  padding: 26px 22px 24px;
+  border-radius: 16px;
+  background: rgba(255, 195, 85, 0.09);
+  border: 1.5px solid var(--gold);
+  text-align: center;
+}
+
+.profit-callout-kicker {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+.profit-callout-num {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 0.95;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.profit-callout-unit {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--white);
+}
+
+.profit-callout-divider {
+  width: 44px;
+  height: 1.5px;
+  background: rgba(255, 195, 85, 0.35);
+  margin: 18px auto 14px;
+}
+
+.profit-callout-sub {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #d6d6d6;
+}
+
+.profit-callout-sub strong {
+  color: var(--white);
+  font-weight: 700;
 }
 
 /* ==========================================================================
