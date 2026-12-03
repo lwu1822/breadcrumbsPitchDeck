@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
   <link rel="stylesheet" href="research-slides.css?v=1" />
 </head>
 
@@ -865,7 +865,7 @@
         </div>
 
         <!-- =========================================================
-             SCENE 13: WHY BREADCRUMBS? (Slide 28, Figma 56:573)
+             SCENE 13: WHY BREADCRUMBS? (Slide 27, Figma 56:573)
         ========================================================== -->
         <div class="scene scene-why" data-scene="13">
           <section class="slide slide-why" data-slide="26" data-title="Why Breadcrumbs?">
@@ -885,10 +885,120 @@
         </div>
 
         <!-- =========================================================
-             SCENE 14: EVIDENCE — COMPETITION, ARCHITECTURE & IMPACT (Slides 29–31)
+             SCENE 14: LET'S IMAGINE! — ALEX RIVERS (Slide 28, Figma 56:673)
+             Slow, dreamy fade transition from Why Breadcrumbs?
         ========================================================== -->
-        <div class="scene scene-research" data-scene="14">
-          <section class="slide research-slide" data-slide="27" data-title="Competitive Analysis &amp; Differentiation"
+        <div class="scene scene-imagine" data-scene="14">
+          <section class="slide slide-imagine" data-slide="27" data-title="Let’s Imagine! — Alex Rivers">
+            <h2 class="imagine-heading anim-rise">Let’s Imagine!</h2>
+
+            <div class="imagine-portrait-frame anim-pop">
+              <img class="imagine-portrait-img" src="assets/story-alex.png" alt="Alex Rivers" />
+            </div>
+
+            <p class="imagine-name anim-rise-soft">Alex Rivers</p>
+            <p class="imagine-role anim-rise-soft">Track-and-field Athlete</p>
+          </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 15: ARRIVING & HUNGRY — SPLIT VIDEO (Slide 29, Figma 57:1322)
+        ========================================================== -->
+        <div class="scene scene-story-arrival" data-scene="15">
+          <section class="slide slide-story-arrival" data-slide="28" data-title="Arriving in LA">
+            <div class="story-split-pane story-split-left">
+              <video class="story-split-video story-plane-video" id="videoPlaneLanding" muted loop playsinline preload="auto">
+                <source src="assets/video-plane-landing.mp4" type="video/mp4" />
+              </video>
+            </div>
+
+            <div class="story-split-pane story-split-right">
+              <video class="story-split-video story-food-video" id="videoYummyFood" muted loop playsinline preload="auto">
+                <source src="assets/video-yummy-food.mp4" type="video/mp4" />
+              </video>
+            </div>
+
+            <div class="story-bottom-scrim" aria-hidden="true"></div>
+          </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 16: ALEX'S VILLAGE JOURNEY (Slides 30–34)
+             57:1342 -> 57:1384 -> 57:1372 -> 57:1405 -> 57:1419
+        ========================================================== -->
+        <div class="scene scene-story-journey" data-scene="16">
+          <!-- SLIDE 30: ONBOARDING (Figma 57:1342) -->
+          <section class="slide slide-story-step slide-story-onboarding" data-slide="29" data-title="Athlete Onboarding">
+            <img class="story-bg-photo story-bg-car" src="assets/story-car-ride.png" alt="" aria-hidden="true" />
+            <div class="story-bottom-scrim" aria-hidden="true"></div>
+
+            <div class="phone-mockup story-center-phone" data-video-slot="story-onboarding">
+              <div class="phone-screen-slot">
+                <video class="phone-screen-video" id="videoStoryOnboarding" muted loop playsinline preload="auto">
+                  <source src="assets/video-story-onboarding.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
+            </div>
+          </section>
+
+          <!-- SLIDE 31: NAVIGATE TO VILLAGE CAFE (Figma 57:1384) -->
+          <section class="slide slide-story-step slide-story-cafe" data-slide="30" data-title="Navigate to Village Cafe">
+            <img class="story-bg-photo story-bg-courtyard" src="assets/story-courtyard.png" alt="" aria-hidden="true" />
+            <div class="story-bottom-scrim" aria-hidden="true"></div>
+
+            <div class="phone-mockup story-center-phone" data-video-slot="story-navigate-cafe">
+              <div class="phone-screen-slot">
+                <video class="phone-screen-video" id="videoStoryNavigation" muted loop playsinline preload="auto">
+                  <source src="assets/video-story-navigation.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
+            </div>
+          </section>
+
+          <!-- SLIDE 32: USE BREADCRUMBS TO FIND THE RAMP (Figma 57:1372) -->
+          <section class="slide slide-story-step slide-story-ramp" data-slide="31" data-title="Use Breadcrumbs to Find the Ramp">
+            <img class="story-bg-photo story-bg-covel" src="assets/story-covel.png" alt="" aria-hidden="true" />
+            <div class="story-bottom-scrim" aria-hidden="true"></div>
+
+            <div class="phone-mockup story-center-phone" data-video-slot="story-find-ramp">
+              <div class="phone-screen-slot">
+                <video class="phone-screen-video" id="videoStoryBreadcrumbs" muted loop playsinline preload="auto">
+                  <source src="assets/video-story-breadcrumbs.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
+            </div>
+          </section>
+
+          <!-- SLIDE 33: ENJOY YOUR MEAL (Figma 57:1405) — Phone slides down off-screen! -->
+          <section class="slide slide-story-step slide-story-meal" data-slide="32" data-title="Enjoy Your Meal">
+            <img class="story-bg-photo story-bg-dining" src="assets/story-dining-hall.png" alt="" aria-hidden="true" />
+            <div class="story-bottom-scrim" aria-hidden="true"></div>
+
+            <div class="phone-mockup story-center-phone story-meal-phone" data-video-slot="story-enjoy-meal">
+              <img class="phone-mockup-frame" src="assets/phone-map-screen.png" alt="Breadcrumbs map preview" />
+            </div>
+          </section>
+
+          <!-- SLIDE 34: SEND BREADCRUMBS TO FRIENDS — PLACEHOLDER (Figma 57:1419) -->
+          <section class="slide slide-story-step slide-story-friends" data-slide="33" data-title="Send Breadcrumbs to Friends">
+            <img class="story-bg-photo story-bg-bakery" src="assets/story-bakery.png" alt="" aria-hidden="true" />
+            <div class="story-bottom-scrim" aria-hidden="true"></div>
+
+            <div class="phone-mockup story-center-phone" data-video-slot="story-send-friends">
+              <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Send Breadcrumbs placeholder" />
+              <div class="phone-screen-slot" aria-hidden="true"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 17: EVIDENCE — COMPETITION, ARCHITECTURE & IMPACT (Slides 35–37)
+        ========================================================== -->
+        <div class="scene scene-research" data-scene="17">
+          <section class="slide research-slide" data-slide="34" data-title="Competitive Analysis &amp; Differentiation"
             aria-labelledby="research-competition-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
               WHY BREADCRUMBS <span class="research-status">MAIN / EVIDENCE</span></div>
@@ -930,7 +1040,7 @@
                 testing.</span><span>Research / 01</span></div>
           </section>
 
-          <section class="slide research-slide" data-slide="28" data-title="Underlying Data, Technology &amp; Privacy"
+          <section class="slide research-slide" data-slide="35" data-title="Underlying Data, Technology &amp; Privacy"
             aria-labelledby="research-data-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
               UNDERLYING DATA &amp; TECHNOLOGY <span class="research-status">PROPOSED ARCHITECTURE</span></div>
@@ -996,7 +1106,7 @@
                   rel="noopener noreferrer">S12</a></span></div>
           </section>
 
-          <section class="slide research-slide" data-slide="29" data-title="Measuring Social Impact"
+          <section class="slide research-slide" data-slide="36" data-title="Measuring Social Impact"
             aria-labelledby="research-impact-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
               MEASURING SOCIAL IMPACT <span class="research-status">PROPOSED PILOT METRICS</span></div>
@@ -1036,10 +1146,10 @@
         </div>
 
         <!-- =========================================================
-             SCENE 15: Q&A BACKUPS (Slides 32–33, reachable via G / hash)
+             SCENE 18: Q&A BACKUPS (Slides 38–39, reachable via G / hash)
         ========================================================== -->
-        <div class="scene scene-research-backup" data-scene="15">
-          <section class="slide research-slide" data-slide="30" data-backup="true"
+        <div class="scene scene-research-backup" data-scene="18">
+          <section class="slide research-slide" data-slide="37" data-backup="true"
             data-title="Real-World Implementation &amp; Operational Feasibility"
             aria-labelledby="research-operations-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1080,7 +1190,7 @@
                   rel="noopener noreferrer">S11</a></span></div>
           </section>
 
-          <section class="slide research-slide" data-slide="31" data-backup="true"
+          <section class="slide research-slide" data-slide="38" data-backup="true"
             data-title="Key Risks &amp; Mitigation Strategies" aria-labelledby="research-risks-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
               RISKS &amp; MITIGATION <span class="research-status research-status-backup">Q&amp;A BACKUP / 02</span>
@@ -1178,7 +1288,7 @@
       <div class="hud-meta">
         <span class="hud-section" id="hudSection">Introduction</span>
         <span class="hud-sep">·</span>
-        <span class="hud-counter" id="hudCounter">1 / 30</span>
+        <span class="hud-counter" id="hudCounter">1 / 37</span>
       </div>
 
       <button class="hud-btn" id="nextBtn" type="button" title="Next slide (→ / Space)" aria-label="Next slide">
@@ -1230,7 +1340,7 @@
     </div>
   </main>
 
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 
 </html>

@@ -163,23 +163,47 @@ body {
 }
 
 @keyframes sceneEnterPushLeft {
-  from { transform: translate3d(100%, 0, 0); }
-  to { transform: translate3d(0, 0, 0); }
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @keyframes sceneLeavePushLeft {
-  from { transform: translate3d(0, 0, 0); filter: brightness(1); }
-  to { transform: translate3d(-100%, 0, 0); filter: brightness(0.75); }
+  from {
+    transform: translate3d(0, 0, 0);
+    filter: brightness(1);
+  }
+
+  to {
+    transform: translate3d(-100%, 0, 0);
+    filter: brightness(0.75);
+  }
 }
 
 @keyframes sceneEnterPushRight {
-  from { transform: translate3d(-100%, 0, 0); }
-  to { transform: translate3d(0, 0, 0); }
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @keyframes sceneLeavePushRight {
-  from { transform: translate3d(0, 0, 0); filter: brightness(1); }
-  to { transform: translate3d(100%, 0, 0); filter: brightness(0.75); }
+  from {
+    transform: translate3d(0, 0, 0);
+    filter: brightness(1);
+  }
+
+  to {
+    transform: translate3d(100%, 0, 0);
+    filter: brightness(0.75);
+  }
 }
 
 /* 2. Vertical Push (Up / Down) */
@@ -202,23 +226,47 @@ body {
 }
 
 @keyframes sceneEnterPushUp {
-  from { transform: translate3d(0, 100%, 0); }
-  to { transform: translate3d(0, 0, 0); }
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @keyframes sceneLeavePushUp {
-  from { transform: translate3d(0, 0, 0); filter: brightness(1); }
-  to { transform: translate3d(0, -100%, 0); filter: brightness(0.75); }
+  from {
+    transform: translate3d(0, 0, 0);
+    filter: brightness(1);
+  }
+
+  to {
+    transform: translate3d(0, -100%, 0);
+    filter: brightness(0.75);
+  }
 }
 
 @keyframes sceneEnterPushDown {
-  from { transform: translate3d(0, -100%, 0); }
-  to { transform: translate3d(0, 0, 0); }
+  from {
+    transform: translate3d(0, -100%, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @keyframes sceneLeavePushDown {
-  from { transform: translate3d(0, 0, 0); filter: brightness(1); }
-  to { transform: translate3d(0, 100%, 0); filter: brightness(0.75); }
+  from {
+    transform: translate3d(0, 0, 0);
+    filter: brightness(1);
+  }
+
+  to {
+    transform: translate3d(0, 100%, 0);
+    filter: brightness(0.75);
+  }
 }
 
 /* 3. Curtain Wipe (Scale <-> Village Drone Video) */
@@ -239,18 +287,35 @@ body {
 }
 
 @keyframes sceneEnterWipeLeft {
-  from { clip-path: inset(0 0 0 100%); }
-  to { clip-path: inset(0 0 0 0); }
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 @keyframes sceneEnterWipeRight {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 @keyframes sceneLeaveUnderWipe {
-  from { transform: scale(1); filter: brightness(1); }
-  to { transform: scale(0.965); filter: brightness(0.62); }
+  from {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  to {
+    transform: scale(0.965);
+    filter: brightness(0.62);
+  }
 }
 
 /* 4. Breadcrumbs Pixelated Wash Sweep (GPS Failure <-> Athlete Need & Quotes) */
@@ -271,23 +336,63 @@ body {
 }
 
 @keyframes sceneEnterWashLeft {
-  0%, 36% { opacity: 0; transform: translate3d(18px, 0, 0); }
-  58%, 100% { opacity: 1; transform: translate3d(0, 0, 0); }
+
+  0%,
+  36% {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+  }
+
+  58%,
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @keyframes sceneLeaveWashLeft {
-  0%, 34% { opacity: 1; transform: translate3d(0, 0, 0); }
-  56%, 100% { opacity: 0; transform: translate3d(-18px, 0, 0); }
+
+  0%,
+  34% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  56%,
+  100% {
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+  }
 }
 
 @keyframes sceneEnterWashRight {
-  0%, 36% { opacity: 0; transform: translate3d(-18px, 0, 0); }
-  58%, 100% { opacity: 1; transform: translate3d(0, 0, 0); }
+
+  0%,
+  36% {
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+  }
+
+  58%,
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @keyframes sceneLeaveWashRight {
-  0%, 34% { opacity: 1; transform: translate3d(0, 0, 0); }
-  56%, 100% { opacity: 0; transform: translate3d(18px, 0, 0); }
+
+  0%,
+  34% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  56%,
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+  }
 }
 
 /* 5. Expanding Orange Square Transition (Quotes <-> Our Solution) */
@@ -315,12 +420,15 @@ body {
   0% {
     clip-path: inset(50% 50% 50% 50% round 2px);
   }
+
   16% {
     clip-path: inset(47.4% 48.5% 47.4% 48.5% round 2px);
   }
+
   28% {
     clip-path: inset(47.4% 48.5% 47.4% 48.5% round 2px);
   }
+
   100% {
     clip-path: inset(0% 0% 0% 0% round 0px);
   }
@@ -331,6 +439,7 @@ body {
     transform: scale(1);
     filter: brightness(1);
   }
+
   100% {
     transform: scale(0.98);
     filter: brightness(0.8);
@@ -342,10 +451,12 @@ body {
     clip-path: inset(0% 0% 0% 0% round 0px);
     opacity: 1;
   }
+
   72% {
     clip-path: inset(47.4% 48.5% 47.4% 48.5% round 2px);
     opacity: 1;
   }
+
   100% {
     clip-path: inset(50% 50% 50% 50% round 2px);
     opacity: 0;
@@ -357,6 +468,7 @@ body {
     transform: scale(0.985);
     filter: brightness(0.85);
   }
+
   100% {
     transform: scale(1);
     filter: brightness(1);
@@ -530,6 +642,10 @@ body {
 
 .slide-footer.is-dark {
   color: var(--bg-slide);
+}
+
+.slide-footer.is-minimal .footer-course {
+  opacity: 0;
 }
 
 .footer-brand {
@@ -720,13 +836,11 @@ body {
   top: 384.5px;
   width: 652px;
   height: 1px;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.08) 0px,
-    rgba(255, 255, 255, 0.08) 4px,
-    transparent 4px,
-    transparent 12px
-  );
+  background: repeating-linear-gradient(90deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 4px,
+      transparent 4px,
+      transparent 12px);
   opacity: 0;
   transition: opacity 0.9s ease 0.35s;
 }
@@ -765,8 +879,15 @@ body {
 }
 
 @keyframes radarBreathe {
-  0%, 100% { fill-opacity: 0.48; }
-  50% { fill-opacity: 0.68; }
+
+  0%,
+  100% {
+    fill-opacity: 0.48;
+  }
+
+  50% {
+    fill-opacity: 0.68;
+  }
 }
 
 .cover-crumb {
@@ -1022,8 +1143,13 @@ body {
 }
 
 @keyframes drawHandStrokeMain {
-  from { stroke-dashoffset: 340; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 340;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* ==========================================================================
@@ -1567,7 +1693,7 @@ body {
   margin-bottom: 18px;
 }
 
-.quote-bullets li + li {
+.quote-bullets li+li {
   margin-top: 16px;
 }
 
@@ -1781,6 +1907,7 @@ body {
     opacity: 0;
     transform: translate3d(0, 12px, 0) scale(0.96);
   }
+
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -2074,11 +2201,25 @@ body {
 }
 
 /* Row positions (Slide 19, Figma 47:110) */
-.pinning-pins-stage .pin-services { transform: translate3d(444px, 228px, 0); }
-.pinning-pins-stage .pin-weight   { transform: translate3d(513px, 228px, 0); }
-.pinning-pins-stage .pin-medical  { transform: translate3d(582px, 228px, 0); }
-.pinning-pins-stage .pin-lounge   { transform: translate3d(651px, 228px, 0); }
-.pinning-pins-stage .pin-food     { transform: translate3d(720px, 228px, 0); }
+.pinning-pins-stage .pin-services {
+  transform: translate3d(444px, 228px, 0);
+}
+
+.pinning-pins-stage .pin-weight {
+  transform: translate3d(513px, 228px, 0);
+}
+
+.pinning-pins-stage .pin-medical {
+  transform: translate3d(582px, 228px, 0);
+}
+
+.pinning-pins-stage .pin-lounge {
+  transform: translate3d(651px, 228px, 0);
+}
+
+.pinning-pins-stage .pin-food {
+  transform: translate3d(720px, 228px, 0);
+}
 
 /* Slide 20: Users can navigate to village locations */
 .pin-navigate-heading {
@@ -2341,9 +2482,20 @@ body {
   transform: scale(1);
 }
 
-.gmaps-pin-weight  { left: 683px; top: 331px; }
-.gmaps-pin-medical { left: 744px; top: 403px; }
-.gmaps-pin-food    { left: 774px; top: 325px; }
+.gmaps-pin-weight {
+  left: 683px;
+  top: 331px;
+}
+
+.gmaps-pin-medical {
+  left: 744px;
+  top: 403px;
+}
+
+.gmaps-pin-food {
+  left: 774px;
+  top: 325px;
+}
 
 /* ==========================================================================
    SCENE 11: THIS ONLY TAKES YOU 50% OF THE WAY (Slide 23, Figma 49:485)
@@ -2379,9 +2531,12 @@ body {
 }
 
 @keyframes qmarkFloat {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg));
   }
+
   50% {
     transform: translate3d(0, -7px, 0) rotate(calc(var(--rot, 0deg) + 3.5deg));
   }
@@ -2613,9 +2768,20 @@ body {
   transform: translateY(0) scale(1);
 }
 
-.landmark-slot-1 { left: 125px; top: 312px; }
-.landmark-slot-2 { left: 248px; top: 313px; }
-.landmark-slot-3 { left: 376px; top: 311px; }
+.landmark-slot-1 {
+  left: 125px;
+  top: 312px;
+}
+
+.landmark-slot-2 {
+  left: 248px;
+  top: 313px;
+}
+
+.landmark-slot-3 {
+  left: 376px;
+  top: 311px;
+}
 
 .landmark-polaroid {
   width: 71.52px;
@@ -2662,9 +2828,20 @@ body {
   transform: translateY(0);
 }
 
-.landmark-caption-1 { left: 74px; top: 414px; }
-.landmark-caption-2 { left: 192px; top: 269px; }
-.landmark-caption-3 { left: 344px; top: 411px; }
+.landmark-caption-1 {
+  left: 74px;
+  top: 414px;
+}
+
+.landmark-caption-2 {
+  left: 192px;
+  top: 269px;
+}
+
+.landmark-caption-3 {
+  left: 344px;
+  top: 411px;
+}
 
 /* ==========================================================================
    SCENE 13: WHY BREADCRUMBS? (Slide 28, Figma 56:573)
@@ -2721,6 +2898,179 @@ body {
   opacity: 1;
   transform: translateY(0);
   transition: none;
+}
+
+/* ==========================================================================
+   SCENE 14: LET'S IMAGINE! — ALEX RIVERS (Slide 28, Figma 56:673)
+   ========================================================================== */
+
+.imagine-heading {
+  position: absolute;
+  left: 42px;
+  top: 38px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.1;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.imagine-portrait-frame {
+  position: absolute;
+  left: 329px;
+  top: 135px;
+  width: 211.398px;
+  height: 211.398px;
+  border-radius: 21.407px;
+  overflow: hidden;
+  background: #d9d9d9;
+}
+
+/* Exact Figma portrait crop inside the 211.4x211.4 rounded square */
+.imagine-portrait-img {
+  position: absolute;
+  left: -9.49%;
+  top: -4.76%;
+  width: 336.87%;
+  height: 189.59%;
+  max-width: none;
+  display: block;
+}
+
+.imagine-name {
+  position: absolute;
+  left: 369.14px;
+  top: 371.82px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24.083px;
+  line-height: 1.15;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.imagine-role {
+  position: absolute;
+  left: 329px;
+  top: 401px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20.069px;
+  line-height: 1.15;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   SCENE 15: ARRIVING & HUNGRY — SPLIT VIDEO (Slide 29, Figma 57:1322)
+   ========================================================================== */
+
+.story-split-pane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  background: #121212;
+}
+
+.story-split-left {
+  left: 0;
+  width: 453.33px;
+}
+
+.story-split-right {
+  left: 453.33px;
+  right: 0;
+}
+
+.story-split-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.story-plane-video {
+  object-position: 82% center;
+}
+
+.story-food-video {
+  object-position: center center;
+}
+
+.story-bottom-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 193px;
+  background: linear-gradient(to top, #000000 0%, rgba(6, 6, 6, 0) 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ==========================================================================
+   SCENE 16: ALEX'S VILLAGE JOURNEY (Slides 30–34)
+   Full-bleed village scenes + static centered phone at (346, 109)
+   ========================================================================== */
+
+.story-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+}
+
+.story-bg-courtyard {
+  object-position: center 78%;
+}
+
+.story-bg-covel {
+  object-position: center 54%;
+}
+
+.story-bg-dining {
+  object-position: center top;
+}
+
+.story-bg-bakery {
+  object-position: center top;
+}
+
+.story-center-phone {
+  left: 346px;
+  top: 109px;
+  z-index: 6;
+}
+
+/* Slide 33 (Enjoy your meal): Phone smoothly slides down off the bottom of the screen */
+.story-meal-phone {
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.slide-story-meal.is-active .story-meal-phone {
+  animation: storyMealPhoneExit 1.05s var(--ease-out-expo) 0.55s forwards;
+}
+
+.slide-story-meal.is-leaving-slide .story-meal-phone {
+  transform: translate3d(0, 440px, 0);
+  animation: none;
+}
+
+@keyframes storyMealPhoneExit {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 440px, 0);
+  }
 }
 
 /* ==========================================================================
@@ -2935,6 +3285,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

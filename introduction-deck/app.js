@@ -32,6 +32,13 @@
     { title: 'Verified Staff Leave Breadcrumbs', note: 'Staff drop visual crumbs' },
     { title: 'Athletes can follow them', note: 'Marker trail + landmark photos' },
     { title: 'Why Breadcrumbs?', note: 'Visual confidence & easy setup' },
+    { title: 'Let’s Imagine! — Alex Rivers', note: 'Dreamy fade into athlete persona', section: 'User Journey' },
+    { title: 'Arriving in LA', note: 'Split video: landing & dining craving', section: 'User Journey' },
+    { title: 'Athlete Onboarding', note: 'Signing in during Village ride', section: 'User Journey' },
+    { title: 'Navigate to Village Cafe', note: 'Finding dining hall on campus', section: 'User Journey' },
+    { title: 'Use Breadcrumbs for Ramp', note: 'Following indoor visual breadcrumbs', section: 'User Journey' },
+    { title: 'Enjoy Your Meal', note: 'Phone slides away in dining hall', section: 'User Journey' },
+    { title: 'Send Breadcrumbs to Friends', note: 'Placeholder for sharing flow', section: 'User Journey' },
     { title: 'Competitive Analysis & Differentiation', note: 'Documented strengths; proposed Village workflow', section: 'Evidence' },
     { title: 'Underlying Data, Technology & Privacy', note: 'Proposed architecture, verification and access boundaries', section: 'Evidence' },
     { title: 'Measuring Social Impact', note: 'Proposed pilot metrics, not measured outcomes', section: 'Evidence' },
@@ -43,14 +50,16 @@
   // 0: Cover | 1: People | 2: Scale | 3: Village Video | 4: GPS Fail | 5: Quotes
   // 6: Our Solution (Orange) | 7: Key Features | 8: How It Works (Orange)
   // 9: Pinning | 10: GMaps Compare | 11: 50% Gap | 12: Breadcrumbs Story | 13: Why Breadcrumbs
-  // 14: Evidence | 15: Q&A Backups
+  // 14: Let's Imagine (Pink) | 15: Split Arrival | 16: Alex's Journey | 17: Evidence | 18: Q&A Backups
   const SLIDE_TO_SCENE = [
     0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 5,
     6, 6, 6, 7, 7, 8, 9, 9, 10, 10, 11, 12, 12, 12, 13,
-    14, 14, 14, 15, 15,
+    14, 15, 16, 16, 16, 16, 16,
+    17, 17, 17, 18, 18,
   ];
 
-  const ORANGE_SLIDES = new Set([12, 13, 14, 17]);
+  const DARK_FOOTER_SLIDES = new Set([12, 13, 14, 17, 27]);
+  const MINIMAL_FOOTER_SLIDES = new Set([29, 30, 31, 32, 33]);
 
   const SCENE_ANIM_CLASSES = [
     'is-entering',
@@ -75,6 +84,8 @@
     'anim-leave-square-expand',
     'anim-enter-square-collapse',
     'anim-leave-square-collapse',
+    'anim-enter-dreamy-fade',
+    'anim-leave-dreamy-fade',
   ];
 
   // DOM References
@@ -134,13 +145,18 @@
   // Slide 27: Why Breadcrumbs? click-to-reveal second point
   const whyPoint2 = document.getElementById('whyPoint2');
 
-  // Embedded Phone Screen Videos (auto-played on active slide, paused off-screen)
+  // Embedded Phone & Story Videos (auto-played on active slide, paused off-screen)
   const PHONE_VIDEOS = [
     { el: document.getElementById('videoMapOverview'), slides: [15], scene: 7 },
     { el: document.getElementById('videoLandmarkNav'), slides: [16], scene: 7 },
     { el: document.getElementById('videoPinningNav'), slides: [19], scene: 9 },
     { el: document.getElementById('videoGmapsNav'), slides: [20, 21], scene: 10 },
     { el: document.getElementById('videoAthletesFollow'), slides: [25], scene: 12 },
+    { el: document.getElementById('videoPlaneLanding'), slides: [28], scene: 15 },
+    { el: document.getElementById('videoYummyFood'), slides: [28], scene: 15 },
+    { el: document.getElementById('videoStoryOnboarding'), slides: [29], scene: 16 },
+    { el: document.getElementById('videoStoryNavigation'), slides: [30], scene: 16 },
+    { el: document.getElementById('videoStoryBreadcrumbs'), slides: [31], scene: 16 },
   ];
 
   // HUD & Overview
@@ -825,8 +841,20 @@
       // The Breadcrumbs Story <-> Why Breadcrumbs?: Horizontal Push
       return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
     }
-    if (prevScene >= 14 || nextScene >= 14) {
-      // Product <-> Evidence <-> Q&A Backups: Horizontal Push
+    if (lo === 13 && hi === 14) {
+      // Why Breadcrumbs? <-> Let's Imagine!: Slow Dreamy Fade
+      return { kind: 'dreamy-fade', duration: 1480, wash: null };
+    }
+    if (lo === 14 && hi === 15) {
+      // Let's Imagine! <-> Split Arrival Video: Horizontal Push
+      return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
+    }
+    if (lo === 15 && hi === 16) {
+      // Split Arrival <-> Alex's Village Journey: Vertical Push
+      return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
+    }
+    if (prevScene >= 17 || nextScene >= 17) {
+      // User Journey <-> Evidence <-> Q&A Backups: Horizontal Push
       return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
     }
 
@@ -995,20 +1023,23 @@
 
     // Update HUD, footer theme, progress bar, URL hash, and overview cards
     clearTimeout(footerThemeTimerId);
-    const isOrangeSlide = ORANGE_SLIDES.has(currentIndex);
-    const wasOrangeSlide = ORANGE_SLIDES.has(prevIndex);
-    if (isSceneChange && isOrangeSlide !== wasOrangeSlide) {
+    const isDarkFooter = DARK_FOOTER_SLIDES.has(currentIndex);
+    const wasDarkFooter = DARK_FOOTER_SLIDES.has(prevIndex);
+    slideFooter.classList.toggle('is-minimal', MINIMAL_FOOTER_SLIDES.has(currentIndex));
+    if (isSceneChange && isDarkFooter !== wasDarkFooter) {
       const flipDelay =
         prevSceneIdx < 6 && nextSceneIdx === 6
           ? 360
           : prevSceneIdx === 6 && nextSceneIdx < 6
             ? 120
-            : 260;
+            : prevSceneIdx === 13 && nextSceneIdx === 14
+              ? 620
+              : 260;
       footerThemeTimerId = setTimeout(() => {
-        slideFooter.classList.toggle('is-dark', ORANGE_SLIDES.has(currentIndex));
+        slideFooter.classList.toggle('is-dark', DARK_FOOTER_SLIDES.has(currentIndex));
       }, flipDelay);
     } else {
-      slideFooter.classList.toggle('is-dark', isOrangeSlide);
+      slideFooter.classList.toggle('is-dark', isDarkFooter);
     }
 
     const isBackup = slides[currentIndex].dataset.backup === 'true';
