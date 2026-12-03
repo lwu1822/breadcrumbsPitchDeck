@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=19" />
+  <link rel="stylesheet" href="styles.css?v=20" />
   <link rel="stylesheet" href="research-slides.css?v=1" />
 </head>
 
@@ -973,7 +973,7 @@
             </div>
           </section>
 
-          <!-- SLIDE 33: ENJOY YOUR MEAL (Figma 57:1405) — Phone slides down off-screen! -->
+          <!-- SLIDE 33: ENJOY YOUR MEAL (Figma 57:1405) — Phone slides down off-screen + side confetti! -->
           <section class="slide slide-story-step slide-story-meal" data-slide="32" data-title="Enjoy Your Meal">
             <img class="story-bg-photo story-bg-dining" src="assets/story-dining-hall.png" alt="" aria-hidden="true" />
             <div class="story-bottom-scrim" aria-hidden="true"></div>
@@ -981,6 +981,8 @@
             <div class="phone-mockup story-center-phone story-meal-phone" data-video-slot="story-enjoy-meal">
               <img class="phone-mockup-frame" src="assets/phone-map-screen.png" alt="Breadcrumbs map preview" />
             </div>
+
+            <canvas class="meal-confetti-canvas" id="mealConfettiCanvas" width="1814" height="1020" aria-hidden="true"></canvas>
           </section>
 
           <!-- SLIDE 34: SEND BREADCRUMBS TO FRIENDS — PLACEHOLDER (Figma 57:1419) -->
@@ -1341,7 +1343,7 @@
     </div>
   </main>
 
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=20"></script>
 </body>
 
 </html>

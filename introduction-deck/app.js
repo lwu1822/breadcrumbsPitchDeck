@@ -145,6 +145,10 @@
   // Slide 27: Why Breadcrumbs? click-to-reveal second point
   const whyPoint2 = document.getElementById('whyPoint2');
 
+  // Slide 33: Enjoy Your Meal side-cannon confetti canvas
+  const mealConfettiCanvas = document.getElementById('mealConfettiCanvas');
+  const mealConfettiCtx = mealConfettiCanvas ? mealConfettiCanvas.getContext('2d') : null;
+
   // Embedded Phone & Story Videos (auto-played on active slide, paused off-screen)
   const PHONE_VIDEOS = [
     { el: document.getElementById('videoMapOverview'), slides: [15], scene: 7 },
@@ -183,6 +187,8 @@
   let followRafId = null;
   let counterRafId = null;
   let strokeTimerId = null;
+  let mealConfettiRafId = null;
+  let mealConfettiTimers = [];
   let gpsTimerId = null;
   let gpsPoint2Revealed = false;
   let fiftyQuestionsRevealed = false;
@@ -390,6 +396,169 @@
     }
 
     counterRafId = requestAnimationFrame(tick);
+  }
+
+  /* ========================================================================
+     3b. Slide 33 — Side-Cannon Confetti Burst (Orange, Blue & Pink Palette)
+         Fires from left and right screen edges as the phone slides away
+     ======================================================================== */
+  function stopMealConfetti() {
+    mealConfettiTimers.forEach((id) => clearTimeout(id));
+    mealConfettiTimers = [];
+    if (mealConfettiRafId !== null) {
+      cancelAnimationFrame(mealConfettiRafId);
+      mealConfettiRafId = null;
+    }
+    if (mealConfettiCanvas && mealConfettiCtx) {
+      mealConfettiCtx.setTransform(1, 0, 0, 1, 0, 0);
+      mealConfettiCtx.clearRect(0, 0, mealConfettiCanvas.width, mealConfettiCanvas.height);
+    }
+  }
+
+  function startMealConfetti(extraDelay = 0) {
+    stopMealConfetti();
+    if (!mealConfettiCanvas || !mealConfettiCtx) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const SCALE = 2; // HiDPI 1814x1020 canvas mapped to 906.67x510 stage
+    const W = STAGE_W;
+    const H = STAGE_H;
+
+    // Presentation signature Orange, Blue & Pink colors
+    const PALETTE = [
+      '#ffc355', // Breadcrumbs gold-orange
+      '#ffaa2b', // Warm orange
+      '#ffd37a', // Soft gold-orange highlight
+      '#54bbe1', // Village pin blue
+      '#4688f4', // Location dot blue
+      '#7dd0f0', // Bright sky blue
+      '#c84d91', // Let's Imagine pink
+      '#e464ab', // Vibrant pink
+      '#f28cc4', // Soft festive pink
+    ];
+
+    const particles = [];
+
+    function spawnSideVolley(countPerSide, speedBoost = 1) {
+      for (let side = 0; side < 2; side++) {
+        const fromLeft = side === 0;
+        for (let i = 0; i < countPerSide; i++) {
+          const baseAngle = fromLeft
+            ? -(0.22 + Math.random() * 0.78) // Up & right (-13deg to -57deg)
+            : Math.PI + (0.22 + Math.random() * 0.78); // Up & left
+          const speed = (7.2 + Math.random() * 7.8) * speedBoost;
+          const shapeRoll = Math.random();
+          const shape = shapeRoll < 0.56 ? 'ribbon' : shapeRoll < 0.84 ? 'square' : 'streamer';
+          const w =
+            shape === 'streamer'
+              ? 12 + Math.random() * 7
+              : shape === 'ribbon'
+                ? 7.5 + Math.random() * 4.5
+                : 6.5 + Math.random() * 3.5;
+          const h =
+            shape === 'streamer'
+              ? 3.2 + Math.random() * 1.4
+              : shape === 'ribbon'
+                ? 4.2 + Math.random() * 2.4
+                : w;
+
+          particles.push({
+            x: fromLeft ? -10 - Math.random() * 12 : W + 10 + Math.random() * 12,
+            y: H * (0.44 + Math.random() * 0.42),
+            vx: Math.cos(baseAngle) * speed,
+            vy: Math.sin(baseAngle) * speed - (1.0 + Math.random() * 2.0),
+            gravity: 0.145 + Math.random() * 0.055,
+            drag: 0.985 + Math.random() * 0.006,
+            w,
+            h,
+            color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.22,
+            tilt: Math.random() * Math.PI * 2,
+            tiltSpeed: 0.09 + Math.random() * 0.14,
+            swayPhase: Math.random() * Math.PI * 2,
+            swaySpeed: 0.045 + Math.random() * 0.04,
+            swayAmp: 0.25 + Math.random() * 0.45,
+            age: 0,
+            maxAge: 165 + Math.random() * 85,
+          });
+        }
+      }
+    }
+
+    let lastTime = 0;
+
+    function tick(now) {
+      if (currentIndex !== 32) {
+        stopMealConfetti();
+        return;
+      }
+
+      const dt = lastTime ? Math.min(2, (now - lastTime) / 16.6667) : 1;
+      lastTime = now;
+
+      mealConfettiCtx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+      mealConfettiCtx.clearRect(0, 0, W, H);
+
+      let alive = 0;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.age += dt;
+        if (p.age >= p.maxAge || p.y > H + 34) continue;
+
+        const dragFactor = Math.pow(p.drag, dt);
+        p.vx *= dragFactor;
+        p.vy = p.vy * Math.pow(0.992, dt) + p.gravity * dt;
+        p.swayPhase += p.swaySpeed * dt;
+        p.x += (p.vx + Math.sin(p.swayPhase) * p.swayAmp) * dt;
+        p.y += p.vy * dt;
+        p.rot += p.rotSpeed * dt;
+        p.tilt += p.tiltSpeed * dt;
+
+        const lifeLeft = 1 - p.age / p.maxAge;
+        const alpha = lifeLeft < 0.26 ? Math.max(0, lifeLeft / 0.26) : 1;
+        const flipScale = 0.22 + 0.78 * Math.abs(Math.cos(p.tilt));
+
+        mealConfettiCtx.save();
+        mealConfettiCtx.globalAlpha = alpha;
+        mealConfettiCtx.translate(p.x, p.y);
+        mealConfettiCtx.rotate(p.rot);
+        mealConfettiCtx.scale(1, flipScale);
+        mealConfettiCtx.fillStyle = p.color;
+        mealConfettiCtx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+        mealConfettiCtx.restore();
+
+        alive++;
+      }
+
+      if (alive > 0 || mealConfettiTimers.length > 0) {
+        mealConfettiRafId = requestAnimationFrame(tick);
+      } else {
+        mealConfettiCtx.clearRect(0, 0, W, H);
+        mealConfettiRafId = null;
+      }
+    }
+
+    // Fire right as the phone starts sliding down (0.55s CSS delay -> burst at 0.65s + layered follow-up at 0.85s)
+    const firstBurstDelay = 650 + extraDelay;
+    const secondBurstDelay = 850 + extraDelay;
+
+    const t1 = setTimeout(() => {
+      if (currentIndex !== 32) return;
+      spawnSideVolley(36, 1.0);
+      if (mealConfettiRafId === null) {
+        lastTime = 0;
+        mealConfettiRafId = requestAnimationFrame(tick);
+      }
+    }, firstBurstDelay);
+
+    const t2 = setTimeout(() => {
+      if (currentIndex !== 32) return;
+      spawnSideVolley(22, 0.88);
+      mealConfettiTimers = [];
+    }, secondBurstDelay);
+
+    mealConfettiTimers = [t1, t2];
   }
 
   /* ========================================================================
@@ -897,6 +1066,7 @@
     stopCoverAnimation();
     stopFollowAnimation({ resetSteps: !isSceneChange && prevIndex === 25 && clamped !== 25 });
     stopAthletesAnimation();
+    stopMealConfetti();
     stopGpsTimer();
     clearSceneTransitionClasses();
 
@@ -1007,6 +1177,8 @@
       setFollowStep(revealBuild ? 3 : 0, { instant: true });
     } else if (currentIndex === 26) {
       setWhyPoint2(Boolean(revealBuild));
+    } else if (currentIndex === 32) {
+      startMealConfetti(entryDelay);
     } else if (currentIndex === 6 || currentIndex === 7) {
       // Force fresh color->grey run when arriving onto Slide 7 from another scene or via replay
       const replayGps = forceReplay || (currentIndex === 6 && prevIndex !== 7);
