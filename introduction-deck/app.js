@@ -39,7 +39,7 @@
     { title: 'Use Breadcrumbs for Ramp', note: 'Following indoor visual breadcrumbs', section: 'User Journey' },
     { title: 'Enjoy Your Meal', note: 'Phone slides away in dining hall', section: 'User Journey' },
     { title: 'Send Breadcrumbs to Friends', note: 'Sharing custom breadcrumbs with friends', section: 'User Journey' },
-    { title: 'Let’s go behind the scenes!', note: 'Pixel wash in + cinematic letter zoom to Evidence', section: 'Behind the Scenes' },
+    { title: 'Let’s go behind the scenes!', note: 'Pixel wash in + curtain rise to Evidence', section: 'Behind the Scenes' },
     { title: 'Competitive Analysis & Differentiation', note: 'Village fit; design scope and documented support', section: 'Evidence' },
     { title: 'Underlying Data, Technology & Privacy', note: 'Responsible data, privacy and appropriate access', section: 'Evidence' },
     { title: 'Measuring Social Impact', note: 'Independence, confidence and accessible journeys', section: 'Evidence' },
@@ -93,10 +93,10 @@
     'anim-leave-square-collapse',
     'anim-enter-dreamy-fade',
     'anim-leave-dreamy-fade',
-    'anim-enter-letter-zoom-in',
-    'anim-leave-letter-zoom-in',
-    'anim-enter-letter-zoom-out',
-    'anim-leave-letter-zoom-out',
+    'anim-enter-curtain-up',
+    'anim-leave-curtain-up',
+    'anim-enter-curtain-down',
+    'anim-leave-curtain-down',
   ];
 
   // DOM References
@@ -109,8 +109,6 @@
   const slideWashCtx = slideWashCanvas.getContext('2d');
   const la28WaveOverlay = document.getElementById('la28WaveOverlay');
   const la28WaveVideo = document.getElementById('la28WaveVideo');
-  const sceneBehindScenes = document.getElementById('sceneBehindScenes');
-  const btsCenterLetter = document.getElementById('btsCenterLetter');
   const totalSlides = slides.length;
   const mainSlideIndices = slides.flatMap((slide, index) => (slide.dataset.backup === 'true' ? [] : [index]));
   const backupSlideIndices = slides.flatMap((slide, index) => (slide.dataset.backup === 'true' ? [index] : []));
@@ -1092,12 +1090,12 @@
       };
     }
     if (prevScene === 17 && nextScene === 18) {
-      // Let's go behind the scenes! -> Lily's Evidence Slides: Fast Cinematic Zoom Into Center Letter
-      return { kind: 'letter-zoom-in', duration: 840, wash: null };
+      // Let's go behind the scenes! -> Lily's Evidence Slides: Curtain lifts straight up!
+      return { kind: 'curtain-up', duration: 860, wash: null };
     }
     if (prevScene === 18 && nextScene === 17) {
-      // Lily's Evidence Slides -> Let's go behind the scenes!: Fast Cinematic Zoom Out From Center Letter
-      return { kind: 'letter-zoom-out', duration: 780, wash: null };
+      // Lily's Evidence Slides -> Let's go behind the scenes!: Curtain drops back down!
+      return { kind: 'curtain-down', duration: 800, wash: null };
     }
     if (prevScene >= 18 || nextScene >= 18) {
       // Evidence <-> Q&A Backups: Horizontal Push
@@ -1138,18 +1136,6 @@
     }
     void la28WaveOverlay.offsetWidth;
     la28WaveOverlay.classList.add(direction === 'left' ? 'is-sweeping-left' : 'is-sweeping-right');
-  }
-
-  function syncBtsZoomOrigin() {
-    if (!sceneBehindScenes || !btsCenterLetter) return;
-    const sceneRect = sceneBehindScenes.getBoundingClientRect();
-    const letterRect = btsCenterLetter.getBoundingClientRect();
-    if (!sceneRect.width || !sceneRect.height || !letterRect.width) return;
-    // Target the solid left vertical stem of bold 'n' so scaling fills 100% of the stage with #2d2d2d grey
-    const ox = (((letterRect.left - sceneRect.left) + letterRect.width * 0.22) / sceneRect.width) * 100;
-    const oy = (((letterRect.top - sceneRect.top) + letterRect.height * 0.58) / sceneRect.height) * 100;
-    sceneBehindScenes.style.setProperty('--bts-ox', `${ox.toFixed(3)}%`);
-    sceneBehindScenes.style.setProperty('--bts-oy', `${oy.toFixed(3)}%`);
   }
 
   function clearSceneTransitionClasses() {
@@ -1219,10 +1205,6 @@
       scenes.forEach((scene, sIdx) => {
         scene.classList.toggle('is-active', sIdx === nextSceneIdx);
       });
-
-      if (kind === 'letter-zoom-in' || kind === 'letter-zoom-out') {
-        syncBtsZoomOrigin();
-      }
 
       prevSceneEl.classList.add('is-leaving', `anim-leave-${kind}`);
       nextSceneEl.classList.add('is-entering', `anim-enter-${kind}`);
@@ -1367,9 +1349,9 @@
             : prevSceneIdx === 13 && nextSceneIdx === 14
               ? 720
               : prevSceneIdx === 17 && nextSceneIdx === 18
-                ? 480
+                ? 110
                 : prevSceneIdx === 18 && nextSceneIdx === 17
-                  ? 340
+                  ? 520
                   : 260;
       footerThemeTimerId = setTimeout(() => {
         slideFooter.classList.toggle('is-dark', DARK_FOOTER_SLIDES.has(currentIndex));

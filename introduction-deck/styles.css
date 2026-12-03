@@ -128,7 +128,6 @@ body {
 
 .scene-behind-scenes {
   background-color: #3fc6f7;
-  transform-origin: var(--bts-ox, 49.4%) var(--bts-oy, 50.8%);
 }
 
 .scene.is-active {
@@ -662,129 +661,74 @@ body {
   }
 }
 
-/* 8. Fast Cinematic Zoom Into Center Letter (Behind the Scenes -> Grey Evidence Slides) */
-.scene.anim-leave-letter-zoom-in {
+/* 8. Theater Curtain Rise (Behind the Scenes -> Grey Evidence Slides) */
+.scene.anim-leave-curtain-up {
   z-index: 28;
-  transform-origin: var(--bts-ox, 49.4%) var(--bts-oy, 50.8%);
-  will-change: transform, opacity;
-  animation: sceneLeaveLetterZoomIn 0.82s linear both;
+  will-change: transform;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.14), 0 22px 46px rgba(0, 0, 0, 0.48);
+  animation: sceneLeaveCurtainUp 0.84s var(--ease-out-expo) both;
 }
 
-.scene.anim-enter-letter-zoom-in {
+.scene.anim-enter-curtain-up {
   z-index: 20;
-  will-change: transform, opacity;
-  animation: sceneEnterFromLetterZoom 0.82s var(--ease-out-expo) both;
+  animation: sceneEnterBehindCurtain 0.84s var(--ease-out-expo) both;
 }
 
-.scene.anim-enter-letter-zoom-out {
+.scene.anim-enter-curtain-down {
   z-index: 28;
-  transform-origin: var(--bts-ox, 49.4%) var(--bts-oy, 50.8%);
-  will-change: transform, opacity;
-  animation: sceneEnterLetterZoomOut 0.76s linear both;
+  will-change: transform;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.14), 0 22px 46px rgba(0, 0, 0, 0.48);
+  animation: sceneEnterCurtainDown 0.78s var(--ease-out-expo) both;
 }
 
-.scene.anim-leave-letter-zoom-out {
+.scene.anim-leave-curtain-down {
   z-index: 18;
-  will-change: opacity;
-  animation: sceneLeaveToLetterZoom 0.76s ease both;
+  animation: sceneLeaveBehindCurtain 0.78s var(--ease-out-expo) both;
 }
 
-.scene.anim-enter-letter-zoom-out .bts-heading {
+.scene.anim-enter-curtain-down .bts-heading {
   opacity: 1;
   transform: none;
   transition: none;
 }
 
-@keyframes sceneLeaveLetterZoomIn {
-  0% {
-    transform: scale(1);
-    opacity: 1;
+@keyframes sceneLeaveCurtainUp {
+  from {
+    transform: translate3d(0, 0, 0);
   }
 
-  18% {
-    transform: scale(2.8);
-    opacity: 1;
-  }
-
-  36% {
-    transform: scale(12);
-    opacity: 1;
-  }
-
-  52% {
-    transform: scale(65);
-    opacity: 1;
-  }
-
-  66% {
-    transform: scale(280);
-    opacity: 1;
-  }
-
-  82% {
-    transform: scale(300);
-    opacity: 0;
-  }
-
-  100% {
-    transform: scale(300);
-    opacity: 0;
+  to {
+    transform: translate3d(0, -100%, 0);
   }
 }
 
-@keyframes sceneEnterFromLetterZoom {
-  0%,
-  60% {
-    opacity: 0;
-    transform: scale(0.965);
+@keyframes sceneEnterBehindCurtain {
+  from {
+    filter: brightness(0.72);
   }
 
-  100% {
-    opacity: 1;
-    transform: scale(1);
+  to {
+    filter: brightness(1);
   }
 }
 
-@keyframes sceneEnterLetterZoomOut {
-  0% {
-    transform: scale(280);
-    opacity: 0;
+@keyframes sceneEnterCurtainDown {
+  from {
+    transform: translate3d(0, -100%, 0);
   }
 
-  16% {
-    transform: scale(280);
-    opacity: 1;
-  }
-
-  32% {
-    transform: scale(65);
-    opacity: 1;
-  }
-
-  52% {
-    transform: scale(12);
-    opacity: 1;
-  }
-
-  74% {
-    transform: scale(2.6);
-    opacity: 1;
-  }
-
-  100% {
-    transform: scale(1);
-    opacity: 1;
+  to {
+    transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes sceneLeaveToLetterZoom {
-  0% {
-    opacity: 1;
+@keyframes sceneLeaveBehindCurtain {
+  from {
+    filter: brightness(1);
   }
 
-  35%,
-  100% {
-    opacity: 0;
+  to {
+    filter: brightness(0.72);
   }
 }
 
@@ -3542,10 +3486,6 @@ body {
   line-height: 1.1;
   color: var(--bg-slide);
   white-space: nowrap;
-}
-
-.bts-center-letter {
-  display: inline-block;
 }
 
 /* ==========================================================================
