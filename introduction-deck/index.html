@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=29" />
+  <link rel="stylesheet" href="styles.css?v=30" />
   <link rel="stylesheet" href="research-slides.css?v=3" />
 </head>
 
@@ -1432,10 +1432,120 @@
         </div>
 
         <!-- =========================================================
-             SCENE 22: Q&A BACKUPS (Slides 45–46, reachable via G / hash)
+             SCENE 22: THANK YOU! (Slide 45, Figma 29:424)
+             Colorful LA28 wave video masked cleanly inside "THANK YOU!"
         ========================================================== -->
-        <div class="scene scene-research-backup" data-scene="22">
-          <section class="slide research-slide" data-slide="44" data-backup="true"
+        <div class="scene scene-thankyou" data-scene="22">
+          <section class="slide slide-thankyou" data-slide="44" data-title="Thank You!">
+            <div class="thankyou-video-wrap" aria-hidden="true">
+              <video class="thankyou-video" id="videoThankYouWave" muted loop playsinline preload="auto">
+                <source src="assets/transition-la28-wave.mp4" type="video/mp4" />
+              </video>
+            </div>
+
+            <!-- Razor-sharp SVG knockout mask: #2d2d2d surround with live video shining through THANK YOU! -->
+            <svg class="thankyou-mask-svg" viewBox="0 0 906.6667 510" preserveAspectRatio="none" role="img" aria-label="THANK YOU!">
+              <defs>
+                <mask id="thankYouKnockout">
+                  <rect width="906.6667" height="510" fill="white" />
+                  <text class="thankyou-mask-text" x="453.333" y="295" text-anchor="middle" fill="black">THANK YOU!</text>
+                </mask>
+              </defs>
+              <rect width="906.6667" height="510" fill="#2d2d2d" mask="url(#thankYouKnockout)" />
+            </svg>
+          </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 23: CLOSING COVER REPEAT (Slide 46)
+             Full-circle return to the animated Breadcrumbs title screen
+        ========================================================== -->
+        <div class="scene scene-cover-outro" data-scene="23">
+          <section class="slide slide-cover slide-cover-outro" data-slide="45" data-title="Breadcrumbs — Closing Cover">
+            <div class="cover-brand">
+              <div class="cover-brand-bread">
+                <div class="rot-12">
+                  <img src="assets/logo-bread-gold.svg" alt="" />
+                </div>
+              </div>
+              <div class="cover-brand-crumb cover-brand-crumb-1">
+                <div class="rot-12">
+                  <img src="assets/crumb-gold.svg" alt="" />
+                </div>
+              </div>
+              <div class="cover-brand-crumb cover-brand-crumb-2">
+                <div class="rot-12">
+                  <img src="assets/crumb-gold.svg" alt="" />
+                </div>
+              </div>
+              <span class="cover-brand-text">BREADCRUMBS</span>
+            </div>
+
+            <h1 class="cover-title">Navigating&nbsp;&nbsp;the Olympic Village</h1>
+
+            <div class="cover-trail-layer" aria-hidden="true">
+              <div class="cover-trail-line"></div>
+
+              <div class="cover-marker-wrap" id="outroCoverMarkerWrap">
+                <div class="cover-marker-rot">
+                  <svg class="cover-marker-svg" preserveAspectRatio="none" overflow="visible" width="115.336"
+                    height="115.576" viewBox="0 0 115.336 115.576" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g>
+                      <path class="marker-cone"
+                        d="M78.6161 94.7844C87.5372 89.7331 94.3003 81.5823 97.6421 71.8547C100.984 62.1271 100.676 51.488 96.7755 41.9249L57.6678 57.7879L78.6161 94.7844Z"
+                        fill="url(#outroMarkerConeGrad)" fill-opacity="0.55" />
+                      <circle class="marker-dot" cx="53.8353" cy="56.4925" r="10.3771" fill="#2D2D2D" stroke="white"
+                        stroke-width="2.00847" />
+                    </g>
+                    <defs>
+                      <linearGradient id="outroMarkerConeGrad" x1="64.3364" y1="60.9927" x2="98.3364" y2="76.9927"
+                        gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#2E2E2E" />
+                        <stop offset="1" stop-color="#949494" stop-opacity="0.78" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="cover-crumb" id="outroCoverCrumb0" data-crumb-index="0" style="left: 231.41px; top: 378px;">
+                <div class="rot-12">
+                  <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path class="crumb-path"
+                      d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="cover-crumb" id="outroCoverCrumb1" data-crumb-index="1" style="left: 448.41px; top: 378px;">
+                <div class="rot-12">
+                  <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path class="crumb-path"
+                      d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="cover-crumb" id="outroCoverCrumb2" data-crumb-index="2" style="left: 665.41px; top: 378px;">
+                <div class="rot-12">
+                  <svg class="crumb-svg" viewBox="0 0 11.5284 11.5542" overflow="visible" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path class="crumb-path"
+                      d="M0.143347 1.95677L0.242368 1.86061C0.892875 1.76067 1.53354 1.63477 2.17987 1.51004C3.3237 1.2966 4.46395 1.06587 5.60062 0.817923C6.66541 0.575497 7.70992 0.309686 8.78903 0.128672C9.19586 0.0604296 9.19884 -0.118377 9.6346 0.120023C9.80759 0.638966 9.92689 1.25538 10.0548 1.79443C10.4384 3.41011 10.7477 5.06095 11.0686 6.68933C11.1703 7.20535 11.6127 9.08791 11.5142 9.49185C11.3222 9.76544 10.4178 9.83923 10.0623 9.92624C8.57488 10.2902 7.05792 10.5364 5.5693 10.8988C5.44702 10.9285 5.2967 10.9251 5.17292 10.952C4.69749 11.1241 4.21938 11.1711 3.72695 11.2713C3.14504 11.3897 2.3815 11.7485 1.80675 11.4174C1.73606 11.2563 1.70862 11.0647 1.66865 10.8919C1.41215 9.784 1.21351 8.66248 0.989513 7.54823C0.681234 5.97138 0.322893 4.39643 0.0836952 2.80696C0.051483 2.59463 -0.0588753 2.37702 0.0407437 2.16558C0.0535988 2.10916 0.0638244 2.0526 0.071764 1.99531L0.143347 1.95677Z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 24: Q&A BACKUPS (Slides 47–48, reachable via G / hash)
+        ========================================================== -->
+        <div class="scene scene-research-backup" data-scene="24">
+          <section class="slide research-slide" data-slide="46" data-backup="true"
             data-title="Real-World Implementation &amp; Operational Feasibility"
             aria-labelledby="research-operations-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1476,7 +1586,7 @@
                   rel="noopener noreferrer">S11</a></span></div>
           </section>
 
-          <section class="slide research-slide" data-slide="45" data-backup="true"
+          <section class="slide research-slide" data-slide="47" data-backup="true"
             data-title="Key Risks &amp; Mitigation Strategies" aria-labelledby="research-risks-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
               RISKS &amp; MITIGATION <span class="research-status research-status-backup">Q&amp;A BACKUP / 02</span>
@@ -1635,7 +1745,7 @@
     </div>
   </main>
 
-  <script src="app.js?v=29"></script>
+  <script src="app.js?v=30"></script>
 </body>
 
 </html>

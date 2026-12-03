@@ -4323,6 +4323,59 @@ body {
 }
 
 /* ==========================================================================
+   SCENE 22: THANK YOU! (Slide 45, Figma 29:424)
+   Live looping LA28 colorful wave video masked cleanly inside "THANK YOU!"
+   ========================================================================== */
+
+.thankyou-video-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.65s var(--ease-out-expo) 0.1s;
+}
+
+.slide-thankyou.is-active .thankyou-video-wrap,
+.slide-thankyou.is-leaving-slide .thankyou-video-wrap {
+  opacity: 1;
+}
+
+.slide-thankyou.is-leaving-slide .thankyou-video-wrap {
+  transition: none;
+}
+
+.thankyou-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* Crop bottom-right badge so colorful mosaic flows edge-to-edge through the letters */
+  transform: scale(1.16);
+  transform-origin: 28% 22%;
+}
+
+.thankyou-mask-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.thankyou-mask-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 70px;
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
    AUTO-HIDING PRESENTER HUD & OVERVIEW MODAL
    ========================================================================== */
 

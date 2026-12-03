@@ -49,6 +49,8 @@
     { title: 'Lean Operating Costs', note: 'Maps API, encrypted storage & core ops', section: 'Financials' },
     { title: 'Path to Profitability at 20 Venues.', note: 'Animated Revenue vs. Costs growth chart', section: 'Financials' },
     { title: 'Beyond the Games', note: 'LA28 wave in + advancing perspective breadcrumb path', section: 'Beyond the Games' },
+    { title: 'Thank You!', note: 'Colorful LA28 wave masked inside THANK YOU!', section: 'Closing' },
+    { title: 'Breadcrumbs — Closing Cover', note: 'Full-circle animated cover trail', section: 'Closing' },
     { title: 'Real-World Implementation & Operational Feasibility', note: 'Permissions, content ownership and maintenance', section: 'Q&A', backup: true },
     { title: 'Key Risks & Mitigation Strategies', note: 'Safeguards, accountable owners and residual risks', section: 'Q&A', backup: true },
   ];
@@ -59,7 +61,7 @@
   // 9: Pinning | 10: GMaps Compare | 11: 50% Gap | 12: Breadcrumbs Story | 13: Why Breadcrumbs
   // 14: Let's Imagine (Pink) | 15: Split Arrival | 16: Alex's Journey
   // 17: Behind the Scenes (Blue) | 18: Evidence | 19: Market & Business | 20: Financials
-  // 21: Beyond the Games (White) | 22: Q&A Backups
+  // 21: Beyond the Games (White) | 22: Thank You (Masked Wave) | 23: Closing Cover | 24: Q&A Backups
   const SLIDE_TO_SCENE = [
     0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 5,
     6, 6, 6, 7, 7, 8, 9, 9, 10, 10, 11, 12, 12, 12, 13,
@@ -69,7 +71,9 @@
     19, 19, 19,
     20, 20,
     21,
-    22, 22,
+    22,
+    23,
+    24, 24,
   ];
 
   const DARK_FOOTER_SLIDES = new Set([12, 13, 14, 17, 27, 34, 43]);
@@ -148,13 +152,25 @@
     document.getElementById('followStep2'),
   ];
 
-  // Slide 1: Cover trail elements
-  const coverMarkerWrap = document.getElementById('coverMarkerWrap');
-  const coverCrumbs = [
-    document.getElementById('coverCrumb0'),
-    document.getElementById('coverCrumb1'),
-    document.getElementById('coverCrumb2'),
-  ];
+  // Slide 1 & Slide 46 (Closing Cover): Cover trail elements
+  const COVER_INSTANCES = {
+    0: {
+      markerWrap: document.getElementById('coverMarkerWrap'),
+      crumbs: [
+        document.getElementById('coverCrumb0'),
+        document.getElementById('coverCrumb1'),
+        document.getElementById('coverCrumb2'),
+      ],
+    },
+    45: {
+      markerWrap: document.getElementById('outroCoverMarkerWrap'),
+      crumbs: [
+        document.getElementById('outroCoverCrumb0'),
+        document.getElementById('outroCoverCrumb1'),
+        document.getElementById('outroCoverCrumb2'),
+      ],
+    },
+  };
 
   // Slide 4: Counter + hand-drawn stroke
   const athleteCounterEl = document.getElementById('athleteCounter');
@@ -201,6 +217,7 @@
     { el: document.getElementById('videoStoryNavigation'), slides: [30], scene: 16 },
     { el: document.getElementById('videoStoryBreadcrumbs'), slides: [31], scene: 16 },
     { el: document.getElementById('videoStorySendFriends'), slides: [33], scene: 16 },
+    { el: document.getElementById('videoThankYouWave'), slides: [44], scene: 22 },
   ];
 
   // HUD & Overview
@@ -270,9 +287,9 @@
     return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
-  function setTargetCrumb(targetIdx) {
-    coverCrumbs.forEach((crumb, i) => {
-      crumb.classList.toggle('is-target', i === targetIdx);
+  function setTargetCrumb(crumbs, targetIdx) {
+    crumbs.forEach((crumb, i) => {
+      if (crumb) crumb.classList.toggle('is-target', i === targetIdx);
     });
   }
 
@@ -281,11 +298,14 @@
       cancelAnimationFrame(coverRafId);
       coverRafId = null;
     }
-    setTargetCrumb(-1);
+    Object.values(COVER_INSTANCES).forEach(({ crumbs }) => setTargetCrumb(crumbs, -1));
   }
 
-  function startCoverAnimation() {
+  function startCoverAnimation(targetSlideIndex = 0) {
     stopCoverAnimation();
+    const instance = COVER_INSTANCES[targetSlideIndex];
+    if (!instance || !instance.markerWrap) return;
+    const { markerWrap, crumbs } = instance;
 
     // Marker circle starts centered at x=14.62px (tx=0).
     // Breadcrumb centers: 238.25, 455.25, 672.25 => tx: 223.63, 440.63, 657.63
@@ -320,7 +340,7 @@
     const startTime = performance.now();
 
     function tick(now) {
-      if (currentIndex !== 0) return;
+      if (currentIndex !== targetSlideIndex) return;
 
       const elapsed = now - startTime;
       let tx = TX_START;
@@ -372,9 +392,9 @@
         }
       }
 
-      coverMarkerWrap.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
-      coverMarkerWrap.style.opacity = opacity.toFixed(3);
-      setTargetCrumb(targetCrumb);
+      markerWrap.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
+      markerWrap.style.opacity = opacity.toFixed(3);
+      setTargetCrumb(crumbs, targetCrumb);
 
       coverRafId = requestAnimationFrame(tick);
     }
@@ -1435,6 +1455,18 @@
         la28Wave: { direction: dir },
       };
     }
+    if (lo === 21 && hi === 22) {
+      // Beyond the Games <-> Thank You!: Vertical Push
+      return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
+    }
+    if (lo === 22 && hi === 23) {
+      // Thank You! <-> Closing Cover Repeat: Full Pixelated Breadcrumbs Wash Sweep
+      return {
+        kind: forward ? 'wash-left' : 'wash-right',
+        duration: 880,
+        wash: { direction: dir, mode: 'wash', duration: 860 },
+      };
+    }
     if (prevScene >= 18 || nextScene >= 18) {
       // Other jumps among Evidence / Business / Financials / Q&A Backups: Horizontal Push
       return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
@@ -1653,8 +1685,8 @@
         ? 620
         : 260
       : 0;
-    if (currentIndex === 0) {
-      startCoverAnimation();
+    if (currentIndex === 0 || currentIndex === 45) {
+      startCoverAnimation(currentIndex);
     } else if (currentIndex === 3) {
       startAthletesAnimation(entryDelay);
     } else if (currentIndex === 22) {
