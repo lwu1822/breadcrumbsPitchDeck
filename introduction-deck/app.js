@@ -38,7 +38,7 @@
     { title: 'Navigate to Village Cafe', note: 'Finding dining hall on campus', section: 'User Journey' },
     { title: 'Use Breadcrumbs for Ramp', note: 'Following indoor visual breadcrumbs', section: 'User Journey' },
     { title: 'Enjoy Your Meal', note: 'Phone slides away in dining hall', section: 'User Journey' },
-    { title: 'Send Breadcrumbs to Friends', note: 'Placeholder for sharing flow', section: 'User Journey' },
+    { title: 'Send Breadcrumbs to Friends', note: 'Sharing custom breadcrumbs with friends', section: 'User Journey' },
     { title: 'Competitive Analysis & Differentiation', note: 'Village fit; design scope and documented support', section: 'Evidence' },
     { title: 'Underlying Data, Technology & Privacy', note: 'Responsible data, privacy and appropriate access', section: 'Evidence' },
     { title: 'Measuring Social Impact', note: 'Independence, confidence and accessible journeys', section: 'Evidence' },
@@ -164,6 +164,7 @@
     { el: document.getElementById('videoStoryOnboarding'), slides: [29], scene: 16 },
     { el: document.getElementById('videoStoryNavigation'), slides: [30], scene: 16 },
     { el: document.getElementById('videoStoryBreadcrumbs'), slides: [31], scene: 16 },
+    { el: document.getElementById('videoStorySendFriends'), slides: [33], scene: 16 },
   ];
 
   // HUD & Overview

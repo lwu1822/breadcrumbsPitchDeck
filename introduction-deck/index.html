@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=23" />
   <link rel="stylesheet" href="research-slides.css?v=3" />
 </head>
 
@@ -1011,14 +1011,18 @@
             <canvas class="meal-confetti-canvas" id="mealConfettiCanvas" width="1814" height="1020" aria-hidden="true"></canvas>
           </section>
 
-          <!-- SLIDE 34: SEND BREADCRUMBS TO FRIENDS — PLACEHOLDER (Figma 57:1419) -->
+          <!-- SLIDE 34: SEND BREADCRUMBS TO FRIENDS (Figma 57:1419) -->
           <section class="slide slide-story-step slide-story-friends" data-slide="33" data-title="Send Breadcrumbs to Friends">
             <img class="story-bg-photo story-bg-bakery" src="assets/story-bakery.png" alt="" aria-hidden="true" />
             <div class="story-bottom-scrim" aria-hidden="true"></div>
 
             <div class="phone-mockup story-center-phone" data-video-slot="story-send-friends">
-              <img class="phone-mockup-frame" src="assets/phone-mockup.png" alt="Send Breadcrumbs placeholder" />
-              <div class="phone-screen-slot" aria-hidden="true"></div>
+              <div class="phone-screen-slot">
+                <video class="phone-screen-video" id="videoStorySendFriends" muted loop playsinline preload="auto">
+                  <source src="assets/video-story-send-friends.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <img class="phone-bezel-overlay" src="assets/phone-bezel.png" alt="" />
             </div>
           </section>
         </div>
@@ -1277,7 +1281,7 @@
     </div>
   </main>
 
-  <script src="app.js?v=22"></script>
+  <script src="app.js?v=23"></script>
 </body>
 
 </html>
