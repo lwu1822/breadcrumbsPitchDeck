@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="styles.css?v=24" />
   <link rel="stylesheet" href="research-slides.css?v=3" />
 </head>
 
@@ -1176,6 +1176,15 @@
         <canvas class="slide-wash-canvas" id="slideWashCanvas" width="907" height="510" aria-hidden="true"></canvas>
 
         <!-- =========================================================
+             LA28 MULTI-COLOR WAVE TRANSITION OVERLAY (Slide 4 <-> Slide 5)
+        ========================================================== -->
+        <div class="la28-wave-overlay" id="la28WaveOverlay" aria-hidden="true">
+          <video class="la28-wave-video" id="la28WaveVideo" muted playsinline preload="auto">
+            <source src="assets/transition-la28-wave.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <!-- =========================================================
              PERSISTENT FOOTER BAR (Adapts dark/light per slide background)
         ========================================================== -->
         <footer class="slide-footer" id="slideFooter" aria-hidden="true">
@@ -1281,7 +1290,7 @@
     </div>
   </main>
 
-  <script src="app.js?v=23"></script>
+  <script src="app.js?v=24"></script>
 </body>
 
 </html>

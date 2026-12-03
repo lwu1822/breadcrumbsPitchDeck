@@ -76,6 +76,10 @@
     'anim-leave-wipe-left',
     'anim-enter-wipe-right',
     'anim-leave-wipe-right',
+    'anim-enter-wave-left',
+    'anim-leave-wave-left',
+    'anim-enter-wave-right',
+    'anim-leave-wave-right',
     'anim-enter-wash-left',
     'anim-leave-wash-left',
     'anim-enter-wash-right',
@@ -96,6 +100,8 @@
   const slides = Array.from(document.querySelectorAll('.slide'));
   const slideWashCanvas = document.getElementById('slideWashCanvas');
   const slideWashCtx = slideWashCanvas.getContext('2d');
+  const la28WaveOverlay = document.getElementById('la28WaveOverlay');
+  const la28WaveVideo = document.getElementById('la28WaveVideo');
   const totalSlides = slides.length;
   const mainSlideIndices = slides.flatMap((slide, index) => (slide.dataset.backup === 'true' ? [] : [index]));
   const backupSlideIndices = slides.flatMap((slide, index) => (slide.dataset.backup === 'true' ? [index] : []));
@@ -992,11 +998,12 @@
       return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
     }
     if (lo === 2 && hi === 3) {
-      // ~17k Scale <-> Village Drone Video: Curtain Wipe + Scattered Orange Breadcrumb Pixels
+      // ~17k Scale <-> Village Drone Video: Quick LA28 Multi-Color Video Wave Swap
       return {
-        kind: forward ? 'wipe-left' : 'wipe-right',
-        duration: 800,
-        wash: { direction: dir, mode: 'edge', duration: 780 },
+        kind: forward ? 'wave-left' : 'wave-right',
+        duration: 1160,
+        wash: null,
+        la28Wave: { direction: dir },
       };
     }
     if (lo === 3 && hi === 4) {
@@ -1076,6 +1083,34 @@
     };
   }
 
+  function stopLa28Wave() {
+    if (!la28WaveOverlay || !la28WaveVideo) return;
+    la28WaveOverlay.classList.remove('is-sweeping-left', 'is-sweeping-right');
+    if (!la28WaveVideo.paused) {
+      la28WaveVideo.pause();
+    }
+  }
+
+  function startLa28Wave({ direction = 'left' } = {}) {
+    if (!la28WaveOverlay || !la28WaveVideo) return;
+    stopLa28Wave();
+    if (la28WaveVideo.readyState >= 1) {
+      try {
+        la28WaveVideo.currentTime = 0;
+      } catch (_) {}
+    }
+    la28WaveVideo.defaultPlaybackRate = 4.4;
+    la28WaveVideo.playbackRate = 4.4;
+    const p = la28WaveVideo.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        la28WaveVideo.playbackRate = 4.4;
+      }).catch(() => {});
+    }
+    void la28WaveOverlay.offsetWidth;
+    la28WaveOverlay.classList.add(direction === 'left' ? 'is-sweeping-left' : 'is-sweeping-right');
+  }
+
   function clearSceneTransitionClasses() {
     if (sceneTransitionTimerId !== null) {
       clearTimeout(sceneTransitionTimerId);
@@ -1084,6 +1119,7 @@
     scenes.forEach((s) => s.classList.remove(...SCENE_ANIM_CLASSES));
     slides.forEach((sl) => sl.classList.remove('is-leaving-slide'));
     stopPixelWash();
+    stopLa28Wave();
   }
 
   function goToSlide(nextIndex, { forceReplay = false, revealBuild = false } = {}) {
@@ -1122,7 +1158,7 @@
     hasInitialized = true;
 
     if (isSceneChange) {
-      const { kind, duration, wash } = getSceneTransition(prevSceneIdx, nextSceneIdx);
+      const { kind, duration, wash, la28Wave } = getSceneTransition(prevSceneIdx, nextSceneIdx);
       const prevSceneEl = scenes[prevSceneIdx];
       const nextSceneEl = scenes[nextSceneIdx];
 
@@ -1148,6 +1184,9 @@
 
       if (wash) {
         startPixelWash(wash);
+      }
+      if (la28Wave) {
+        startLa28Wave(la28Wave);
       }
 
       // Keep drone footage & departing phone videos playing smoothly while scene exits
@@ -1242,7 +1281,7 @@
     }
 
     // Kick off slide-specific animations (slight delay when arriving via a physical scene transition)
-    const entryDelay = isSceneChange ? 260 : 0;
+    const entryDelay = isSceneChange ? (prevSceneIdx === 3 && nextSceneIdx === 2 ? 620 : 260) : 0;
     if (currentIndex === 0) {
       startCoverAnimation();
     } else if (currentIndex === 3) {
