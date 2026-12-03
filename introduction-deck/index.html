@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=29" />
   <link rel="stylesheet" href="research-slides.css?v=3" />
 </head>
 
@@ -1399,10 +1399,43 @@
         </div>
 
         <!-- =========================================================
-             SCENE 21: Q&A BACKUPS (Slides 44–45, reachable via G / hash)
+             SCENE 21: BEYOND THE GAMES (Slide 44, Figma 29:422)
+             LA28 multi-color wave transition in + chunked perspective breadcrumb path walk
         ========================================================== -->
-        <div class="scene scene-research-backup" data-scene="21">
-          <section class="slide research-slide" data-slide="43" data-backup="true"
+        <div class="scene scene-beyond" data-scene="21">
+          <section class="slide slide-beyond" data-slide="43" data-title="Beyond the Games">
+            <h2 class="beyond-heading anim-rise">Beyond the Games</h2>
+
+            <!-- Crisp 1-point perspective horizon & road lines (exact Figma 29:422 geometry) -->
+            <svg class="beyond-road-svg" viewBox="0 0 906.6667 510" fill="none" aria-hidden="true">
+              <line x1="0" y1="307" x2="906.6667" y2="307" stroke="#2D2D2D" stroke-width="1" />
+              <line x1="348" y1="307" x2="0" y2="508.6" stroke="#2D2D2D" stroke-width="1" />
+              <line x1="567" y1="307" x2="906.6667" y2="503.8" stroke="#2D2D2D" stroke-width="1" />
+            </svg>
+
+            <!-- Clipped below horizon (y >= 307px) so breadcrumbs emerge cleanly from the horizon -->
+            <div class="beyond-path-stage" aria-hidden="true">
+              <svg class="beyond-crumb-el" id="beyondCrumb0" viewBox="0 0 120 38.6626" fill="none" overflow="visible">
+                <path class="beyond-crumb-fill" d="M17.5 0H107.5L120 38.6626H0L17.5 0Z" fill="#FFC355" />
+                <path class="beyond-crumb-stroke" d="M17.5 0H107.5L120 38.6626H0L17.5 0Z" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter" />
+              </svg>
+              <svg class="beyond-crumb-el" id="beyondCrumb1" viewBox="0 0 120 38.6626" fill="none" overflow="visible">
+                <path class="beyond-crumb-fill" d="M17.5 0H107.5L120 38.6626H0L17.5 0Z" fill="#FFC355" />
+                <path class="beyond-crumb-stroke" d="M17.5 0H107.5L120 38.6626H0L17.5 0Z" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter" />
+              </svg>
+              <svg class="beyond-crumb-el" id="beyondCrumb2" viewBox="0 0 120 38.6626" fill="none" overflow="visible">
+                <path class="beyond-crumb-fill" d="M17.5 0H107.5L120 38.6626H0L17.5 0Z" fill="#FFC355" />
+                <path class="beyond-crumb-stroke" d="M17.5 0H107.5L120 38.6626H0L17.5 0Z" stroke="#000000" stroke-width="2.6" stroke-linejoin="miter" />
+              </svg>
+            </div>
+          </section>
+        </div>
+
+        <!-- =========================================================
+             SCENE 22: Q&A BACKUPS (Slides 45–46, reachable via G / hash)
+        ========================================================== -->
+        <div class="scene scene-research-backup" data-scene="22">
+          <section class="slide research-slide" data-slide="44" data-backup="true"
             data-title="Real-World Implementation &amp; Operational Feasibility"
             aria-labelledby="research-operations-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1443,7 +1476,7 @@
                   rel="noopener noreferrer">S11</a></span></div>
           </section>
 
-          <section class="slide research-slide" data-slide="44" data-backup="true"
+          <section class="slide research-slide" data-slide="45" data-backup="true"
             data-title="Key Risks &amp; Mitigation Strategies" aria-labelledby="research-risks-title">
             <div class="research-kicker"><span class="research-crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
               RISKS &amp; MITIGATION <span class="research-status research-status-backup">Q&amp;A BACKUP / 02</span>
@@ -1602,7 +1635,7 @@
     </div>
   </main>
 
-  <script src="app.js?v=28"></script>
+  <script src="app.js?v=29"></script>
 </body>
 
 </html>

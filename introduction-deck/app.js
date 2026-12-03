@@ -48,6 +48,7 @@
     { title: 'Simple Annual Pricing', note: 'Essential, Professional & Enterprise tiers', section: 'Market & Business' },
     { title: 'Lean Operating Costs', note: 'Maps API, encrypted storage & core ops', section: 'Financials' },
     { title: 'Path to Profitability at 20 Venues.', note: 'Animated Revenue vs. Costs growth chart', section: 'Financials' },
+    { title: 'Beyond the Games', note: 'LA28 wave in + advancing perspective breadcrumb path', section: 'Beyond the Games' },
     { title: 'Real-World Implementation & Operational Feasibility', note: 'Permissions, content ownership and maintenance', section: 'Q&A', backup: true },
     { title: 'Key Risks & Mitigation Strategies', note: 'Safeguards, accountable owners and residual risks', section: 'Q&A', backup: true },
   ];
@@ -57,7 +58,8 @@
   // 6: Our Solution (Orange) | 7: Key Features | 8: How It Works (Orange)
   // 9: Pinning | 10: GMaps Compare | 11: 50% Gap | 12: Breadcrumbs Story | 13: Why Breadcrumbs
   // 14: Let's Imagine (Pink) | 15: Split Arrival | 16: Alex's Journey
-  // 17: Behind the Scenes (Blue) | 18: Evidence | 19: Market & Business | 20: Financials | 21: Q&A Backups
+  // 17: Behind the Scenes (Blue) | 18: Evidence | 19: Market & Business | 20: Financials
+  // 21: Beyond the Games (White) | 22: Q&A Backups
   const SLIDE_TO_SCENE = [
     0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 5, 5,
     6, 6, 6, 7, 7, 8, 9, 9, 10, 10, 11, 12, 12, 12, 13,
@@ -66,10 +68,11 @@
     18, 18, 18,
     19, 19, 19,
     20, 20,
-    21, 21,
+    21,
+    22, 22,
   ];
 
-  const DARK_FOOTER_SLIDES = new Set([12, 13, 14, 17, 27, 34]);
+  const DARK_FOOTER_SLIDES = new Set([12, 13, 14, 17, 27, 34, 43]);
   const MINIMAL_FOOTER_SLIDES = new Set([29, 30, 31, 32, 33]);
 
   const SCENE_ANIM_CLASSES = [
@@ -176,6 +179,13 @@
   const marketSomVal = document.getElementById('marketSomVal');
   const breakEvenCounter = document.getElementById('breakEvenCounter');
 
+  // Slide 44: Beyond the Games perspective breadcrumb path
+  const beyondCrumbs = [
+    document.getElementById('beyondCrumb0'),
+    document.getElementById('beyondCrumb1'),
+    document.getElementById('beyondCrumb2'),
+  ];
+
   // Embedded Phone & Story Videos (auto-played on active slide, paused off-screen)
   const PHONE_VIDEOS = [
     { el: document.getElementById('videoMapOverview'), slides: [15], scene: 7 },
@@ -216,6 +226,7 @@
   let footerThemeTimerId = null;
   let washRafId = null;
   let coverRafId = null;
+  let beyondRafId = null;
   let followRafId = null;
   let counterRafId = null;
   let strokeTimerId = null;
@@ -477,6 +488,115 @@
     bizCounterRafId = requestAnimationFrame(tick);
   }
 
+  /* ========================================================================
+     3c. Slide 44 — Beyond the Games Perspective Breadcrumb Path Walker
+         Matches the Cover slide rhythm (1500ms chunked step + 520ms hold):
+         - Highlights the farther breadcrumb with the black outline as we step toward it
+         - Old near breadcrumb grows larger & moves off the bottom of the screen
+         - Farther breadcrumb grows larger & moves into the near slot
+         - A fresh distant breadcrumb emerges from the horizon into the far slot
+     ======================================================================== */
+  function stopBeyondAnimation() {
+    if (beyondRafId !== null) {
+      cancelAnimationFrame(beyondRafId);
+      beyondRafId = null;
+    }
+  }
+
+  function renderBeyondCrumb(el, scale, yInStage, opacity, strokeOpacity) {
+    if (!el) return;
+    // Element base height is 38.6626px (half = 19.3313px); stage top starts at y=307px
+    const ty = yInStage - 307 - 19.3313;
+    el.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+    el.style.opacity = opacity.toFixed(3);
+    const strokePath = el.querySelector('.beyond-crumb-stroke');
+    if (strokePath) {
+      strokePath.style.opacity = strokeOpacity.toFixed(3);
+    }
+  }
+
+  function startBeyondAnimation(extraDelay = 0) {
+    stopBeyondAnimation();
+    if (!beyondCrumbs[0]) return;
+
+    // Exact Figma 29:422 geometry (centers in 906.67x510 stage coordinates):
+    // Near slot: top=401, h=38.66 -> cy=420.33, scale=1.0
+    // Far slot:  top=325, h=14.33 -> cy=332.17, scale=0.3707
+    // Perspective vanishing point derived from those 2 exact Figma trapezoids: y_vp = 280.26
+    const Y_VP = 280.26;
+    const S_FAR = 0.3707;
+    const S_NEAR = 1.0;
+    const S_HORIZON = S_FAR * S_FAR; // ~0.1374 (one perspective chunk behind Far)
+    const S_EXIT = S_NEAR / S_FAR; // ~2.6976 (one perspective chunk past Near -> off bottom!)
+    const Y_NEAR_OFFSET = 420.33 - Y_VP; // 140.07px at scale=1
+
+    function perspectiveY(scale) {
+      return Y_VP + Y_NEAR_OFFSET * scale;
+    }
+
+    function lerpPerspectiveScale(s0, s1, p) {
+      return s0 * Math.pow(s1 / s0, p);
+    }
+
+    // Match the exact Cover slide breadcrumb cadence
+    const INITIAL_HOLD = 520 + extraDelay;
+    const STEP_MOVE_MS = 1500;
+    const STEP_HOLD_MS = 520;
+    const STEP_CYCLE = STEP_MOVE_MS + STEP_HOLD_MS;
+
+    // Render resting Figma state immediately
+    renderBeyondCrumb(beyondCrumbs[0], S_NEAR, perspectiveY(S_NEAR), 1, 1);
+    renderBeyondCrumb(beyondCrumbs[1], S_FAR, perspectiveY(S_FAR), 1, 0);
+    renderBeyondCrumb(beyondCrumbs[2], S_HORIZON, perspectiveY(S_HORIZON), 0, 0);
+
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const startTime = performance.now();
+
+    function tick(now) {
+      if (currentIndex !== 43) return;
+
+      const elapsed = now - startTime;
+      if (elapsed < INITIAL_HOLD) {
+        renderBeyondCrumb(beyondCrumbs[0], S_NEAR, perspectiveY(S_NEAR), 1, 1);
+        renderBeyondCrumb(beyondCrumbs[1], S_FAR, perspectiveY(S_FAR), 1, 0);
+        renderBeyondCrumb(beyondCrumbs[2], S_HORIZON, perspectiveY(S_HORIZON), 0, 0);
+      } else {
+        const t = (elapsed - INITIAL_HOLD) % STEP_CYCLE;
+        const moving = t < STEP_MOVE_MS;
+        const raw = moving ? t / STEP_MOVE_MS : 1;
+        const p = easeInOutCubic(raw);
+
+        // 1. Old near crumb: outline fades off, grows closer and exits smoothly off the bottom
+        const sOld = lerpPerspectiveScale(S_NEAR, S_EXIT, p);
+        const yOld = perspectiveY(sOld);
+        const oldStroke = raw < 0.18 ? 1 - raw / 0.18 : 0;
+        const oldOp = yOld > 520 ? Math.max(0, 1 - (yOld - 520) / 55) : 1;
+
+        // 2. Farther crumb (our target!): highlights with black outline right as we start moving,
+        //    grows larger & glides smoothly into the near slot
+        const sTarget = lerpPerspectiveScale(S_FAR, S_NEAR, p);
+        const yTarget = perspectiveY(sTarget);
+        const targetStroke = Math.min(1, raw / 0.22);
+
+        // 3. New horizon crumb: emerges cleanly from the horizon into the far slot (no outline)
+        const sNew = lerpPerspectiveScale(S_HORIZON, S_FAR, p);
+        const yNew = perspectiveY(sNew);
+        const newOp = Math.min(1, raw / 0.35);
+
+        renderBeyondCrumb(beyondCrumbs[0], sOld, yOld, oldOp, oldStroke);
+        renderBeyondCrumb(beyondCrumbs[1], sTarget, yTarget, 1, targetStroke);
+        renderBeyondCrumb(beyondCrumbs[2], sNew, yNew, newOp, 0);
+      }
+
+      beyondRafId = requestAnimationFrame(tick);
+    }
+
+    beyondRafId = requestAnimationFrame(tick);
+  }
+
   function startBreakEvenCounter(extraDelay = 0) {
     stopBizCounters();
     if (!breakEvenCounter) return;
@@ -507,6 +627,115 @@
     }
 
     bizCounterRafId = requestAnimationFrame(tick);
+  }
+
+  /* ========================================================================
+     3c. Slide 44 — Beyond the Games Perspective Breadcrumb Path Walker
+         Matches the Cover slide rhythm (1500ms chunked step + 520ms hold):
+         - Highlights the farther breadcrumb with the black outline as we step toward it
+         - Old near breadcrumb grows larger & moves off the bottom of the screen
+         - Farther breadcrumb grows larger & moves into the near slot
+         - A fresh distant breadcrumb emerges from the horizon into the far slot
+     ======================================================================== */
+  function stopBeyondAnimation() {
+    if (beyondRafId !== null) {
+      cancelAnimationFrame(beyondRafId);
+      beyondRafId = null;
+    }
+  }
+
+  function renderBeyondCrumb(el, scale, yInStage, opacity, strokeOpacity) {
+    if (!el) return;
+    // Element base height is 38.6626px (half = 19.3313px); stage top starts at y=307px
+    const ty = yInStage - 307 - 19.3313;
+    el.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+    el.style.opacity = opacity.toFixed(3);
+    const strokePath = el.querySelector('.beyond-crumb-stroke');
+    if (strokePath) {
+      strokePath.style.opacity = strokeOpacity.toFixed(3);
+    }
+  }
+
+  function startBeyondAnimation(extraDelay = 0) {
+    stopBeyondAnimation();
+    if (!beyondCrumbs[0]) return;
+
+    // Exact Figma 29:422 geometry (centers in 906.67x510 stage coordinates):
+    // Near slot: top=401, h=38.66 -> cy=420.33, scale=1.0
+    // Far slot:  top=325, h=14.33 -> cy=332.17, scale=0.3707
+    // Perspective vanishing point derived from those 2 exact Figma trapezoids: y_vp = 280.26
+    const Y_VP = 280.26;
+    const S_FAR = 0.3707;
+    const S_NEAR = 1.0;
+    const S_HORIZON = S_FAR * S_FAR; // ~0.1374 (one perspective chunk behind Far)
+    const S_EXIT = S_NEAR / S_FAR; // ~2.6976 (one perspective chunk past Near -> off bottom!)
+    const Y_NEAR_OFFSET = 420.33 - Y_VP; // 140.07px at scale=1
+
+    function perspectiveY(scale) {
+      return Y_VP + Y_NEAR_OFFSET * scale;
+    }
+
+    function lerpPerspectiveScale(s0, s1, p) {
+      return s0 * Math.pow(s1 / s0, p);
+    }
+
+    // Match the exact Cover slide breadcrumb cadence
+    const INITIAL_HOLD = 520 + extraDelay;
+    const STEP_MOVE_MS = 1500;
+    const STEP_HOLD_MS = 520;
+    const STEP_CYCLE = STEP_MOVE_MS + STEP_HOLD_MS;
+
+    // Render resting Figma state immediately
+    renderBeyondCrumb(beyondCrumbs[0], S_NEAR, perspectiveY(S_NEAR), 1, 1);
+    renderBeyondCrumb(beyondCrumbs[1], S_FAR, perspectiveY(S_FAR), 1, 0);
+    renderBeyondCrumb(beyondCrumbs[2], S_HORIZON, perspectiveY(S_HORIZON), 0, 0);
+
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const startTime = performance.now();
+
+    function tick(now) {
+      if (currentIndex !== 43) return;
+
+      const elapsed = now - startTime;
+      if (elapsed < INITIAL_HOLD) {
+        renderBeyondCrumb(beyondCrumbs[0], S_NEAR, perspectiveY(S_NEAR), 1, 1);
+        renderBeyondCrumb(beyondCrumbs[1], S_FAR, perspectiveY(S_FAR), 1, 0);
+        renderBeyondCrumb(beyondCrumbs[2], S_HORIZON, perspectiveY(S_HORIZON), 0, 0);
+      } else {
+        const t = (elapsed - INITIAL_HOLD) % STEP_CYCLE;
+        const moving = t < STEP_MOVE_MS;
+        const raw = moving ? t / STEP_MOVE_MS : 1;
+        const p = easeInOutCubic(raw);
+
+        // 1. Old near crumb: outline fades off, grows closer and exits smoothly off the bottom
+        const sOld = lerpPerspectiveScale(S_NEAR, S_EXIT, p);
+        const yOld = perspectiveY(sOld);
+        const oldStroke = raw < 0.18 ? 1 - raw / 0.18 : 0;
+        const oldOp = yOld > 520 ? Math.max(0, 1 - (yOld - 520) / 55) : 1;
+
+        // 2. Farther crumb (our target!): highlights with black outline right as we start moving,
+        //    grows larger & glides smoothly into the near slot
+        const sTarget = lerpPerspectiveScale(S_FAR, S_NEAR, p);
+        const yTarget = perspectiveY(sTarget);
+        const targetStroke = Math.min(1, raw / 0.22);
+
+        // 3. New horizon crumb: emerges cleanly from the horizon into the far slot (no outline)
+        const sNew = lerpPerspectiveScale(S_HORIZON, S_FAR, p);
+        const yNew = perspectiveY(sNew);
+        const newOp = Math.min(1, raw / 0.35);
+
+        renderBeyondCrumb(beyondCrumbs[0], sOld, yOld, oldOp, oldStroke);
+        renderBeyondCrumb(beyondCrumbs[1], sTarget, yTarget, 1, targetStroke);
+        renderBeyondCrumb(beyondCrumbs[2], sNew, yNew, newOp, 0);
+      }
+
+      beyondRafId = requestAnimationFrame(tick);
+    }
+
+    beyondRafId = requestAnimationFrame(tick);
   }
 
   /* ========================================================================
@@ -1197,6 +1426,15 @@
       // Market & Business <-> Financials: Vertical Push
       return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
     }
+    if (lo === 20 && hi === 21) {
+      // Financials <-> Beyond the Games: Quick LA28 Multi-Color Video Wave Swap
+      return {
+        kind: forward ? 'wave-left' : 'wave-right',
+        duration: 1160,
+        wash: null,
+        la28Wave: { direction: dir },
+      };
+    }
     if (prevScene >= 18 || nextScene >= 18) {
       // Other jumps among Evidence / Business / Financials / Q&A Backups: Horizontal Push
       return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
@@ -1274,6 +1512,7 @@
 
     // Stop previous slide-specific JS animations
     stopCoverAnimation();
+    stopBeyondAnimation();
     clearCrumbsGlideClasses();
     stopFollowAnimation({ resetSteps: !isSceneChange && !isCrumbsGlide && prevIndex === 25 && clamped !== 25 });
     stopAthletesAnimation();
@@ -1409,7 +1648,11 @@
     }
 
     // Kick off slide-specific animations (slight delay when arriving via a physical scene transition)
-    const entryDelay = isSceneChange ? (prevSceneIdx === 1 && nextSceneIdx === 2 ? 620 : 260) : 0;
+    const entryDelay = isSceneChange
+      ? (prevSceneIdx === 1 && nextSceneIdx === 2) || (prevSceneIdx === 20 && nextSceneIdx === 21)
+        ? 620
+        : 260
+      : 0;
     if (currentIndex === 0) {
       startCoverAnimation();
     } else if (currentIndex === 3) {
@@ -1426,6 +1669,8 @@
       startMarketCounters(entryDelay);
     } else if (currentIndex === 42) {
       startBreakEvenCounter(entryDelay);
+    } else if (currentIndex === 43) {
+      startBeyondAnimation(entryDelay);
     } else if (currentIndex === 6 || currentIndex === 7) {
       // Force fresh color->grey run when arriving onto Slide 7 from another scene or via replay
       const replayGps = forceReplay || (currentIndex === 6 && prevIndex !== 7);
@@ -1457,7 +1702,11 @@
                 ? 110
                 : prevSceneIdx === 18 && nextSceneIdx === 17
                   ? 520
-                  : 260;
+                  : prevSceneIdx === 20 && nextSceneIdx === 21
+                    ? 560
+                    : prevSceneIdx === 21 && nextSceneIdx === 20
+                      ? 560
+                      : 260;
       footerThemeTimerId = setTimeout(() => {
         slideFooter.classList.toggle('is-dark', DARK_FOOTER_SLIDES.has(currentIndex));
       }, flipDelay);
