@@ -994,16 +994,20 @@
       return { kind: forward ? 'push-left' : 'push-right', duration: 700, wash: null };
     }
     if (lo === 1 && hi === 2) {
-      // People <-> ~17k Scale: Vertical Push
-      return { kind: forward ? 'push-up' : 'push-down', duration: 740, wash: null };
-    }
-    if (lo === 2 && hi === 3) {
-      // ~17k Scale <-> Village Drone Video: Quick LA28 Multi-Color Video Wave Swap
+      // Coaches <-> LA28 ~17k Scale: Quick LA28 Multi-Color Video Wave Swap
       return {
         kind: forward ? 'wave-left' : 'wave-right',
         duration: 1160,
         wash: null,
         la28Wave: { direction: dir },
+      };
+    }
+    if (lo === 2 && hi === 3) {
+      // ~17k Scale <-> Village Drone Video: Curtain Wipe + Scattered Orange Breadcrumb Pixels
+      return {
+        kind: forward ? 'wipe-left' : 'wipe-right',
+        duration: 800,
+        wash: { direction: dir, mode: 'edge', duration: 780 },
       };
     }
     if (lo === 3 && hi === 4) {
@@ -1281,7 +1285,7 @@
     }
 
     // Kick off slide-specific animations (slight delay when arriving via a physical scene transition)
-    const entryDelay = isSceneChange ? (prevSceneIdx === 3 && nextSceneIdx === 2 ? 620 : 260) : 0;
+    const entryDelay = isSceneChange ? (prevSceneIdx === 1 && nextSceneIdx === 2 ? 620 : 260) : 0;
     if (currentIndex === 0) {
       startCoverAnimation();
     } else if (currentIndex === 3) {
