@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=37" />
+  <link rel="stylesheet" href="styles.css?v=38" />
   <link rel="stylesheet" href="research-slides.css?v=3" />
 </head>
 
@@ -1201,6 +1201,17 @@
                 <p>Accessible routes. The right view for each role.</p>
               </li>
             </ul>
+            <div class="lily-comp-pip anim-pop" id="lilyDataPip" role="button" tabindex="0"
+              aria-label="Play or pause Lily data and privacy video" title="Click to pause or play Lily">
+              <video class="lily-comp-video" id="videoLilyData" playsinline preload="auto">
+                <source src="assets/video-lily-data.mp4" type="video/mp4" />
+              </video>
+              <span class="lily-comp-play-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
+                </svg>
+              </span>
+            </div>
           </section>
         </div>
 
@@ -2033,7 +2044,7 @@
     </div>
   </main>
 
-  <script src="app.js?v=37"></script>
+  <script src="app.js?v=38"></script>
 </body>
 
 </html>

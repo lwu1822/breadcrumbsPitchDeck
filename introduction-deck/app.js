@@ -201,9 +201,21 @@
   const mealConfettiCanvas = document.getElementById('mealConfettiCanvas');
   const mealConfettiCtx = mealConfettiCanvas ? mealConfettiCanvas.getContext('2d') : null;
 
-  // Slide 36: Competitive Analysis — Lily square PiP video overlay (1.5x + boosted audio)
-  const lilyCompPip = document.getElementById('lilyCompPip');
-  const videoLilyComp = document.getElementById('videoLilyComp');
+  // Slides 36–37: Evidence — Lily square PiP video overlays (1.5x + boosted audio)
+  const LILY_PIP_ENTRIES = [
+    {
+      slideIndex: 35,
+      pip: document.getElementById('lilyCompPip'),
+      video: document.getElementById('videoLilyComp'),
+      wired: false,
+    },
+    {
+      slideIndex: 36,
+      pip: document.getElementById('lilyDataPip'),
+      video: document.getElementById('videoLilyData'),
+      wired: false,
+    },
+  ];
 
   // Slides 39 & 43: Market & Break-Even animated counters
   const marketTamVal = document.getElementById('marketTamVal');
@@ -285,7 +297,6 @@
   let mealConfettiRafId = null;
   let mealConfettiTimers = [];
   let lilyAudioCtx = null;
-  let lilyAudioWired = false;
   let gpsTimerId = null;
   let gpsPoint2Revealed = false;
   let fiftyQuestionsRevealed = false;
@@ -1199,31 +1210,33 @@
   }
 
   /* ========================================================================
-     6C. Slide 36 — Lily Competitive Analysis Video (1.5x + Boosted Volume)
+     6C. Slides 36–37 — Lily Evidence Videos (1.5x + Boosted Volume)
      ======================================================================== */
   const LILY_PLAYBACK_RATE = 1.5;
   const LILY_AUDIO_GAIN = 3.5;
 
-  function applyLilyPlaybackSettings() {
-    if (!videoLilyComp) return;
-    videoLilyComp.defaultPlaybackRate = LILY_PLAYBACK_RATE;
-    videoLilyComp.playbackRate = LILY_PLAYBACK_RATE;
-    videoLilyComp.preservesPitch = true;
-    videoLilyComp.mozPreservesPitch = true;
-    videoLilyComp.webkitPreservesPitch = true;
-    videoLilyComp.volume = 1.0;
-    videoLilyComp.muted = false;
+  function applyLilyPlaybackSettings(videoEl) {
+    if (!videoEl) return;
+    videoEl.defaultPlaybackRate = LILY_PLAYBACK_RATE;
+    videoEl.playbackRate = LILY_PLAYBACK_RATE;
+    videoEl.preservesPitch = true;
+    videoEl.mozPreservesPitch = true;
+    videoEl.webkitPreservesPitch = true;
+    videoEl.volume = 1.0;
+    videoEl.muted = false;
   }
 
-  function ensureLilyAudioBoost() {
-    if (!videoLilyComp) return;
+  function ensureLilyAudioBoost(entry) {
+    if (!entry || !entry.video) return;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
 
     try {
-      if (!lilyAudioWired) {
+      if (!lilyAudioCtx) {
         lilyAudioCtx = new AudioCtx();
-        const source = lilyAudioCtx.createMediaElementSource(videoLilyComp);
+      }
+      if (!entry.wired) {
+        const source = lilyAudioCtx.createMediaElementSource(entry.video);
         const gainNode = lilyAudioCtx.createGain();
         gainNode.gain.value = LILY_AUDIO_GAIN;
         const limiter = lilyAudioCtx.createDynamicsCompressor();
@@ -1236,7 +1249,7 @@
         source.connect(gainNode);
         gainNode.connect(limiter);
         limiter.connect(lilyAudioCtx.destination);
-        lilyAudioWired = true;
+        entry.wired = true;
       }
 
       if (lilyAudioCtx && lilyAudioCtx.state === 'suspended') {
@@ -1247,91 +1260,100 @@
     }
   }
 
-  function syncLilyPausedBadge() {
-    if (!lilyCompPip || !videoLilyComp) return;
-    lilyCompPip.classList.toggle('is-paused', videoLilyComp.paused || videoLilyComp.ended);
+  function syncLilyPausedBadge(entry) {
+    if (!entry || !entry.pip || !entry.video) return;
+    entry.pip.classList.toggle('is-paused', entry.video.paused || entry.video.ended);
   }
 
-  function startLilyCompVideo({ forceReplay = false } = {}) {
-    if (!videoLilyComp) return;
-    applyLilyPlaybackSettings();
-    ensureLilyAudioBoost();
+  function getLilyEntryForSlide(slideIndex) {
+    return LILY_PIP_ENTRIES.find((entry) => entry.slideIndex === slideIndex) || null;
+  }
 
-    if ((forceReplay || videoLilyComp.ended || videoLilyComp.currentTime > 0) && videoLilyComp.readyState >= 1) {
+  function startLilyPipVideo(slideIndex, { forceReplay = false } = {}) {
+    const entry = getLilyEntryForSlide(slideIndex);
+    if (!entry || !entry.video) return;
+    const { video } = entry;
+    applyLilyPlaybackSettings(video);
+    ensureLilyAudioBoost(entry);
+
+    if ((forceReplay || video.ended || video.currentTime > 0) && video.readyState >= 1) {
       try {
-        videoLilyComp.currentTime = 0;
+        video.currentTime = 0;
       } catch (_) {}
     }
 
-    const p = videoLilyComp.play();
+    const p = video.play();
     if (p && typeof p.then === 'function') {
       p.then(() => {
-        applyLilyPlaybackSettings();
-        syncLilyPausedBadge();
+        applyLilyPlaybackSettings(video);
+        syncLilyPausedBadge(entry);
       }).catch(() => {
-        syncLilyPausedBadge();
+        syncLilyPausedBadge(entry);
       });
     } else {
-      syncLilyPausedBadge();
+      syncLilyPausedBadge(entry);
     }
   }
 
-  function stopLilyCompVideo({ reset = true } = {}) {
-    if (!videoLilyComp) return;
-    if (!videoLilyComp.paused) {
-      videoLilyComp.pause();
-    }
-    if (reset && videoLilyComp.readyState >= 1) {
-      try {
-        videoLilyComp.currentTime = 0;
-      } catch (_) {}
-    }
-    syncLilyPausedBadge();
-  }
-
-  if (videoLilyComp) {
-    videoLilyComp.addEventListener('loadedmetadata', applyLilyPlaybackSettings);
-    videoLilyComp.addEventListener('play', () => {
-      applyLilyPlaybackSettings();
-      syncLilyPausedBadge();
+  function stopLilyPipVideos({ exceptSlide = -1, reset = true } = {}) {
+    LILY_PIP_ENTRIES.forEach((entry) => {
+      if (!entry.video || entry.slideIndex === exceptSlide) return;
+      if (!entry.video.paused) {
+        entry.video.pause();
+      }
+      if (reset && entry.video.readyState >= 1) {
+        try {
+          entry.video.currentTime = 0;
+        } catch (_) {}
+      }
+      syncLilyPausedBadge(entry);
     });
-    videoLilyComp.addEventListener('pause', syncLilyPausedBadge);
-    videoLilyComp.addEventListener('ended', syncLilyPausedBadge);
   }
 
-  if (lilyCompPip && videoLilyComp) {
+  LILY_PIP_ENTRIES.forEach((entry) => {
+    const { pip, video } = entry;
+    if (!video) return;
+    video.addEventListener('loadedmetadata', () => applyLilyPlaybackSettings(video));
+    video.addEventListener('play', () => {
+      applyLilyPlaybackSettings(video);
+      syncLilyPausedBadge(entry);
+    });
+    video.addEventListener('pause', () => syncLilyPausedBadge(entry));
+    video.addEventListener('ended', () => syncLilyPausedBadge(entry));
+
+    if (!pip) return;
     const toggleLilyVideo = (e) => {
       e.stopPropagation();
-      if (videoLilyComp.paused || videoLilyComp.ended) {
-        applyLilyPlaybackSettings();
-        ensureLilyAudioBoost();
-        if (videoLilyComp.ended && videoLilyComp.readyState >= 1) {
+      if (video.paused || video.ended) {
+        applyLilyPlaybackSettings(video);
+        ensureLilyAudioBoost(entry);
+        if (video.ended && video.readyState >= 1) {
           try {
-            videoLilyComp.currentTime = 0;
+            video.currentTime = 0;
           } catch (_) {}
         }
-        const p = videoLilyComp.play();
+        const p = video.play();
         if (p && typeof p.then === 'function') {
           p.then(() => {
-            applyLilyPlaybackSettings();
-            syncLilyPausedBadge();
+            applyLilyPlaybackSettings(video);
+            syncLilyPausedBadge(entry);
           }).catch(() => {
-            syncLilyPausedBadge();
+            syncLilyPausedBadge(entry);
           });
         }
       } else {
-        videoLilyComp.pause();
-        syncLilyPausedBadge();
+        video.pause();
+        syncLilyPausedBadge(entry);
       }
     };
-    lilyCompPip.addEventListener('click', toggleLilyVideo);
-    lilyCompPip.addEventListener('keydown', (e) => {
+    pip.addEventListener('click', toggleLilyVideo);
+    pip.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         toggleLilyVideo(e);
       }
     });
-  }
+  });
 
   function updateBeyondEventsLayer(mode, { instant = false } = {}) {
     if (!beyondEventsShared) return;
@@ -1817,9 +1839,7 @@
     stopAthletesAnimation();
     stopBizCounters();
     stopMealConfetti();
-    if (clamped !== 35 || forceReplay) {
-      stopLilyCompVideo({ reset: true });
-    }
+    stopLilyPipVideos({ exceptSlide: forceReplay ? -1 : clamped, reset: true });
     stopGpsTimer();
     clearSceneTransitionClasses();
 
@@ -1976,8 +1996,8 @@
       setWhyPoint2(Boolean(revealBuild));
     } else if (currentIndex === 32) {
       startMealConfetti(entryDelay);
-    } else if (currentIndex === 35) {
-      startLilyCompVideo({ forceReplay: forceReplay || prevIndex !== 35 });
+    } else if (currentIndex === 35 || currentIndex === 36) {
+      startLilyPipVideo(currentIndex, { forceReplay: forceReplay || prevIndex !== currentIndex });
     } else if (currentIndex === 37) {
       startMarketCounters(entryDelay);
     } else if (currentIndex === 41) {

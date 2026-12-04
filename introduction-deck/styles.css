@@ -4987,10 +4987,14 @@ body {
 }
 
 /* ==========================================================================
-   SLIDE 36: COMPETITIVE ANALYSIS — LILY SQUARE PIP VIDEO OVERLAY
+   SLIDES 36–37: EVIDENCE — LILY SQUARE PIP VIDEO OVERLAYS
    ========================================================================== */
 .research-positioning.research-main .village-fit-key {
   right: 174px;
+}
+
+.research-magic.research-main .data-principles li:last-child {
+  padding-right: 120px;
 }
 
 .lily-comp-pip {
