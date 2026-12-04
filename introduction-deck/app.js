@@ -201,6 +201,10 @@
   const mealConfettiCanvas = document.getElementById('mealConfettiCanvas');
   const mealConfettiCtx = mealConfettiCanvas ? mealConfettiCanvas.getContext('2d') : null;
 
+  // Slide 36: Competitive Analysis — Lily square PiP video overlay (1.5x + boosted audio)
+  const lilyCompPip = document.getElementById('lilyCompPip');
+  const videoLilyComp = document.getElementById('videoLilyComp');
+
   // Slides 39 & 43: Market & Break-Even animated counters
   const marketTamVal = document.getElementById('marketTamVal');
   const marketSomVal = document.getElementById('marketSomVal');
@@ -280,6 +284,8 @@
   let bizCounterRafId = null;
   let mealConfettiRafId = null;
   let mealConfettiTimers = [];
+  let lilyAudioCtx = null;
+  let lilyAudioWired = false;
   let gpsTimerId = null;
   let gpsPoint2Revealed = false;
   let fiftyQuestionsRevealed = false;
@@ -1192,6 +1198,141 @@
     whyPoint2.classList.toggle('is-revealed', revealed);
   }
 
+  /* ========================================================================
+     6C. Slide 36 — Lily Competitive Analysis Video (1.5x + Boosted Volume)
+     ======================================================================== */
+  const LILY_PLAYBACK_RATE = 1.5;
+  const LILY_AUDIO_GAIN = 3.5;
+
+  function applyLilyPlaybackSettings() {
+    if (!videoLilyComp) return;
+    videoLilyComp.defaultPlaybackRate = LILY_PLAYBACK_RATE;
+    videoLilyComp.playbackRate = LILY_PLAYBACK_RATE;
+    videoLilyComp.preservesPitch = true;
+    videoLilyComp.mozPreservesPitch = true;
+    videoLilyComp.webkitPreservesPitch = true;
+    videoLilyComp.volume = 1.0;
+    videoLilyComp.muted = false;
+  }
+
+  function ensureLilyAudioBoost() {
+    if (!videoLilyComp) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+
+    try {
+      if (!lilyAudioWired) {
+        lilyAudioCtx = new AudioCtx();
+        const source = lilyAudioCtx.createMediaElementSource(videoLilyComp);
+        const gainNode = lilyAudioCtx.createGain();
+        gainNode.gain.value = LILY_AUDIO_GAIN;
+        const limiter = lilyAudioCtx.createDynamicsCompressor();
+        limiter.threshold.value = -6;
+        limiter.knee.value = 12;
+        limiter.ratio.value = 10;
+        limiter.attack.value = 0.003;
+        limiter.release.value = 0.12;
+
+        source.connect(gainNode);
+        gainNode.connect(limiter);
+        limiter.connect(lilyAudioCtx.destination);
+        lilyAudioWired = true;
+      }
+
+      if (lilyAudioCtx && lilyAudioCtx.state === 'suspended') {
+        lilyAudioCtx.resume().catch(() => {});
+      }
+    } catch (_) {
+      // Fallback gracefully to native video volume = 1.0
+    }
+  }
+
+  function syncLilyPausedBadge() {
+    if (!lilyCompPip || !videoLilyComp) return;
+    lilyCompPip.classList.toggle('is-paused', videoLilyComp.paused || videoLilyComp.ended);
+  }
+
+  function startLilyCompVideo({ forceReplay = false } = {}) {
+    if (!videoLilyComp) return;
+    applyLilyPlaybackSettings();
+    ensureLilyAudioBoost();
+
+    if ((forceReplay || videoLilyComp.ended || videoLilyComp.currentTime > 0) && videoLilyComp.readyState >= 1) {
+      try {
+        videoLilyComp.currentTime = 0;
+      } catch (_) {}
+    }
+
+    const p = videoLilyComp.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        applyLilyPlaybackSettings();
+        syncLilyPausedBadge();
+      }).catch(() => {
+        syncLilyPausedBadge();
+      });
+    } else {
+      syncLilyPausedBadge();
+    }
+  }
+
+  function stopLilyCompVideo({ reset = true } = {}) {
+    if (!videoLilyComp) return;
+    if (!videoLilyComp.paused) {
+      videoLilyComp.pause();
+    }
+    if (reset && videoLilyComp.readyState >= 1) {
+      try {
+        videoLilyComp.currentTime = 0;
+      } catch (_) {}
+    }
+    syncLilyPausedBadge();
+  }
+
+  if (videoLilyComp) {
+    videoLilyComp.addEventListener('loadedmetadata', applyLilyPlaybackSettings);
+    videoLilyComp.addEventListener('play', () => {
+      applyLilyPlaybackSettings();
+      syncLilyPausedBadge();
+    });
+    videoLilyComp.addEventListener('pause', syncLilyPausedBadge);
+    videoLilyComp.addEventListener('ended', syncLilyPausedBadge);
+  }
+
+  if (lilyCompPip && videoLilyComp) {
+    const toggleLilyVideo = (e) => {
+      e.stopPropagation();
+      if (videoLilyComp.paused || videoLilyComp.ended) {
+        applyLilyPlaybackSettings();
+        ensureLilyAudioBoost();
+        if (videoLilyComp.ended && videoLilyComp.readyState >= 1) {
+          try {
+            videoLilyComp.currentTime = 0;
+          } catch (_) {}
+        }
+        const p = videoLilyComp.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            applyLilyPlaybackSettings();
+            syncLilyPausedBadge();
+          }).catch(() => {
+            syncLilyPausedBadge();
+          });
+        }
+      } else {
+        videoLilyComp.pause();
+        syncLilyPausedBadge();
+      }
+    };
+    lilyCompPip.addEventListener('click', toggleLilyVideo);
+    lilyCompPip.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleLilyVideo(e);
+      }
+    });
+  }
+
   function updateBeyondEventsLayer(mode, { instant = false } = {}) {
     if (!beyondEventsShared) return;
     if (instant) {
@@ -1676,6 +1817,9 @@
     stopAthletesAnimation();
     stopBizCounters();
     stopMealConfetti();
+    if (clamped !== 35 || forceReplay) {
+      stopLilyCompVideo({ reset: true });
+    }
     stopGpsTimer();
     clearSceneTransitionClasses();
 
@@ -1832,6 +1976,8 @@
       setWhyPoint2(Boolean(revealBuild));
     } else if (currentIndex === 32) {
       startMealConfetti(entryDelay);
+    } else if (currentIndex === 35) {
+      startLilyCompVideo({ forceReplay: forceReplay || prevIndex !== 35 });
     } else if (currentIndex === 37) {
       startMarketCounters(entryDelay);
     } else if (currentIndex === 41) {
@@ -2165,7 +2311,7 @@
   // Click on stage left/right zones to navigate cleanly
   viewport.addEventListener('click', (e) => {
     if (overviewOpen) return;
-    if (e.target.closest('.presenter-hud, .overview-modal, a, button')) return;
+    if (e.target.closest('.presenter-hud, .overview-modal, .lily-comp-pip, a, button')) return;
 
     const xRatio = e.clientX / window.innerWidth;
     if (xRatio < 0.28) {
