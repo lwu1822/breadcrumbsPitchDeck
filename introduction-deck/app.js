@@ -42,7 +42,6 @@
     { title: 'Let’s go behind the scenes!', note: 'Pixel wash in + curtain rise to Evidence', section: 'Behind the Scenes' },
     { title: 'Competitive Analysis & Differentiation', note: 'Village fit; design scope and documented support', section: 'Evidence' },
     { title: 'Underlying Data, Technology & Privacy', note: 'Responsible data, privacy and appropriate access', section: 'Evidence' },
-    { title: 'Measuring Social Impact', note: 'Independence, confidence and accessible journeys', section: 'Evidence' },
     { title: 'Start Specific. Then Scale.', note: 'Animated TAM / SAM / SOM market rings', section: 'Market & Business' },
     { title: 'Free for Users. Paid for by Venues.', note: 'B2B2C institutional subscription flow', section: 'Market & Business' },
     { title: 'Simple Annual Pricing', note: 'Essential, Professional & Enterprise tiers', section: 'Market & Business' },
@@ -75,7 +74,7 @@
     6, 6, 6, 7, 7, 8, 9, 9, 10, 10, 11, 12, 12, 12, 13,
     14, 15, 16, 16, 16, 16, 16,
     17,
-    18, 18, 18,
+    18, 18,
     19, 19, 19,
     20, 20,
     21,
@@ -87,9 +86,9 @@
     27, 27,
   ];
 
-  const DARK_FOOTER_SLIDES = new Set([12, 13, 14, 17, 27, 34, 43]);
+  const DARK_FOOTER_SLIDES = new Set([12, 13, 14, 17, 27, 34, 42]);
   const MINIMAL_FOOTER_SLIDES = new Set([29, 30, 31, 32, 33]);
-  const HIDE_FOOTER_SLIDES = new Set([44, 45, 46, 47, 48, 49, 52]);
+  const HIDE_FOOTER_SLIDES = new Set([43, 44, 45, 46, 47, 48, 51]);
 
   const SCENE_ANIM_CLASSES = [
     'is-entering',
@@ -174,7 +173,7 @@
         document.getElementById('coverCrumb2'),
       ],
     },
-    52: {
+    51: {
       markerWrap: document.getElementById('outroCoverMarkerWrap'),
       crumbs: [
         document.getElementById('outroCoverCrumb0'),
@@ -246,7 +245,7 @@
     { el: document.getElementById('videoStoryNavigation'), slides: [30], scene: 16 },
     { el: document.getElementById('videoStoryBreadcrumbs'), slides: [31], scene: 16 },
     { el: document.getElementById('videoStorySendFriends'), slides: [33], scene: 16 },
-    { el: document.getElementById('videoThankYouWave'), slides: [51], scene: 25 },
+    { el: document.getElementById('videoThankYouWave'), slides: [50], scene: 25 },
   ];
 
   // HUD & Overview
@@ -518,7 +517,7 @@
     marketSomVal.textContent = '0';
 
     function tick(now) {
-      if (currentIndex !== 38) return;
+      if (currentIndex !== 37) return;
       if (now < startTime) {
         bizCounterRafId = requestAnimationFrame(tick);
         return;
@@ -553,7 +552,7 @@
     breakEvenCounter.textContent = '~0';
 
     function tick(now) {
-      if (currentIndex !== 42) return;
+      if (currentIndex !== 41) return;
       if (now < startTime) {
         bizCounterRafId = requestAnimationFrame(tick);
         return;
@@ -642,7 +641,7 @@
     const startTime = performance.now();
 
     function tick(now) {
-      if (currentIndex !== 43) return;
+      if (currentIndex !== 42) return;
 
       const elapsed = now - startTime;
       if (elapsed < INITIAL_HOLD) {
@@ -730,27 +729,27 @@
     const FADE_OUT_MS = 1550; // Matches 1.5s CSS fade-out while phone keeps gently drifting upward
 
     function runCoverPhase({ initial = false } = {}) {
-      if (currentIndex !== 52) return;
+      if (currentIndex !== 51) return;
       slideCoverOutro.classList.remove('mode-carousel');
       slideCoverOutro.classList.add('mode-cover');
       if (initial) {
         pauseOutroCarouselVideos();
         outroCarouselTrack.style.transform = `translate3d(0, ${START_Y}px, 0)`;
       }
-      startCoverAnimation(52);
+      startCoverAnimation(51);
 
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
       }
 
       outroLoopTimerId = setTimeout(() => {
-        if (currentIndex !== 52) return;
+        if (currentIndex !== 51) return;
         runCarouselPhase();
       }, COVER_HOLD_MS);
     }
 
     function runCarouselPhase() {
-      if (currentIndex !== 52) return;
+      if (currentIndex !== 51) return;
       stopCoverAnimation();
 
       // Park Onboarding phone at START_Y (already peeking onscreen) & reset videos to 0:00
@@ -771,7 +770,7 @@
       let returnStartedAt = null;
 
       function tick(now) {
-        if (currentIndex !== 52) return;
+        if (currentIndex !== 51) return;
         const elapsedSec = (now - startTime) / 1000;
         const y = START_Y - SPEED_PX_PER_SEC * elapsedSec;
         outroCarouselTrack.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
@@ -1748,7 +1747,7 @@
           setBeyondIgRevealed(false, { instant: true });
           setBeyondBenefitStep(0);
         }
-        if (currentIndex !== 50) {
+        if (currentIndex !== 49) {
           setTaglineShifted(false);
         }
       }, duration);
@@ -1821,7 +1820,7 @@
       : 0;
     if (currentIndex === 0) {
       startCoverAnimation(0);
-    } else if (currentIndex === 52) {
+    } else if (currentIndex === 51) {
       startOutroLoop();
     } else if (currentIndex === 3) {
       startAthletesAnimation(entryDelay);
@@ -1833,20 +1832,20 @@
       setWhyPoint2(Boolean(revealBuild));
     } else if (currentIndex === 32) {
       startMealConfetti(entryDelay);
-    } else if (currentIndex === 38) {
+    } else if (currentIndex === 37) {
       startMarketCounters(entryDelay);
-    } else if (currentIndex === 42) {
+    } else if (currentIndex === 41) {
       startBreakEvenCounter(entryDelay);
-    } else if (currentIndex === 43) {
+    } else if (currentIndex === 42) {
       startBeyondAnimation(entryDelay);
-    } else if (currentIndex === 44) {
+    } else if (currentIndex === 43) {
       setBeyondIgRevealed(Boolean(revealBuild), { instant: isSceneChange || !wasInitialized });
       setBeyondBenefitStep(0);
-    } else if (currentIndex === 45) {
+    } else if (currentIndex === 44) {
       updateBeyondEventsLayer('mode-left', { instant: isSceneChange || !wasInitialized });
       setBeyondBenefitStep(revealBuild ? 3 : 0);
       if (videoBeyondIg && videoBeyondIg.paused) {
-        if (prevIndex !== 44 && videoBeyondIg.readyState >= 1) {
+        if (prevIndex !== 43 && videoBeyondIg.readyState >= 1) {
           try {
             videoBeyondIg.currentTime = 0;
           } catch (_) {}
@@ -1854,7 +1853,7 @@
         const p = videoBeyondIg.play();
         if (p && typeof p.catch === 'function') p.catch(() => {});
       }
-    } else if (currentIndex === 50) {
+    } else if (currentIndex === 49) {
       setTaglineShifted(Boolean(revealBuild));
     } else if (currentIndex === 6 || currentIndex === 7) {
       // Force fresh color->grey run when arriving onto Slide 7 from another scene or via replay
@@ -1951,18 +1950,18 @@
       setWhyPoint2(true);
       return;
     }
-    // Slide 45 build step: first click displays the centered Instagram Story video
-    if (currentIndex === 44 && !beyondIgRevealed) {
+    // Slide 44 build step: first click displays the centered Instagram Story video
+    if (currentIndex === 43 && !beyondIgRevealed) {
       setBeyondIgRevealed(true);
       return;
     }
-    // Slide 46 build steps: click through the 3 benefits one-by-one (1 -> 2 -> 3)
-    if (currentIndex === 45 && beyondBenefitStep < 3) {
+    // Slide 45 build steps: click through the 3 benefits one-by-one (1 -> 2 -> 3)
+    if (currentIndex === 44 && beyondBenefitStep < 3) {
       setBeyondBenefitStep(beyondBenefitStep + 1);
       return;
     }
-    // Slide 51 build step: click crosses out Olympic Village tagline & reveals universal tagline
-    if (currentIndex === 50 && !taglineShifted) {
+    // Slide 50 build step: click crosses out Olympic Village tagline & reveals universal tagline
+    if (currentIndex === 49 && !taglineShifted) {
       setTaglineShifted(true);
       return;
     }
@@ -1994,18 +1993,18 @@
       setWhyPoint2(false);
       return;
     }
-    // Slide 45 build step: going back hides Instagram video first before returning to Beyond the Games
-    if (currentIndex === 44 && beyondIgRevealed) {
+    // Slide 44 build step: going back hides Instagram video first before returning to Beyond the Games
+    if (currentIndex === 43 && beyondIgRevealed) {
       setBeyondIgRevealed(false);
       return;
     }
-    // Slide 46 build steps: going back steps through benefits (3 -> 2 -> 1 -> 0) before returning to Slide 45
-    if (currentIndex === 45 && beyondBenefitStep > 0) {
+    // Slide 45 build steps: going back steps through benefits (3 -> 2 -> 1 -> 0) before returning to Slide 44
+    if (currentIndex === 44 && beyondBenefitStep > 0) {
       setBeyondBenefitStep(beyondBenefitStep - 1);
       return;
     }
-    // Slide 51 build step: going back un-crosses tagline before returning to Slide 50
-    if (currentIndex === 50 && taglineShifted) {
+    // Slide 50 build step: going back un-crosses tagline before returning to Slide 49
+    if (currentIndex === 49 && taglineShifted) {
       setTaglineShifted(false);
       return;
     }
@@ -2018,9 +2017,9 @@
           target === 22 ||
           target === 25 ||
           target === 26 ||
+          target === 43 ||
           target === 44 ||
-          target === 45 ||
-          target === 50,
+          target === 49,
       });
     }
   }
